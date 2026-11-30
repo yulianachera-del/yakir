@@ -1,7 +1,11 @@
 /* Service Worker: при установке кладёт все файлы приложения в кэш,
    дальше отвечает из кэша (cache-first) — приложение работает без сети.
    При обновлении файлов увеличьте номер версии в CACHE. */
-const CACHE = 'anchor-v78'; // разом із APP_VERSION в app.js
+const CACHE = 'anchor-v81'; // разом із APP_VERSION в app.js
+/* Прослухані записи «Радіо» (es, it, ro) живуть окремо й переживають оновлення.
+   Якщо самі записи зміняться — збільшити номер тут. */
+const RADIO_CACHE = 'anchor-radio-1';
+const isRadio = (url) => /\/audio\/radio-(es|it|ro)\//.test(url);
 const ASSETS = [
   './',
   './index.html',
@@ -57,7 +61,22 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then(async (keys) => {
+        const old = keys.filter((k) => k !== CACHE && k !== RADIO_CACHE);
+        // радіо, збережене старими версіями, переносимо, а не завантажуємо знову
+        const radio = await caches.open(RADIO_CACHE);
+        for (const k of old) {
+          try {
+            const cache = await caches.open(k);
+            for (const req of await cache.keys()) {
+              if (!isRadio(req.url) || await radio.match(req)) continue;
+              const res = await cache.match(req);
+              if (res) await radio.put(req, res);
+            }
+          } catch (e) { /* мало місця — запис завантажиться, коли знову прозвучить */ }
+          await caches.delete(k);
+        }
+      })
       .then(() => self.clients.claim())
   );
 });
@@ -72,7 +91,7 @@ self.addEventListener('fetch', (event) => {
         .then((res) => {
           if (res.ok) {
             const copy = res.clone();
-            caches.open(CACHE).then((cache) => cache.put(req, copy));
+            caches.open(isRadio(req.url) ? RADIO_CACHE : CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
           }
           return res;
         })

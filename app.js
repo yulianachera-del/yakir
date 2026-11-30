@@ -105,7 +105,7 @@
       sleepTitle: 'Допомогти заснути', sleepSub: 'Відлік, образи або радіо здалеку',
       calmEyebrow: 'Зараз важко', tileNear: 'Поруч', tileKid: 'Дитині', anchorAdd: 'Моя опора — додай свою фразу',
       greetMorning: 'Доброго ранку', greetDay: 'Добрий день', greetEvening: 'Добрий вечір', greetNight: 'Тиха ніч',
-      fbSound: 'Звук + Вібро', fbVibro: 'Тільки Вібро', fbVisual: 'Лише візуал',
+      fbSound: 'Звук + Вібро', fbVibro: 'Тільки Вібро', fbVisual: 'Лише екран',
       feedbackLabel: 'Режим відгуку', langLabel: 'Мова', sleepModeLabel: 'Режим засинання',
       exit: 'Вийти на головний екран', skip: 'Пропустити',
       ready: 'Приготуйся', inhale: 'Вдих носом', topup: 'Довдих', exhale: 'Повільний видих ротом',
@@ -118,7 +118,7 @@
       g2: 'Зроби 2 глибокі спокійні видихи',
       g1: 'Відчуй, як тіло спирається на ліжко чи підлогу',
       tapAnywhere: 'Натискай будь-де на екрані',
-      finalText: 'Пульс вирівнюється',
+      finalText: 'Кілька хвилин для себе — це вже добре',
       toSleep: 'Перейти до засинання', toHome: 'На головну',
       countTitle: 'Зворотний відлік (100 → 0)', countSub: 'Монотонний рахунок назад, темп сповільнюється',
       wordsTitle: 'Образи (Перемішування)', wordsSub: 'Випадкові спокійні слова, {m} хвилин',
@@ -130,7 +130,7 @@
       bgSound: 'Фоновий звук', bgOff: 'Без', bgBrown: 'Шум', bgRain: 'Дощ',
       noteTap: 'Торкнись екрана, щоб почати одразу', voiceLang: 'Мова озвучення',
       sleepStart: 'Заплющити очі й почати',
-      hintVisual: 'Режим «Лише візуал»: без голосу, лише тьмяний текст',
+      hintVisual: 'Режим «Лише екран»: без голосу, лише тьмяний текст', hintVisualRadio: 'Режим «Лише екран»: радіо світиться, але мовчить. Щоб чути голос, зміни режим на головному екрані', sleepExit: 'Щоб вийти, утримуй екран 2 секунди',
       hintNoVoice: 'Голосу для цієї мови на пристрої не знайдено — буде лише текст',
       detox: 'Детокс', detoxBack: 'Назад до Детоксу',
       detoxLead: 'Тут немає завдань і оцінок. Обери те, що зараз ближче',
@@ -208,7 +208,7 @@
       sleepTitle: 'Help me sleep', sleepSub: 'Countdown, images or distant radio',
       calmEyebrow: 'Hard right now', tileNear: 'Be near', tileKid: 'For a child', anchorAdd: 'My anchor — add your phrase',
       greetMorning: 'Good morning', greetDay: 'Good afternoon', greetEvening: 'Good evening', greetNight: 'Quiet night',
-      fbSound: 'Sound + Vibration', fbVibro: 'Vibration only', fbVisual: 'Visual only',
+      fbSound: 'Sound + Vibration', fbVibro: 'Vibration only', fbVisual: 'Screen only',
       feedbackLabel: 'Feedback mode', langLabel: 'Language', sleepModeLabel: 'Sleep mode',
       exit: 'Back to home screen', skip: 'Skip',
       ready: 'Get ready', inhale: 'Breathe in through your nose', topup: 'One more sip of air',
@@ -222,7 +222,7 @@
       g2: 'Take 2 deep, calm breaths out',
       g1: 'Feel your body resting on the bed or the floor',
       tapAnywhere: 'Tap anywhere on the screen',
-      finalText: 'Your pulse is settling',
+      finalText: 'A few minutes for yourself is already good',
       toSleep: 'Continue to sleep', toHome: 'Back to home',
       countTitle: 'Countdown (100 → 0)', countSub: 'Steady counting down, slowing as it goes',
       wordsTitle: 'Images (Shuffle)', wordsSub: 'Random calm words, {m} minutes',
@@ -234,16 +234,16 @@
       bgSound: 'Background sound', bgOff: 'None', bgBrown: 'Noise', bgRain: 'Rain',
       noteTap: 'Tap the screen to start right away', voiceLang: 'Voice language',
       sleepStart: 'Close your eyes and start',
-      hintVisual: '“Visual only” mode: no voice, only dim text',
+      hintVisual: '“Screen only” mode: no voice, only dim text', hintVisualRadio: '“Screen only” mode: the radio glows but stays silent. To hear the voice, change the mode on the home screen', sleepExit: 'To exit, hold the screen for 2 seconds',
       hintNoVoice: 'No voice for this language was found on the device — text only',
       detox: 'Detox', detoxBack: 'Back to Detox',
       detoxLead: 'No tasks, no scores. Pick whatever feels closest right now',
-      dDraw: 'Light drawing', dDrawSub: 'Move your finger — lines glow and melt away',
-      dGarden: 'Sound garden', dGardenSub: 'Touch the screen — every touch sounds soft',
+      dDraw: 'Light drawing', dDrawSub: 'Lines glow and melt away',
+      dGarden: 'Sound garden', dGardenSub: 'Every touch sounds soft',
       dBubbles: 'Quiet water', dBubblesSub: 'Rain with bubbles, drops on glass, waves', wavesHint: 'Touch the water for a gentle ripple.\nYou can move the moon and the stars',
       scRain: 'Rain', scGlass: 'Drops on glass', scWaves: 'Waves',
       dSmile: 'This and that', dSmileSub: 'Familiar things about nothing much', smileNext: 'One more',
-      dThought: 'Let a thought go', dThoughtSub: 'Write what keeps circling in your head and watch it fade',
+      dThought: 'Let a thought go', dThoughtSub: 'Write it down and watch it fade',
       dStep: 'A small step', dStepSub: 'One tiny thing for yourself',
       kaleido: 'Kaleidoscope',
       gardenHint: 'Touch anywhere', gardenMuted: 'Sound is off in the feedback mode — only ripples remain',
@@ -312,7 +312,7 @@
       sleepTitle: 'Помочь уснуть', sleepSub: 'Отсчёт, образы или радио издалека',
       calmEyebrow: 'Сейчас тяжело', tileNear: 'Рядом', tileKid: 'Ребёнку', anchorAdd: 'Моя опора — добавь свою фразу',
       greetMorning: 'Доброе утро', greetDay: 'Добрый день', greetEvening: 'Добрый вечер', greetNight: 'Тихой ночи',
-      fbSound: 'Звук + Вибро', fbVibro: 'Только Вибро', fbVisual: 'Только визуал',
+      fbSound: 'Звук + Вибро', fbVibro: 'Только Вибро', fbVisual: 'Только экран',
       feedbackLabel: 'Режим отклика', langLabel: 'Язык', sleepModeLabel: 'Режим засыпания',
       exit: 'Выйти на главный экран', skip: 'Пропустить',
       ready: 'Приготовься', inhale: 'Вдох носом', topup: 'Довдох', exhale: 'Медленный выдох ртом',
@@ -325,9 +325,9 @@
       g2: 'Сделай 2 глубоких спокойных выдоха',
       g1: 'Почувствуй опору тела о кровать или пол',
       tapAnywhere: 'Нажимай в любом месте экрана',
-      finalText: 'Пульс выравнивается',
+      finalText: 'Несколько минут для себя — это уже хорошо',
       toSleep: 'Перейти к засыпанию', toHome: 'На главную',
-      countTitle: 'Обратный отсчет (100 → 0)', countSub: 'Монотонный счет назад, темп замедляется',
+      countTitle: 'Обратный отсчёт (100 → 0)', countSub: 'Монотонный счёт назад, темп замедляется',
       wordsTitle: 'Образы (Перемешивание)', wordsSub: 'Случайные спокойные слова, {m} минут',
       radioTitle: 'Радио издалека', radioSub: 'Тихий голос читает на незнакомом языке — как прогноз погоды ночью',
       radioLangLbl: 'Язык радио',
@@ -337,16 +337,16 @@
       bgSound: 'Фоновый звук', bgOff: 'Без', bgBrown: 'Шум', bgRain: 'Дождь',
       noteTap: 'Коснись экрана, чтобы начать сразу', voiceLang: 'Язык озвучки',
       sleepStart: 'Закрыть глаза и начать',
-      hintVisual: 'Режим «Только визуал»: без голоса, только тусклый текст',
+      hintVisual: 'Режим «Только экран»: без голоса, только тусклый текст', hintVisualRadio: 'Режим «Только экран»: радио светится, но молчит. Чтобы слышать голос, смени режим на главном экране', sleepExit: 'Чтобы выйти, удерживай экран 2 секунды',
       hintNoVoice: 'Голос для этого языка не найден на устройстве — будет только текст',
       detox: 'Детокс', detoxBack: 'Назад к Детоксу',
       detoxLead: 'Здесь нет заданий и оценок. Выбери то, что сейчас ближе',
-      dDraw: 'Рисование светом', dDrawSub: 'Води пальцем — линии светятся и тают',
-      dGarden: 'Звуковой сад', dGardenSub: 'Касайся экрана — каждое касание звучит мягко',
-      dBubbles: 'Тихая вода', dBubblesSub: 'Дождь с пузырями, капли на стекле, волны', wavesHint: 'Коснись воды — пойдёт лёгкая рябь.\nЛуну и звёзды можно передвигать',
+      dDraw: 'Рисование светом', dDrawSub: 'Линии светятся и тают',
+      dGarden: 'Звуковой сад', dGardenSub: 'Каждое касание звучит мягко',
+      dBubbles: 'Тихая вода', dBubblesSub: 'Пузыри, капли на стекле, волны', wavesHint: 'Коснись воды — пойдёт лёгкая рябь.\nЛуну и звёзды можно передвигать',
       scRain: 'Дождь', scGlass: 'Капли на стекле', scWaves: 'Волны',
       dSmile: 'Про то, про сё', dSmileSub: 'Ни о чём и обо всём', smileNext: 'Ещё одну',
-      dThought: 'Отпустить мысль', dThoughtSub: 'Напиши то, что крутится в голове, и смотри, как оно исчезает',
+      dThought: 'Отпустить мысль', dThoughtSub: 'Напиши — и смотри, как она тает',
       dStep: 'Маленький шаг', dStepSub: 'Одно крошечное действие для себя',
       kaleido: 'Калейдоскоп',
       gardenHint: 'Касайся где угодно', gardenMuted: 'Звук выключен в режиме отклика — остались круги',
@@ -368,7 +368,9 @@
   const LANG_ORDER = ['uk', 'en', 'ru'];
   const LANG_CODE = { uk: 'UA', en: 'EN', ru: 'RU' };
   if (!I18N[settings.lang]) settings.lang = 'uk';
-  const tr = (key) => (I18N[settings.lang][key] || I18N.uk[key] || key).replace('{m}', settings.sleepMin);
+  // нерозривний пробіл перед тире: рядок ніколи не починається з «—»
+  const keepDash = (s) => String(s).replace(/ ([—–])/g, '\u00A0$1');
+  const tr = (key) => keepDash((I18N[settings.lang][key] || I18N.uk[key] || key).replace('{m}', settings.sleepMin));
 
   /* Підставляє вибрану мову в усі статичні елементи та перемикачі мови. */
   function applyLang() {
@@ -388,6 +390,7 @@
       b.setAttribute('aria-checked', String(b.dataset.value === settings.lang));
     });
     if (typeof paintFolds === 'function') paintFolds();
+    paintAbout();
     updateVoiceHint();
   }
   /* Детокс: значок «приклеєний» до останнього слова назви — переноситься
@@ -1218,13 +1221,21 @@
       // кешуємо саме обіцянку: два одночасні запити не тягнуть файл двічі
       if (this.buffers.has(path)) return this.buffers.get(path);
       const p = fetch('audio/' + path)
-        .then((res) => res.arrayBuffer())
+        .then((res) => { if (!res.ok) throw new Error('clip ' + res.status); return res.arrayBuffer(); })
         .then((raw) => new Promise((ok, fail) => Sound.ctx.decodeAudioData(raw, ok, fail)));
       this.buffers.set(path, p);
       p.catch(() => this.buffers.delete(path));
       // розпакований звук важкий — тримаємо в пам'яті лише останні 40 кліпів
       if (this.buffers.size > 40) this.buffers.delete(this.buffers.keys().next().value);
+      // запис радіо (~25 с) займає 4–5 МБ: досить трьох — попереднього, того, що звучить, і наступного
+      if (path.startsWith('radio-')) this._trimRadio(3);
       return p;
+    },
+    /* Лишає в пам'яті тільки keep останніх записів радіо. Той, що зараз звучить,
+       тримає сам програвач, тож звук не обірветься. */
+    _trimRadio(keep) {
+      const radio = [...this.buffers.keys()].filter((k) => k.startsWith('radio-'));
+      radio.slice(0, Math.max(0, radio.length - keep)).forEach((k) => this.buffers.delete(k));
     },
     // Завантажити наперед, поки триває пауза, — щоб наступне число не запізнювалось
     preload(path) {
@@ -1258,7 +1269,8 @@
         src.onended = () => { if (this.current && this.current.src === src) this.current = null; fin(); };
       } catch (e) {
         fin();
-        this.available.delete(path);
+        // радіо на сайті вантажиться з мережі: коли вона повернеться, запис знову прозвучить
+        if (!path.startsWith('radio-')) this.available.delete(path);
         if (gen === this.gen && onFail) onFail();
       }
     },
@@ -1501,11 +1513,13 @@
   /* Російські записи (інший голос) приблизно на 1,7 дБ тихіші за англійські
      й українські — вирівнюємо, щоб голос не губився під шумом */
   const CLIP_LANG_GAIN = { ru: 1.2 };
+  /* Кілька слів записані на 5–6 дБ гучніше за решту — притишуємо, щоб не будили */
+  const CLIP_GAIN = { 'uk/w-127': 0.52, 'en/w-148': 0.54, 'ru/w-6': 0.52, 'ru/w-20': 0.5, 'ru/w-85': 0.52 };
   function say(key, text, rate, volume, onFail) {
     const path = `${settings.lang}/${key}.mp3`;
     if (Clips.has(path)) {
       Speech.stop();
-      Clips.play(path, volume * (CLIP_LANG_GAIN[settings.lang] || 1), onFail);
+      Clips.play(path, volume * (CLIP_LANG_GAIN[settings.lang] || 1) * (CLIP_GAIN[`${settings.lang}/${key}`] || 1), onFail);
       return true;
     }
     // записаний голос можна підсилити понад 1, синтезатор — ні
@@ -1623,7 +1637,7 @@
         // пауза на подих: звук повільного вдиху, потім довгого видиху
         if (soundOn() && !voiceOn()) {
           Sound.breathIn(2.8);
-          setTimeout(() => { if (!t.cancelled) Sound.breathOut(3.6); }, 3000);
+          setTimeout(() => { if (!t.cancelled && soundOn()) Sound.breathOut(3.6); }, 3000);
         }
         await wait(await cueWait('bfPause', tr('bfPause'), BUTTERFLY_REST), t);
       }
@@ -1773,17 +1787,17 @@
     uk: ['Це було непросто. Ти молодець', 'Ти дбаєш про себе — це важливо',
       'Ти робиш усе, що можеш. Цього досить', 'Дякую, що не лишаєш себе наодинці з цим',
       'Маленький крок — теж крок', 'Твоє тіло тебе почуло',
-      'Зараз трохи легше. І це вже щось', 'Ти маєш право на перепочинок',
+      'Ти маєш право на перепочинок',
       'Ти тут. Ти дихаєш. Це головне', 'Відчувати так — нормально. З тобою все гаразд'],
     en: ['That was not easy. Well done', 'You are taking care of yourself — that matters',
       'You are doing all you can. That is enough', 'Thank you for not leaving yourself alone with this',
       'A small step is still a step', 'Your body heard you',
-      'It is a little easier now. And that counts', 'You have the right to rest',
+      'You have the right to rest',
       'You are here. You are breathing. That is what matters', 'Feeling this way is normal. You are okay'],
     ru: ['Это было непросто. Ты молодец', 'Ты заботишься о себе — это важно',
       'Ты делаешь всё, что можешь. Этого достаточно', 'Спасибо, что не оставляешь себя наедине с этим',
       'Маленький шаг — тоже шаг', 'Твоё тело тебя услышало',
-      'Сейчас немного легче. И это уже что-то', 'У тебя есть право на передышку',
+      'У тебя есть право на передышку',
       'Ты здесь. Ты дышишь. Это главное', 'Чувствовать так — нормально. С тобой всё в порядке'],
   };
   let warmLast = -1;
@@ -1792,7 +1806,7 @@
     let i;
     do { i = Math.floor(Math.random() * list.length); } while (i === warmLast);
     warmLast = i;
-    return list[i];
+    return keepDash(list[i]);
   }
 
   /* Хмаринка з теплою фразою посеред екрана: спливає, через 6 с повільно
@@ -2168,8 +2182,20 @@
       : `M0 ${-r}A${r} ${r} 0 0 1 0 ${r}A${rx} ${r} 0 0 ${p < 0.5 ? 0 : 1} 0 ${-r}Z`;
     $('sleep-time').lastElementChild.setAttribute('d', d);
   }
+  /* Як вийти: підказка видна кілька секунд на початку й після короткого
+     дотику (людина, мабуть, шукає вихід), а потім тихо гасне */
+  let sleepHintTimer = 0;
+  function showSleepHint(ms) {
+    const el = $('sleep-hint');
+    clearTimeout(sleepHintTimer);
+    el.textContent = tr('sleepExit');
+    el.classList.add('show');
+    sleepHintTimer = setTimeout(() => el.classList.remove('show'), ms);
+  }
+
   function startSleep() {
     const t = newToken();
+    clearTimeout(previewTimer); // зразок гучності чи фону більше не вимкне справжній фон сну
     stopVoice(); // зразок мови радіо, якщо ще звучить
     showScreen('s-b2');
     sleepText.classList.remove('fade', 'warm');
@@ -2181,6 +2207,7 @@
     radioArt.toggleAttribute('hidden', !(settings.sleepMode === 'radio' && radioLang()));
     enterFullscreen();
     sleepText.textContent = '';
+    showSleepHint(7000);
     // Місяць росте рівно за обрану тривалість (8/15/25 хв): повний — кінець
     $('sleep-time').classList.remove('fade');
     const moonStart = Date.now(), moonMs = sleepMs();
@@ -2350,6 +2377,9 @@
   /* Номер першого шматка кожного пункту: [1, 6, 12, …] */
   const radioStarts = (key) => { let n = 1; return RADIO_SECTIONS[key].map((c) => { const s = n; n += c; return s; }); };
   const radioClip = (key, i) => `radio-${key}/r-${String(i).padStart(2, '0')}.mp3`;
+  /* Чи всі записи станції збережені в телефоні (для сайту без інтернету) */
+  const radioSaved = (key) => Promise.all(Array.from({ length: RADIO_REC[key] || 0 }, (_, i) => caches.match('audio/' + radioClip(key, i + 1))))
+    .then((all) => all.every(Boolean)).catch(() => false);
   const radioRec = (key) => !!RADIO_REC[key] && Clips.available.has(radioClip(key, 1));
   /* Мови «Радіо», для яких є запис або голос у телефоні: [{key, tag, name}] */
   function radioLangs() {
@@ -2520,23 +2550,44 @@
   const Tuner = {
     SLOT: { es: 16, it: 39, pt: 62, ro: 84 },
     on: false, pos: 62, key: null, sig: 1, list: [], mid: false, buzzed: null,
+    auto: false, // стрілка йде сама (станція без інтернету недоступна) — вибір людини не змінюємо
     drag: null, anim: 0, idleTimer: 0, gapI: Math.floor(Math.random() * 5), inGap: false,
     switched: Promise.resolve(), _fire: () => {},
     _signal() { this._fire(); this.switched = new Promise((r) => { this._fire = r; }); },
     start() {
       this.list = radioLangs();
       const cur = radioLang();
-      this.on = true; this.key = cur ? cur.key : null; this.buzzed = this.key;
+      this.on = true; this.auto = false; this.key = cur ? cur.key : null; this.buzzed = this.key;
       this.pos = cur ? this.SLOT[cur.key] : 50; this.sig = 1; this.mid = false;
       this._signal();
       document.querySelectorAll('#sr-dial .sr-city').forEach((el) => {
         el.hidden = !this.list.some((l) => l.key === el.dataset.key);
       });
-      this._audio();
+      if (sleepVoice()) this._audio(); // «Лише екран» — без жодного звуку
       this._paint();
       this.wake(4000);
     },
+    /* Станція мовчить (на сайті без інтернету її запису немає): прибираємо її
+       зі шкали, а стрілка сама доходить до наступної. Якщо інтернету точно
+       немає — одразу до тієї, що повністю збережена. false — станцій немає. */
+    async lose(key) {
+      let rest = this.list.filter((l) => l.key !== key);
+      if (navigator.onLine === false && 'caches' in window) {
+        const saved = await Promise.all(rest.map((l) => !l.rec || radioSaved(l.key)));
+        if (saved.some(Boolean)) rest = rest.filter((l, i) => saved[i]);
+      }
+      if (!this.on) return true; // поки перевіряли, з радіо вже вийшли
+      this.list = rest;
+      document.querySelectorAll('#sr-dial .sr-city').forEach((el) => {
+        el.hidden = !rest.some((l) => l.key === el.dataset.key);
+      });
+      if (this.key === key) { this.key = null; Jingles.stop(); this._signal(); }
+      if (!rest.length) return false;
+      if (!this.drag) { this.auto = true; this.snap(); }
+      return true;
+    },
     stop(fade = 0.6) {
+      Clips._trimRadio(0); // радіо вимкнено — звільняємо пам'ять
       Jingles.stop();
       this.on = false; this.drag = null;
       clearTimeout(this.anim); clearTimeout(this.idleTimer);
@@ -2630,7 +2681,7 @@
       }
       if (best && s > 0.5 && best.key !== this.key) {
         this.key = best.key; this.mid = true;
-        settings.radioLang = best.key; Store.set('radioLang', best.key);
+        if (!this.auto) { settings.radioLang = best.key; Store.set('radioLang', best.key); }
         stopVoice(); Jingles.stop(); this._signal();
         paintRadioLangs();
       } else if (s < 0.2 && this.key) {
@@ -2693,7 +2744,7 @@
         if (!this.on) return;
         // шкала — не вихід: утримання пальця тут не закриває сон
         e.stopPropagation(); e.preventDefault(); holdCancel();
-        clearTimeout(this.anim);
+        clearTimeout(this.anim); this.auto = false;
         try { dial.setPointerCapture(e.pointerId); } catch (err) { /* noop */ }
         this.drag = { x: e.clientX, pos: this.pos, w: dial.getBoundingClientRect().width };
         this.wake();
@@ -2718,6 +2769,7 @@
         const slots = this.list.map((l) => this.SLOT[l.key]).sort((a, b) => a - b);
         const next = dir > 0 ? slots.find((x) => x > this.pos + 0.5) : slots.reverse().find((x) => x < this.pos - 0.5);
         if (next == null) return;
+        this.auto = false;
         this.wake();
         // повз шипіння до сусідньої станції
         this.drag = null; this.pos = next - dir * 9; this._update(); this.snap();
@@ -2736,16 +2788,19 @@
     const started = performance.now();
     const bags = {}, prog = {}; // bags — фрази голосу телефону, prog — де ми в записаній передачі
     const first = Tuner.current();
-    if (first && first.rec) Clips.preload(radioClip(first.key, 1));
+    if (first && first.rec && sleepVoice()) Clips.preload(radioClip(first.key, 1));
     await wait(2500, t);
     for (;;) {
       const p = Math.min(1, (performance.now() - started) / sleepMs());
       if (p >= 1 || t.cancelled) break;
       if (settings.bg !== 'off') Sound.setNoiseLevel(NOISE_LEVEL[settings.bg] * (1 - p * 0.6), 2);
+      // «Лише екран»: приймач світиться, місяць росте, але голосу й мелодій немає
+      if (!sleepVoice()) { await wait(Math.min(2000, Math.max(50, sleepMs() * (1 - p))), t); continue; }
       const rl = Tuner.current(), sig = Tuner.switched;
       if (!rl) { await Promise.race([sig, wait(1500, t)]); if (t.cancelled) return; continue; }
       const mid = Tuner.mid; Tuner.mid = false;
       const rec = rl.rec && Sound.ready;
+      let failed = false; // запис не завантажився
       let between = true; // пауза як між пунктами чи як між реченнями
       if (rec) {
         // пункт звучить повністю, шматок за шматком; наступний пункт — випадковий
@@ -2767,7 +2822,7 @@
         const i = st.next++;
         between = st.next > st.end;
         const vol = (1 - p * 0.6) * SPEECH_BASE_VOLUME * (VOICE_BOOST[settings.bg] || 1);
-        Clips.play(radioClip(rl.key, i), vol, null, { bus: Tuner.au && Tuner.au.bus, mid });
+        Clips.play(radioClip(rl.key, i), vol, () => { failed = true; }, { bus: Tuner.au && Tuner.au.bus, mid });
         if (!between) Clips.preload(radioClip(rl.key, st.next));
         await Promise.race([Clips.finished, wait(40000, t), sig]);
       } else {
@@ -2787,6 +2842,15 @@
         ]);
       }
       if (t.cancelled) return;
+      if (failed) {
+        const left = await Tuner.lose(rl.key);
+        if (t.cancelled) return;
+        if (!left) { // жодної станції — відлік замість тиші
+          Tuner.stop(); $('sleep-radio').toggleAttribute('hidden', true);
+          runCountdown(t); return;
+        }
+        continue;
+      }
       if (Tuner.switched !== sig) continue; // станцію перемкнули — одразу далі
       if (rec && between) {
         // між пунктами — коротка тиша, тиха мелодія-заставка, і далі наступний пункт
@@ -3887,7 +3951,7 @@
       const id = PIC_IDS[picLast];
       pic.innerHTML = PICS[id];
       pic.hidden = false;
-      text.textContent = (PIC_CAPS[settings.lang] || PIC_CAPS.uk)[id];
+      text.textContent = keepDash((PIC_CAPS[settings.lang] || PIC_CAPS.uk)[id]);
       note.textContent = '';
     } else {
       if (!stepBag.length) stepBag = shuffled(list.length, stepLast);
@@ -3896,8 +3960,8 @@
       pic.textContent = '';
       // картка — це рядок або пара [текст, дрібна примітка під ним]
       const card = list[stepLast];
-      text.textContent = Array.isArray(card) ? card[0] : card;
-      note.textContent = Array.isArray(card) ? card[1] : (deck.note ? tr(deck.note) : '');
+      text.textContent = keepDash(Array.isArray(card) ? card[0] : card);
+      note.textContent = Array.isArray(card) ? keepDash(card[1]) : (deck.note ? tr(deck.note) : '');
     }
     [pic, text].forEach((el) => {
       el.classList.remove('fade-in');
@@ -3985,8 +4049,8 @@
       prev.classList.add('leaving');
       leaveTimer = setTimeout(() => { prev.classList.remove('leaving'); prev.inert = false; if (leaving === prev) leaving = null; }, 460);
     }
-    // у світлій темі сон і «Побути поруч» лишаються чорними — системні рядки теж
-    if (settings.theme === 'dawn') applyTheme('dawn', id === 's-b2');
+    // у світлій темі сон і «Дитині» лишаються темними — системні рядки теж
+    if (settings.theme === 'dawn') applyTheme('dawn', DARK_BARS[id] && DARK_BARS[id]());
     // Один запис в історії на весь час поза головним екраном — щоб системна
     // кнопка «Назад» вела додому (див. обробник popstate в init)
     // У застосунку «Назад» обробляє App.backButton, історія не потрібна.
@@ -4072,7 +4136,7 @@
     const hint = $('voice-hint');
     if (!hint) return;
     let text = '';
-    if (settings.feedback === 'visual') text = tr('hintVisual');
+    if (settings.feedback === 'visual') text = tr(settings.sleepMode === 'radio' ? 'hintVisualRadio' : 'hintVisual');
     else if (!Speech.available(settings.lang)) text = tr('hintNoVoice');
     hint.textContent = text;
     hint.hidden = !text;
@@ -4111,6 +4175,7 @@
     paintRadioLangs();
     const pick = radioLang();
     stopVoice();
+    if (!sleepVoice()) return; // «Лише екран»: без зразка голосу
     if (pick && pick.rec && Sound.ready) {
       // зразок — перші секунди вступу; таймер не зачепить інший звук, що почався після
       Clips.play(radioClip(pick.key, 1), SPEECH_BASE_VOLUME);
@@ -4121,7 +4186,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 78;
+  const APP_VERSION = 81;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
@@ -4134,9 +4199,16 @@
   }
 
   // Нова версія вже стала активною (браузер перевіряє оновлення сам під час запуску)
-  let updateReady = false;
+  let updateReady = false, updKey = '', nativeVersion = '';
+  /* Рядок версії, кнопка й стан оновлення — поточною мовою */
+  function paintAbout() {
+    $('set-version').textContent = `${tr('version')} ${nativeVersion || APP_VERSION}`;
+    if (NATIVE) $('update-check').textContent = tr(PLATFORM === 'ios' ? 'updAppStore' : 'updPlay');
+    if (updKey) $('update-status').textContent = tr(updKey);
+  }
   function updStatus(key) {
     const el = $('update-status');
+    updKey = key;
     el.textContent = key ? tr(key) : '';
     el.hidden = !key;
     $('update-apply').hidden = key !== 'updFound';
@@ -4167,15 +4239,12 @@
     });
   }
   function openSettings() {
-    $('set-version').textContent = `${tr('version')} ${APP_VERSION}`;
+    paintAbout();
     const A = plugin('App');
-    if (A) A.getInfo().then((i) => { $('set-version').textContent = `${tr('version')} ${i.version} (${i.build})`; }).catch(() => {});
+    if (A) A.getInfo().then((i) => { nativeVersion = `${i.version} (${i.build})`; paintAbout(); }).catch(() => {});
     updStatus(updateReady ? 'updFound' : '');
     // У застосунку оновлення приходять через магазин
-    if (NATIVE) {
-      $('update-check').textContent = tr(PLATFORM === 'ios' ? 'updAppStore' : 'updPlay');
-      updStatus('');
-    }
+    if (NATIVE) updStatus('');
     $('reset-confirm').hidden = true; $('reset-ask').hidden = false;
     $('set-cues').setAttribute('aria-checked', String(settings.voiceCues));
     document.querySelectorAll('.set-fold').forEach((f) => setFold(f, false));
@@ -4254,11 +4323,12 @@
   /* Тема: атрибут на <html>, колір системних рядків (у браузері — theme-color,
      у застосунку — нативно, щоб значки годинника й заряду були видні) */
   const THEME_BG = { night: '#0B0D10', dusk: '#13121B', dawn: '#E5D9C8' };
-  function applyTheme(name, onBlack) {
+  const DARK_BARS = { 's-b2': () => '#000000', 's-kid': () => (kid.game === 'candle' ? '#1D1714' : '#172033') };
+  function applyTheme(name, darkBar) {
     const root = document.documentElement;
     if (name === 'night') delete root.dataset.theme; else root.dataset.theme = name;
-    const dark = onBlack || name !== 'dawn';
-    const color = onBlack ? '#000000' : THEME_BG[name];
+    const dark = !!darkBar || name !== 'dawn';
+    const color = darkBar || THEME_BG[name];
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.content = color;
     const imm = plugin('Immersive');
@@ -4362,7 +4432,11 @@
     Clips.init().then(() => paintRadioLangs()); // записане радіо з'являється після переліку файлів
 
     // Любой первый жест размораживает AudioContext (нужно при каждом запуске)
-    document.addEventListener('pointerdown', () => Sound.unlock(), { capture: true });
+    document.addEventListener('pointerdown', () => {
+      Sound.unlock();
+      // «Поруч» відкрився одразу при запуску: звук вмикається з першим дотиком
+      if (currentScreen === 's-near' && nearSound !== 'off' && !Sound.ambient) applyNearSound();
+    }, { capture: true });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && $('s-home').hidden && $('s-intro').hidden) goHome();
     });
@@ -4436,12 +4510,14 @@
     $('a-exit').addEventListener('click', goHome);
     // Навігація по етапах: натискання на сегмент прогресу відкриває цей етап
     progressA.forEach((b, i) => b.addEventListener('click', () => startStageA(i)));
+    let quietMode = 'vibro'; // тихий режим, до якого повертає динамік: «Лише екран» лишається «Лише екран»
     $('a-voice').addEventListener('click', () => {
-      const v = soundOn() ? 'vibro' : 'sound';
+      if (!soundOn()) quietMode = settings.feedback;
+      const v = soundOn() ? quietMode : 'sound';
       settings.feedback = v; Store.set('feedback', v);
       // увімкнули звук — повертаємо й голос, інакше динамік «увімкнений», а тиша
       if (v === 'sound' && !settings.voiceCues) { settings.voiceCues = true; Store.set('voiceCues', '1'); }
-      if (v !== 'sound') stopVoice();
+      if (v !== 'sound') { stopVoice(); Sound.stopCues(); } // тиша одразу, а не з наступного вдиху
       paintFeedback();
       paintVoiceButton();
       updateVoiceHint();
@@ -4496,7 +4572,7 @@
     // Б1
     $('b1-exit').addEventListener('click', goHome);
     if (!['count', 'words', 'radio'].includes(settings.sleepMode)) settings.sleepMode = 'count';
-    bindRadio($('sleep-mode'), 'value', settings.sleepMode, (v) => { settings.sleepMode = v; Store.set('sleepMode', v); paintRadioLangs(); });
+    bindRadio($('sleep-mode'), 'value', settings.sleepMode, (v) => { settings.sleepMode = v; Store.set('sleepMode', v); updateVoiceHint(); });
     $('radio-lang').addEventListener('click', cycleRadioLang);
     document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', nextLang));
     bindDetox();
@@ -4517,7 +4593,11 @@
     // Б2: выход только удержанием
     const b2 = $('s-b2');
     b2.addEventListener('pointerdown', (e) => { e.preventDefault(); holdStart(e); });
-    ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => b2.addEventListener(ev, holdCancel));
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => b2.addEventListener(ev, () => {
+      const early = !!holdTimer; // відпустили раніше, ніж за 2 с
+      holdCancel();
+      if (early && currentScreen === 's-b2') showSleepHint(5000);
+    }));
     Tuner.bind();
 
     // Стартовий екран: головна або одразу вправа (якщо так обрано в Налаштуваннях)
@@ -4530,7 +4610,10 @@
     } else {
       showScreen('s-home');
       if (settings.start === 'calm') startFlowA(true);
-      else if (settings.start === 'near') startNear();
+      else if (settings.start === 'near') {
+        if (NATIVE) Sound.unlock(); // у застосунку звук може грати й без дотику
+        startNear();
+      }
     }
 
     // Service Worker: кэширует всё при первом запуске → дальше полный офлайн

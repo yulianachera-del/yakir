@@ -6,28 +6,46 @@
   <meta name="theme-color" content="#0B0D10">
   <title>Якір — приватність</title>
   <style>
-    :root { color-scheme: dark; }
+    /* Кольори й розмір тексту — ті самі, що обрано в застосунку */
+    :root {
+      color-scheme: dark; --fs: 1;
+      --bg: #0B0D10; --surface: #13161B; --line: #2A3038; --text: #E6E1D8; --soft: #C9CCD2; --muted: #928C83; --sage: #7FA38C;
+    }
+    html.text-lg { --fs: 1.18; }
+    html[data-theme="dusk"] { --bg: #13121B; --surface: #1C1A27; --line: #343046; --text: #E4E1EE; --soft: #D2CEDE; --muted: #9A95AE; --sage: #A59DD6; }
+    html[data-theme="dawn"] { color-scheme: light; --bg: #E5D9C8; --surface: #EDE3D5; --line: #D1C2AD; --text: #36312B; --soft: #3D362F; --muted: #584E42; --sage: #3F5B4A; }
     body {
-      margin: 0; padding: 24px 20px 48px; background: #0B0D10; color: #E2E4E9;
-      font: 17px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      margin: 0; padding: calc(24px + env(safe-area-inset-top)) 20px 48px; background: var(--bg); color: var(--text);
+      overflow-wrap: break-word;
+      font: calc(17px * var(--fs))/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
     main { max-width: 640px; margin: 0 auto; }
     nav { display: flex; gap: 8px; align-items: center; margin-bottom: 20px; flex-wrap: wrap; }
     nav a, nav button {
-      min-height: 46px; padding: 0 18px; border-radius: 23px; border: 1px solid #2A3038;
-      background: #13161B; color: #E2E4E9; font: inherit; font-size: 15px;
+      min-height: 46px; padding: 0 18px; border-radius: 23px; border: 1px solid var(--line);
+      background: var(--surface); color: var(--text); font: inherit; font-size: calc(15px * var(--fs));
       display: inline-flex; align-items: center; text-decoration: none; cursor: pointer;
     }
-    nav button[aria-pressed="true"] { border-color: #6B8E78; color: #6B8E78; }
+    nav button[aria-pressed="true"] { border-color: var(--sage); color: var(--sage); }
     nav .back { margin-right: auto; }
-    h1 { font-size: 26px; line-height: 1.25; margin: 0 0 6px; }
-    h2 { font-size: 19px; margin: 28px 0 6px; color: #C9CCD2; }
-    p, li { color: #C9CCD2; }
+    h1 { font-size: calc(26px * var(--fs)); line-height: 1.25; margin: 0 0 6px; }
+    h2 { font-size: calc(19px * var(--fs)); margin: 28px 0 6px; color: var(--text); }
+    p, li { color: var(--soft); }
     ul { padding-left: 22px; }
-    .muted { color: #8B9099; font-size: 15px; }
-    a { color: #6B8E78; }
+    .muted { color: var(--muted); font-size: calc(15px * var(--fs)); }
+    a { color: var(--sage); }
     section[hidden] { display: none; }
   </style>
+  <script>/* Тема й «Великий текст» із налаштувань — до показу сторінки */
+    try {
+      var root = document.documentElement, th = (localStorage.getItem('anchor.theme') || '').replace(/"/g, '');
+      if (th === 'dusk' || th === 'dawn') {
+        root.dataset.theme = th;
+        document.querySelector('meta[name="theme-color"]').content = th === 'dawn' ? '#E5D9C8' : '#13121B';
+      }
+      if (localStorage.getItem('anchor.textSize') === 'large') root.classList.add('text-lg');
+    } catch (e) { /* сховище недоступне — звичайний вигляд */ }
+  </script>
 </head>
 <body>
 <main>
