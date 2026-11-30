@@ -577,7 +577,7 @@ html[data-theme="dawn"] { --fog-a: .2; --fog-b: .17; }
 .home-row > button { justify-self: stretch; padding: 4px 8px; line-height: 1.15; }
 .home-row > button { min-height: 76px; font-size: calc(15px * var(--fs)); font-weight: 700; border-radius: 20px; color: var(--text); }
 .policy-link { display: block; text-align: center; padding: 6px 12px; color: var(--muted); font-size: calc(13px * var(--fs)); text-decoration: none; opacity: .8; }
-.stack[hidden] { display: none; }
+.stack[hidden], #final-alt[hidden] { display: none; }
 .stack > .skip { align-self: center; }
 
 /* Фінал: тепла фраза, «Моя опора», запитання «Як ти зараз?» */

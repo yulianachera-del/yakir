@@ -94,7 +94,7 @@
       bfPause: 'Зупинись. Повільний вдих… і видих',
       nsOff: 'Звук вимкнено', nsWaves: 'Звук: хвилі', nsRain: 'Звук: дощ', nsChimes: 'Звук: дзвіночки', nsFire: 'Звук: вогнище',
       feelQ: 'Як ти зараз?', feelTense: 'Ще напружено', feelEased: 'Трохи відпустило', feelSleepy: 'Хочеться спати',
-      sugTense: 'Так буває — тілу потрібно більше часу. Пройдімо ще раз, повільно?',
+      sugTense: 'Так буває — тілу потрібно більше часу. Можемо повільно пройти ще раз або просто побути поруч',
       sugEased: 'Добре. Хочеш перемкнутися на щось легке?',
       sugSleepy: 'Тоді допоможу заснути', goDetox: 'У Детокс',
       anchorTitle: 'Моя опора', anchorOpen: 'Моя опора — фраза для важкої хвилини',
@@ -197,7 +197,7 @@
       bfPause: 'Pause. A slow breath in… and out',
       nsOff: 'Sound off', nsWaves: 'Sound: waves', nsRain: 'Sound: rain', nsChimes: 'Sound: chimes', nsFire: 'Sound: fireplace',
       feelQ: 'How are you right now?', feelTense: 'Still tense', feelEased: 'A little lighter', feelSleepy: 'I feel sleepy',
-      sugTense: 'That happens — the body needs more time. Shall we go through it once more, slowly?',
+      sugTense: 'That happens — the body needs more time. We can go through it again slowly, or I can just stay with you',
       sugEased: 'Good. Would you like to switch to something light?',
       sugSleepy: 'Then let me help you fall asleep', goDetox: 'Go to Detox',
       anchorTitle: 'My anchor', anchorOpen: 'My anchor — words for a hard moment',
@@ -301,7 +301,7 @@
       bfPause: 'Остановись. Медленный вдох… и выдох',
       nsOff: 'Звук выключен', nsWaves: 'Звук: волны', nsRain: 'Звук: дождь', nsChimes: 'Звук: колокольчики', nsFire: 'Звук: камин',
       feelQ: 'Как ты сейчас?', feelTense: 'Ещё напряжённо', feelEased: 'Немного отпустило', feelSleepy: 'Хочется спать',
-      sugTense: 'Так бывает — телу нужно больше времени. Пройдём ещё раз, медленно?',
+      sugTense: 'Так бывает — телу нужно больше времени. Можем медленно пройти ещё раз или просто побыть рядом',
       sugEased: 'Хорошо. Хочешь переключиться на что-то лёгкое?',
       sugSleepy: 'Тогда помогу уснуть', goDetox: 'В Детокс',
       anchorTitle: 'Моя опора', anchorOpen: 'Моя опора — фраза для трудной минуты',
@@ -1532,8 +1532,10 @@
   const progressA = Array.from($('a-progress').querySelectorAll('button'));
   const soundOn = () => settings.feedback === 'sound';
   /* Перша версія — без голосових підказок у вправах: їх замінюють звуки
-     вдиху, видиху й постукувань. Записи й код лишаються — щоб повернути,
-     досить увімкнути цей прапорець (і рядок у налаштуваннях). Голос сну
+     вдиху, видиху й постукувань. Код лишається, а записи лежать окремо, у
+     voice-tools/cues-off (щоб не збільшувати застосунок). Щоб повернути:
+     скопіювати записи в audio/, додати їх в audio/index.json, увімкнути цей
+     прапорець і рядок у налаштуваннях. Голос сну
      (відлік, слова, радіо) від цього не залежить. */
   const VOICE_PROMPTS = false;
   const voiceOn = () => VOICE_PROMPTS && soundOn() && settings.voiceCues;
@@ -1870,7 +1872,8 @@
      Три відповіді без оцінок. Вибір ніде не зберігається — він лише
      підказує наступний крок: повторити, перемкнутися в Детокс чи заснути. */
   const FEEL = {
-    tense: { text: 'sugTense', label: 'again', go: () => startFlowA() },
+    // «Ще напружено»: є й варіант нічого не робити — просто побути поруч
+    tense: { text: 'sugTense', label: 'again', go: () => startFlowA(), altLabel: 'near', alt: () => startNear() },
     eased: { text: 'sugEased', label: 'goDetox', go: () => openDetox() },
     sleepy: { text: 'sugSleepy', label: 'toSleep', go: () => { updateVoiceHint(); showScreen('s-b1'); } },
   };
@@ -1887,8 +1890,12 @@
     feelChoice = FEEL[kind];
     $('final-suggest').textContent = tr(feelChoice.text);
     $('final-go').textContent = tr(feelChoice.label);
+    $('final-alt').hidden = !feelChoice.alt;
+    if (feelChoice.alt) $('final-alt').textContent = tr(feelChoice.altLabel);
     $('final-ask').hidden = true;
     $('final-next').hidden = false;
+    // малий екран чи великий текст: кнопки можуть бути нижче краю — докручуємо до них
+    $('final-next').scrollIntoView({ block: 'end', behavior: 'smooth' });
   }
 
   /* ---- «Побути поруч» ----
@@ -4186,7 +4193,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 81;
+  const APP_VERSION = 82;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
@@ -4535,6 +4542,7 @@
       b.addEventListener('click', () => chooseFeel(b.dataset.feel));
     });
     $('final-go').addEventListener('click', () => { Sound.unlock(); if (feelChoice) feelChoice.go(); });
+    $('final-alt').addEventListener('click', () => { Sound.unlock(); if (feelChoice && feelChoice.alt) feelChoice.alt(); });
     document.querySelectorAll('.js-home').forEach((b) => b.addEventListener('click', goHome));
 
     // «Побути поруч»
