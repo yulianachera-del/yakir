@@ -68,7 +68,7 @@
       updOffline: 'Немає з’єднання з інтернетом. Спробуй пізніше — застосунок працює й так',
       updNoSupport: 'Оновлення приходять самі, коли телефон в інтернеті',
       updPlay: 'Google Play', updAppStore: 'App Store',
-      setText: 'Розмір тексту', textLargeLbl: 'Великий текст', cuesHint: 'Голос веде вправу', grpLook: 'Вигляд', grpVoice: 'Звук', grpPractice: 'Вправи', grpAbout: 'Про застосунок', introT1: 'Працює без інтернету', introP1: 'Навіть в укритті чи без зв’язку. Допомагає скинути напругу після тривоги або заснути', introT2: 'Звук веде тебе', introP2: 'Не треба нічого читати: вдих і видих можна почути й відчути. Коли поруч люди — вистачить вібрації або тихого світла на екрані', introT3: 'Усе лишається тут', introP3: 'Без реєстрації й реклами. Твої записи бачиш лише ти — вони не виходять за межі телефона', introNext: 'Далі', introSkip: 'Пропустити', introBad: 'Мені зараз погано — одразу до вправи', introStep: 'Крок {n} з 3', icVoice: 'Звук', icVibro: 'Вібрація', icScreen: 'Лише екран', textNormal: 'Звичайний', textLarge: 'Великий',
+      setText: 'Розмір тексту', textLargeLbl: 'Великий текст', cuesHint: 'Голос веде вправу', grpLook: 'Вигляд', grpVoice: 'Звук', grpPractice: 'Вправи', grpAbout: 'Про застосунок', introT1: 'Працює без інтернету', introP1: 'Навіть в укритті чи без зв’язку. Допомагає скинути напругу після тривоги або заснути', introT2: 'Звук веде тебе', introP2: 'Не треба нічого читати: вдих і видих можна почути й відчути. Коли поруч люди — вистачить вібрації або тихого світла на екрані', introT3: 'Усе лишається тут', introP3: 'Без реєстрації й реклами. Твої записи бачиш лише ти — вони не виходять за межі телефона', introNext: 'Далі', introSkip: 'Пропустити', introBad: 'Мені зараз погано — одразу до вправи', introStep: 'Крок {n} з 3', icVoice: 'Звук', icVibro: 'Вібрація', icScreen: 'Тільки екран', textNormal: 'Звичайний', textLarge: 'Великий',
       setStart: 'Що відкривати при запуску', startHome: 'Головну',
       startHint: 'Одразу потрапиш у вправу, без вибору. На головну — хрестиком', startSub: 'Одразу у вправу, без вибору',
       setVoice: 'Голос', voiceCuesLbl: 'Голосові підказки', on: 'Увімк.', off: 'Вимк.',
@@ -105,7 +105,7 @@
       sleepTitle: 'Допомогти заснути', sleepSub: 'Відлік, образи або радіо здалеку',
       calmEyebrow: 'Зараз важко', tileNear: 'Поруч', tileKid: 'Дитині', anchorAdd: 'Моя опора — додай свою фразу',
       greetMorning: 'Доброго ранку', greetDay: 'Добрий день', greetEvening: 'Добрий вечір', greetNight: 'Тиха ніч',
-      fbSound: 'Звук + Вібро', fbVibro: 'Тільки Вібро', fbVisual: 'Лише екран',
+      fbSound: 'Звук + Вібро', fbVibro: 'Тільки Вібро', fbVisual: 'Тільки екран',
       feedbackLabel: 'Режим відгуку', langLabel: 'Мова', sleepModeLabel: 'Режим засинання',
       exit: 'Вийти на головний екран', skip: 'Пропустити',
       ready: 'Приготуйся', inhale: 'Вдих носом', topup: 'Довдих', exhale: 'Повільний видих ротом',
@@ -122,7 +122,7 @@
       toSleep: 'Перейти до засинання', toHome: 'На головну',
       countTitle: 'Зворотний відлік (100 → 0)', countSub: 'Монотонний рахунок назад, темп сповільнюється',
       wordsTitle: 'Образи (Перемішування)', wordsSub: 'Випадкові спокійні слова, {m} хвилин',
-      radioTitle: 'Радіо здалеку', radioSub: 'Тихий голос читає незнайомою мовою — як прогноз погоди вночі',
+      radioTitle: 'Радіо здалеку', radioSub: 'Тихий голос читає іноземною мовою',
       radioLangLbl: 'Мова радіо',
       radioTune: 'Шкала налаштування: потягни, щоб знайти іншу станцію',
       radioGap: 'ніде|між світами|десь між містами|між хвилями|нічний ефір|в морі',
@@ -130,7 +130,7 @@
       bgSound: 'Фоновий звук', bgOff: 'Без', bgBrown: 'Шум', bgRain: 'Дощ',
       noteTap: 'Торкнись екрана, щоб почати одразу', voiceLang: 'Мова озвучення',
       sleepStart: 'Заплющити очі й почати',
-      hintVisual: 'Режим «Лише екран»: без голосу, лише тьмяний текст', hintVisualRadio: 'Режим «Лише екран»: радіо світиться, але мовчить. Щоб чути голос, зміни режим на головному екрані', sleepExit: 'Щоб вийти, утримуй екран 2 секунди',
+      hintVisual: 'Режим «Тільки екран»: без голосу, лише тьмяний текст', hintVisualRadio: 'Режим «Тільки екран»: радіо світиться, але без голосу', sleepExit: 'Щоб вийти, утримуй екран 2 секунди',
       hintNoVoice: 'Голосу для цієї мови на пристрої не знайдено — буде лише текст',
       detox: 'Детокс', detoxBack: 'Назад до Детоксу',
       detoxLead: 'Тут немає завдань і оцінок. Обери те, що зараз ближче',
@@ -226,7 +226,7 @@
       toSleep: 'Continue to sleep', toHome: 'Back to home',
       countTitle: 'Countdown (100 → 0)', countSub: 'Steady counting down, slowing as it goes',
       wordsTitle: 'Images (Shuffle)', wordsSub: 'Random calm words, {m} minutes',
-      radioTitle: 'Distant radio', radioSub: 'A quiet voice reads in an unfamiliar language — like a night weather forecast',
+      radioTitle: 'Distant radio', radioSub: 'A quiet voice reads in a foreign language',
       radioLangLbl: 'Radio language',
       radioTune: 'Tuning dial: drag to find another station',
       radioGap: 'nowhere|between worlds|somewhere between cities|between the waves|night air|at sea',
@@ -234,7 +234,7 @@
       bgSound: 'Background sound', bgOff: 'None', bgBrown: 'Noise', bgRain: 'Rain',
       noteTap: 'Tap the screen to start right away', voiceLang: 'Voice language',
       sleepStart: 'Close your eyes and start',
-      hintVisual: '“Screen only” mode: no voice, only dim text', hintVisualRadio: '“Screen only” mode: the radio glows but stays silent. To hear the voice, change the mode on the home screen', sleepExit: 'To exit, hold the screen for 2 seconds',
+      hintVisual: '“Screen only” mode: no voice, only dim text', hintVisualRadio: '“Screen only” mode: the radio glows, but with no voice', sleepExit: 'To exit, hold the screen for 2 seconds',
       hintNoVoice: 'No voice for this language was found on the device — text only',
       detox: 'Detox', detoxBack: 'Back to Detox',
       detoxLead: 'No tasks, no scores. Pick whatever feels closest right now',
@@ -329,7 +329,7 @@
       toSleep: 'Перейти к засыпанию', toHome: 'На главную',
       countTitle: 'Обратный отсчёт (100 → 0)', countSub: 'Монотонный счёт назад, темп замедляется',
       wordsTitle: 'Образы (Перемешивание)', wordsSub: 'Случайные спокойные слова, {m} минут',
-      radioTitle: 'Радио издалека', radioSub: 'Тихий голос читает на незнакомом языке — как прогноз погоды ночью',
+      radioTitle: 'Радио издалека', radioSub: 'Тихий голос читает на иностранном языке',
       radioLangLbl: 'Язык радио',
       radioTune: 'Шкала настройки: потяни, чтобы найти другую станцию',
       radioGap: 'нигде|между мирами|где-то между городами|между волнами|ночной эфир|в море',
@@ -337,7 +337,7 @@
       bgSound: 'Фоновый звук', bgOff: 'Без', bgBrown: 'Шум', bgRain: 'Дождь',
       noteTap: 'Коснись экрана, чтобы начать сразу', voiceLang: 'Язык озвучки',
       sleepStart: 'Закрыть глаза и начать',
-      hintVisual: 'Режим «Только экран»: без голоса, только тусклый текст', hintVisualRadio: 'Режим «Только экран»: радио светится, но молчит. Чтобы слышать голос, смени режим на главном экране', sleepExit: 'Чтобы выйти, удерживай экран 2 секунды',
+      hintVisual: 'Режим «Только экран»: без голоса, только тусклый текст', hintVisualRadio: 'Режим «Только экран»: радио светится, но без голоса', sleepExit: 'Чтобы выйти, удерживай экран 2 секунды',
       hintNoVoice: 'Голос для этого языка не найден на устройстве — будет только текст',
       detox: 'Детокс', detoxBack: 'Назад к Детоксу',
       detoxLead: 'Здесь нет заданий и оценок. Выбери то, что сейчас ближе',
@@ -1844,7 +1844,7 @@
 
   /* ---- «Моя опора» ----
      Одна фраза для себе або ім'я близької людини. Живе лише в localStorage
-     цього телефона; показується на фіналі практики й у «Побути поруч». */
+     цього телефона; показується на головній і в «Побути поруч». */
   // Новому користувачу — фраза-приклад (її можна змінити чи прибрати);
   // збережений порожній рядок означає «прибрано», і приклад більше не з'являється
   const getAnchor = () => { const v = Store.get('anchorText', null); return (v === null ? tr('anchorExample') : v).trim(); };
@@ -1868,7 +1868,7 @@
     (anchorReturn || leaveToHome)();
   }
 
-  /* ---- Фінал потоку А: тепле слово і м'яке «Як ти зараз?» ----
+  /* ---- Фінал потоку А: одна коротка фраза і м'яке «Як ти зараз?» ----
      Три відповіді без оцінок. Вибір ніде не зберігається — він лише
      підказує наступний крок: повторити, перемкнутися в Детокс чи заснути. */
   const FEEL = {
@@ -1880,8 +1880,7 @@
   let feelChoice = null;
   function finishFlowA() {
     stopEverything();
-    $('final-warm').textContent = warmWord();
-    $('final-anchor').textContent = quoteAnchor();
+    $('final-text').hidden = false;
     $('final-ask').hidden = false;
     $('final-next').hidden = true;
     showScreen('s-a-final');
@@ -1892,6 +1891,7 @@
     $('final-go').textContent = tr(feelChoice.label);
     $('final-alt').hidden = !feelChoice.alt;
     if (feelChoice.alt) $('final-alt').textContent = tr(feelChoice.altLabel);
+    $('final-text').hidden = true;
     $('final-ask').hidden = true;
     $('final-next').hidden = false;
     // малий екран чи великий текст: кнопки можуть бути нижче краю — докручуємо до них
@@ -2166,9 +2166,9 @@
   }
 
   /* Один «такт» сна: показать текст и подать сигнал согласно режиму отклика.
-     Звук + Вібро і Тільки Вібро → голос; Лише візуал → тільки тьмяний текст. */
+     Звук + Вібро і Тільки Вібро → голос; Тільки екран → лише тьмяний текст. */
   /* У сні вібрації немає взагалі: вона будить. Голос звучить і в режимі
-     «Звук + Вібро», і в «Тільки Вібро»; мовчить лише «Лише візуал».
+     «Звук + Вібро», і в «Тільки Вібро»; мовчить лише «Тільки екран».
      Шум (якщо ввімкнено) стишується разом із голосом, щоб слова
      весь час лишалися ледь-ледь гучнішими за нього. */
   const sleepVoice = () => settings.feedback !== 'visual';
@@ -2570,7 +2570,7 @@
       document.querySelectorAll('#sr-dial .sr-city').forEach((el) => {
         el.hidden = !this.list.some((l) => l.key === el.dataset.key);
       });
-      if (sleepVoice()) this._audio(); // «Лише екран» — без жодного звуку
+      if (sleepVoice()) this._audio(); // «Тільки екран» — без жодного звуку
       this._paint();
       this.wake(4000);
     },
@@ -2801,7 +2801,7 @@
       const p = Math.min(1, (performance.now() - started) / sleepMs());
       if (p >= 1 || t.cancelled) break;
       if (settings.bg !== 'off') Sound.setNoiseLevel(NOISE_LEVEL[settings.bg] * (1 - p * 0.6), 2);
-      // «Лише екран»: приймач світиться, місяць росте, але голосу й мелодій немає
+      // «Тільки екран»: приймач світиться, місяць росте, але голосу й мелодій немає
       if (!sleepVoice()) { await wait(Math.min(2000, Math.max(50, sleepMs() * (1 - p))), t); continue; }
       const rl = Tuner.current(), sig = Tuner.switched;
       if (!rl) { await Promise.race([sig, wait(1500, t)]); if (t.cancelled) return; continue; }
@@ -4182,7 +4182,7 @@
     paintRadioLangs();
     const pick = radioLang();
     stopVoice();
-    if (!sleepVoice()) return; // «Лише екран»: без зразка голосу
+    if (!sleepVoice()) return; // «Тільки екран»: без зразка голосу
     if (pick && pick.rec && Sound.ready) {
       // зразок — перші секунди вступу; таймер не зачепить інший звук, що почався після
       Clips.play(radioClip(pick.key, 1), SPEECH_BASE_VOLUME);
@@ -4193,7 +4193,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 82;
+  const APP_VERSION = 84;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
@@ -4517,7 +4517,7 @@
     $('a-exit').addEventListener('click', goHome);
     // Навігація по етапах: натискання на сегмент прогресу відкриває цей етап
     progressA.forEach((b, i) => b.addEventListener('click', () => startStageA(i)));
-    let quietMode = 'vibro'; // тихий режим, до якого повертає динамік: «Лише екран» лишається «Лише екран»
+    let quietMode = 'vibro'; // тихий режим, до якого повертає динамік: «Тільки екран» лишається «Тільки екран»
     $('a-voice').addEventListener('click', () => {
       if (!soundOn()) quietMode = settings.feedback;
       const v = soundOn() ? quietMode : 'sound';

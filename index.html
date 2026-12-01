@@ -50,7 +50,7 @@
         <div class="intro-modes">
           <span class="is-on"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><b data-i18n="icVoice">Звук</b></span>
           <span><svg class="ico ico--amber" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="4" width="8" height="16" rx="2"/><path d="M4.5 9v6M19.5 9v6"/></svg><b data-i18n="icVibro">Вібрація</b></span>
-          <span><svg class="ico ico--soft" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></svg><b data-i18n="icScreen">Лише екран</b></span>
+          <span><svg class="ico ico--soft" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5S2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.6"/></svg><b data-i18n="icScreen">Тільки екран</b></span>
         </div>
         <h1 class="intro-title" data-i18n="introT2">Звук веде тебе</h1>
         <p class="intro-text" data-i18n="introP2">Не треба нічого читати: вдих і видих можна почути й відчути. Коли поруч люди — вистачить вібрації або тихого світла на екрані</p>
@@ -79,10 +79,11 @@
             <path d="M16 2.5v3M16 26.5v3M2.5 16h3M26.5 16h3M6.5 6.5l2.1 2.1M23.4 23.4l2.1 2.1M6.5 25.5l2.1-2.1M23.4 8.6l2.1-2.1"/>
           </g>
           <circle cx="16" cy="16" r="8.2" fill="#F5C66E"/>
-          <g fill="none" stroke="#8A5A22" stroke-width="1.5" stroke-linecap="round">
-            <path d="M12.4 15.2q1.2-1.2 2.4 0M17.2 15.2q1.2-1.2 2.4 0M13.2 18.4q2.8 2.4 5.6 0"/>
+          <!-- щічки окремо від рота: на кінчиках усмішки вони робили її дивною -->
+          <circle cx="10.9" cy="17.1" r="1.05" fill="#F29C82" opacity=".7"/><circle cx="21.1" cy="17.1" r="1.05" fill="#F29C82" opacity=".7"/>
+          <g fill="none" stroke="#8A5A22" stroke-width="1.35" stroke-linecap="round">
+            <path d="M11.5 14.9q1.2-1.5 2.4 0M18.1 14.9q1.2-1.5 2.4 0M13.5 17.9q2.5 2.9 5 0"/>
           </g>
-          <circle cx="11.9" cy="18.2" r="1.2" fill="#F29C82" opacity=".7"/><circle cx="20.1" cy="18.2" r="1.2" fill="#F29C82" opacity=".7"/>
         </svg>
         <svg class="greet-ico greet-ico--moon" viewBox="0 0 32 32" aria-hidden="true">
           <path d="M20.5 4.5A12 12 0 1 0 27.5 21 10 10 0 0 1 20.5 4.5Z" fill="#F2D9A6"/>
@@ -133,7 +134,7 @@
     </button>
   </section>
 
-  <!-- Налаштування: мова, іконка, оновлення, приватність -->
+  <!-- Налаштування: вигляд, звук, вправи, мова, про застосунок -->
   <section class="screen screen--flow" id="s-settings" hidden>
     <header class="flow-head">
       <h1 class="flow-title" data-i18n="settings">Налаштування</h1>
@@ -144,17 +145,6 @@
       <section class="set-group">
         <h2 class="set-group__title" data-i18n="grpLook">Вигляд</h2>
         <div class="set-card">
-          <div class="set-block set-fold">
-            <div class="set-row">
-              <span class="set-label" id="lbl-lang" data-i18n="setLang">Мова</span>
-              <button class="set-value" type="button" aria-expanded="false" aria-controls="set-lang" aria-describedby="lbl-lang"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-            </div>
-            <div class="segmented segmented--line" id="set-lang" role="radiogroup" data-i18n-aria="setLang" hidden>
-              <button type="button" role="radio" data-value="uk">Українська</button>
-              <button type="button" role="radio" data-value="en">English</button>
-              <button type="button" role="radio" data-value="ru">Русский</button>
-            </div>
-          </div>
           <div class="set-block">
             <span class="set-label" data-i18n="setTheme">Вигляд</span>
             <div class="theme-pick" id="set-theme" role="radiogroup" data-i18n-aria="setTheme">
@@ -239,6 +229,23 @@
               <button type="button" role="radio" data-value="8" data-i18n="min8">8 хв</button>
               <button type="button" role="radio" data-value="15" data-i18n="min15">15 хв</button>
               <button type="button" role="radio" data-value="25" data-i18n="min25">25 хв</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Мова: її змінюють рідко, тому вона внизу -->
+      <section class="set-group">
+        <div class="set-card">
+          <div class="set-block set-fold">
+            <div class="set-row">
+              <span class="set-label" id="lbl-lang" data-i18n="setLang">Мова</span>
+              <button class="set-value" type="button" aria-expanded="false" aria-controls="set-lang" aria-describedby="lbl-lang"><span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+            </div>
+            <div class="segmented segmented--line" id="set-lang" role="radiogroup" data-i18n-aria="setLang" hidden>
+              <button type="button" role="radio" data-value="uk">Українська</button>
+              <button type="button" role="radio" data-value="en">English</button>
+              <button type="button" role="radio" data-value="ru">Русский</button>
             </div>
           </div>
         </div>
@@ -570,10 +577,8 @@
 
   <!-- Фінал Потоку А -->
   <section class="screen screen--center" id="s-a-final" hidden>
-    <div class="final-text">
-      <p class="lead" id="final-warm"></p>
-      <p class="muted soft-hint" data-i18n="finalText">Кілька хвилин для себе — це вже добре</p>
-      <p class="anchor-line" id="final-anchor"></p>
+    <div class="final-text" id="final-text">
+      <p class="lead" data-i18n="finalText">Кілька хвилин для себе — це вже добре</p>
     </div>
     <!-- М'яке «Як ти зараз?»: відповідь нікуди не зберігається, лише підказує наступний крок -->
     <div class="stack" id="final-ask">
@@ -611,7 +616,7 @@
         <div class="tab-wrap">
           <button type="button" role="radio" data-value="radio" id="tab-radio">
             <span class="tabs__title" data-i18n="radioTitle">Радіо здалеку</span>
-            <span class="tabs__sub" data-i18n="radioSub">Тихий голос читає незнайомою мовою — як прогноз погоди вночі</span>
+            <span class="tabs__sub" data-i18n="radioSub">Тихий голос читає іноземною мовою</span>
           </button>
           <!-- Мова радіо: кожне натискання — наступна з наявних (ES → IT → PT → RO) -->
           <button type="button" class="lang-chip" id="radio-lang" hidden></button>
@@ -629,8 +634,10 @@
 
       <p class="hint" id="radio-hint" hidden></p>
 
-      <p class="hint" id="voice-hint" hidden></p>
     </div>
+
+    <!-- Завжди на видноті, над кнопкою: у списку її на малих екранах не було видно -->
+    <p class="hint hint--pinned" id="voice-hint" role="status" hidden></p>
 
     <button class="btn btn--amber" id="btn-sleep-start" type="button" data-i18n="sleepStart">Заплющити очі й почати</button>
   </section>
