@@ -305,7 +305,6 @@ html[data-theme="dawn"] { --fog-a: .2; --fog-b: .17; }
 :root[data-theme="dawn"] .greet-ico--sun > g:first-of-type { stroke: #B3651B; opacity: 1; }
 :root[data-theme="dawn"] .greet-ico--sun > g:last-of-type,
 :root[data-theme="dawn"] .greet-ico--moon > g { stroke: #FFF3DF; }
-:root[data-theme="dawn"] .greet-ico--sun > circle:not(:first-of-type) { fill: #E39A5E; }
 .gear-btn {
   flex: none; width: 44px; height: 44px; padding: 0;
   display: grid; place-items: center;
