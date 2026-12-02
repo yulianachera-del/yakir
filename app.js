@@ -469,6 +469,12 @@
         this.ctx.resume().catch(() => {});
       }
     },
+    /* Кінець сну: повністю вимикаємо звуковий канал (тиша теж тримає його
+       увімкненим і витрачає батарею). Наступний дотик чи повернення в
+       застосунок вмикає його знову (unlock / resume). */
+    sleep() {
+      if (this.ctx && this.ctx.state === 'running') this.ctx.suspend().catch(() => {});
+    },
     get ready() { return !!this.ctx; },
 
     /* Шини гучності з Налаштувань: noise — шум сну, rain — дощ (сон, «Побути
@@ -482,7 +488,7 @@
           const l = c.createDynamicsCompressor();
           l.threshold.value = -3; l.knee.value = 3; l.ratio.value = 12;
           l.attack.value = 0.003; l.release.value = 0.25;
-          l.connect(c.destination);
+          l.connect(this._waveOut());
           this._limiter = l;
         }
         const g = c.createGain();
@@ -504,6 +510,70 @@
         this._voiceBus = g;
       }
       return this._voiceBus;
+    },
+    /* ---- Хвилі гучності у сні ----
+       Усе, що звучить уві сні (шум, дощ, голос, радіо), проходить через один
+       «хвильовий» регулятор після обмежувача. Гучність довго-довго
+       стихає (≈ 60 с), потім за ≈ 15 с плавно, без поштовху, трохи
+       піднімається — і знову є куди стихати. Кожна наступна хвиля
+       нижча за попередню: пік знижується на 30 %, а дно — з −4,5 до −12 дБ.
+       Голос телефона (синтезатор) не йде через Web Audio, тому для нього
+       та сама хвиля множиться на гучність кожної фрази (waveLevel). */
+    _waveOut() {
+      if (!this._waveGain) {
+        this._waveGain = this.ctx.createGain();
+        this._waveGain.connect(this.ctx.destination);
+      }
+      return this._waveGain;
+    },
+    wave: { on: false, t0: 0, total: 0, cyc: [], end: 0, timer: 0 },
+    /* Рівень хвилі (0..1) через e секунд після початку сну */
+    waveAt(e) {
+      const w = this.wave;
+      while (w.end <= e) { const L = 72 + Math.random() * 24; w.cyc.push([w.end, L]); w.end += L; }
+      let i = w.cyc.length - 1;
+      while (i > 0 && w.cyc[i][0] > e) i--;
+      const [s, L] = w.cyc[i], u = (e - s) / L, p = Math.min(1, e / w.total);
+      const peak = 1 - 0.3 * p, trough = peak * (0.6 - 0.35 * p), DOWN = 0.8;
+      // 1 на піку, 0 на дні; косинус — без зламів на стику
+      const x = u < DOWN ? 0.5 + 0.5 * Math.cos(Math.PI * u / DOWN) : 0.5 - 0.5 * Math.cos(Math.PI * (u - DOWN) / (1 - DOWN));
+      // у логарифмічній шкалі: спад чути рівномірним, а не різким на початку
+      return Math.exp(Math.log(trough) + (Math.log(peak) - Math.log(trough)) * x);
+    },
+    waveLevel() {
+      const w = this.wave;
+      return w.on ? this.waveAt((performance.now() - w.t0) / 1000) : 1;
+    },
+    waveStart(totalMs) {
+      this.waveStop(true);
+      const w = this.wave;
+      w.on = true; w.t0 = performance.now(); w.total = Math.max(60, totalMs / 1000);
+      w.cyc = []; w.end = 0;
+      const tick = (first) => {
+        if (!w.on || !this._waveGain) return;
+        const g = this._waveGain.gain, now = this.ctx.currentTime, v = this.waveLevel();
+        g.cancelScheduledValues(now);
+        if (first) g.setValueAtTime(v, now); else g.setTargetAtTime(v, now, 1);
+      };
+      if (this.ctx) {
+        this._waveOut(); this._out('fx'); // регулятор і обмежувач вже на місці
+        tick(true);
+        w.timer = setInterval(() => tick(false), 1000);
+      }
+    },
+    waveStop(instant) {
+      const w = this.wave;
+      clearInterval(w.timer); clearTimeout(w.reset);
+      if (!w.on && !instant) return;
+      w.on = false;
+      const back = () => {
+        if (!this._waveGain) return;
+        const g = this._waveGain.gain, now = this.ctx.currentTime;
+        g.cancelScheduledValues(now);
+        g.setValueAtTime(1, now);
+      };
+      // не одразу: шум ще стихає (до 1 с), і підскок гучності його б вигукнув
+      if (instant) back(); else w.reset = setTimeout(back, 1500);
     },
     setVolume(level) {
       Object.values(this.buses).forEach((g) => g.gain.setTargetAtTime(VOL_GAIN[level] || 1, this.ctx.currentTime, 0.15));
@@ -1366,6 +1436,9 @@
       this.wanted = false;
       const K = plugin('KeepAwake');
       if (K) K.allowSleep().catch(() => {});
+      // наш модуль знімає «не вимикати екран» ще й з подань, а не лише з вікна
+      const imm = plugin('Immersive');
+      if (imm && imm.release) imm.release().then((r) => { Wake.last = r; }).catch(() => {});
       if (this.lock) { this.lock.release().catch(() => {}); this.lock = null; }
     },
   };
@@ -1444,6 +1517,7 @@
        переходит на вибро/визуал. onFail срабатывает при ошибке движка. */
     speak(text, lang, rate, volume, onFail) {
       if (!this.available(lang)) return false;
+      volume *= Sound.waveLevel(); // хвиля сну (записаний голос іде через Web Audio, цей — ні)
       if (this.tts) {
         // нова фраза перериває попередню (QUEUE_FLUSH усередині модуля)
         this.tts.speak({
@@ -1481,6 +1555,7 @@
        коли фразу дочитано (або сталася помилка). */
     speakForeign(text, tag, rate, volume, interrupt) {
       const pitch = 0.78; // нижчий, рівніший голос
+      volume *= Sound.waveLevel(); // хвиля сну
       if (this.tts) {
         // У черзі (QUEUE_ADD = 1): фраза дочитується до кінця, а не обривається
         // наступною. Перервати можна лише зразок мови (interrupt).
@@ -2226,6 +2301,7 @@
     }, 2000);
     Wake.on();
     if (settings.bg !== 'off') Sound.startNoise(6, NOISE_LEVEL[settings.bg], settings.bg);
+    Sound.waveStart(sleepMs()); // гучність хвилями: довго стихає, трохи підіймається й знову стихає
     ({ count: runCountdown, words: runWords, radio: runRadio }[settings.sleepMode] || runCountdown)(t);
   }
 
@@ -2878,8 +2954,9 @@
     endSleep(t);
   }
 
-  /* Автоотключение: текст гаснет, шум затухает за 10 секунд, затем полная
-     тишина и снятие Wake Lock — телефон может погасить экран сам. */
+  /* Кінець сну: текст гасне, шум стихає за 10 секунд, далі повна тиша:
+     застосунок дозволяє екрану згаснути й вимикає звуковий канал, тож
+     телефон вимикає екран і блокується так, як задано в його налаштуваннях. */
   async function endSleep(t) {
     sleepText.classList.add('fade');
     Tuner.stop(2);
@@ -2889,8 +2966,10 @@
     stopVoice();
     Sound.stopNoise(10);
     await wait(10500, t);
+    Sound.waveStop(true); // усе вже стихло — регулятор повертаємо на 1
     sleepText.textContent = '';
-    Wake.off();
+    Wake.off(); // далі телефон гасне й блокується за своїм тайм-аутом екрана
+    Sound.sleep();
   }
 
   /* ---- Защита от случайного выхода: удержание 2 секунды ---- */
@@ -4085,6 +4164,7 @@
     Tuner.stop();
     Sound.stopAmbient(0.8);
     Sound.stopNoise(0.8);
+    Sound.waveStop(); // після затухання шуму (0,8 с): інакше звук підскочить
     Wake.off();
     nearLeave();
   }
@@ -4193,7 +4273,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 87;
+  const APP_VERSION = 89;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
