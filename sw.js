@@ -1,10 +1,13 @@
 /* Service Worker: при установке кладёт все файлы приложения в кэш,
    дальше отвечает из кэша (cache-first) — приложение работает без сети.
    При обновлении файлов увеличьте номер версии в CACHE. */
-const CACHE = 'anchor-v92'; // разом із APP_VERSION в app.js
+const CACHE = 'anchor-v93'; // разом із APP_VERSION в app.js
 /* Прослухані записи «Радіо» (es, it, ro) живуть окремо й переживають оновлення.
-   Якщо самі записи зміняться — збільшити номер тут. */
-const RADIO_CACHE = 'anchor-radio-1';
+   Якщо самі записи зміняться — збільшити номер тут і вписати їх у RADIO_REDONE. */
+const RADIO_CACHE = 'anchor-radio-2';
+// Записи, змінені для anchor-radio-2 (румунські — з довшими паузами):
+// їхні старі копії не переносимо, решту радіо переносимо, щоб не качати знову
+const RADIO_REDONE = /\/audio\/radio-ro\//;
 const isRadio = (url) => /\/audio\/radio-(es|it|ro)\//.test(url);
 const ASSETS = [
   './',
@@ -69,7 +72,7 @@ self.addEventListener('activate', (event) => {
           try {
             const cache = await caches.open(k);
             for (const req of await cache.keys()) {
-              if (!isRadio(req.url) || await radio.match(req)) continue;
+              if (!isRadio(req.url) || RADIO_REDONE.test(req.url) || await radio.match(req)) continue;
               const res = await cache.match(req);
               if (res) await radio.put(req, res);
             }
