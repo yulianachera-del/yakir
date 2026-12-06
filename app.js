@@ -31,6 +31,7 @@
     sleepMin: Store.get('sleepMin', '8'),      // 8 | 15 | 25 — тривалість сну
     textSize: Store.get('textSize', 'normal'), // normal | large
     start: Store.get('start', 'home'),         // home | calm | near — що відкривати при запуску
+    showKid: Store.get('showKid', '1') !== '0', // плитка «Дитині» на головній; типово показується
     // normal | slow. Поки рядок «Темп голосу» прихований (#speed-row) — завжди
     // звичайний; з поверненням рядка: Store.get('voiceSpeed', 'normal')
     voiceSpeed: 'normal',
@@ -103,7 +104,7 @@
       anchorSave: 'Зберегти', anchorClear: 'Прибрати', anchorSaved: 'Збережено. Хай ця фраза гріє тебе',
       back: 'Назад',
       sleepTitle: 'Допомогти заснути', sleepSub: 'Відлік, образи або радіо здалеку',
-      calmEyebrow: 'Зараз важко', tileNear: 'Поруч', tileKid: 'Дитині', anchorAdd: 'Моя опора — додай свою фразу',
+      calmEyebrow: 'Зараз важко', tileNear: 'Поруч', tileKid: 'Дитині', kidTileLbl: 'Кнопка «Дитині» на головній', anchorAdd: 'Моя опора — додай свою фразу',
       greetMorning: 'Доброго ранку', greetDay: 'Добрий день', greetEvening: 'Добрий вечір', greetNight: 'Тиха ніч',
       fbSound: 'Звук + Вібро', fbVibro: 'Тільки Вібро', fbVisual: 'Тільки екран',
       feedbackLabel: 'Режим відгуку', langLabel: 'Мова', sleepModeLabel: 'Режим засинання',
@@ -130,7 +131,7 @@
       bgSound: 'Фоновий звук', bgOff: 'Без', bgBrown: 'Шум', bgRain: 'Дощ',
       noteTap: 'Торкнись екрана, щоб почати одразу', voiceLang: 'Мова озвучення',
       sleepStart: 'Заплющити очі й почати',
-      hintVisual: 'Режим «Тільки екран»: без голосу, лише тьмяний текст', hintVisualRadio: 'Режим «Тільки екран»: радіо світиться, але без голосу', sleepExit: 'Щоб вийти, утримуй екран 2 секунди',
+      hintVisual: 'Режим «Тільки екран»: без голосу, лише тьмяний текст', hintVisualRadio: 'Режим «Тільки екран»: радіо світиться, але без голосу', sleepExit: 'Щоб вийти, утримуй екран 2 секунди', sleepMore: 'Ще трошки\u00A0· {m}\u00A0хв', sleepMoreAria: 'Ще одне коло сну на {m} хвилин',
       hintNoVoice: 'Голосу для цієї мови на пристрої не знайдено — буде лише текст',
       detox: 'Детокс', detoxBack: 'Назад до Детоксу',
       detoxLead: 'Тут немає завдань і оцінок. Обери те, що зараз ближче',
@@ -206,7 +207,7 @@
       anchorSave: 'Save', anchorClear: 'Remove', anchorSaved: 'Saved. Let these words keep you warm',
       back: 'Back',
       sleepTitle: 'Help me sleep', sleepSub: 'Countdown, images or distant radio',
-      calmEyebrow: 'Hard right now', tileNear: 'Be near', tileKid: 'For a child', anchorAdd: 'My anchor — add your phrase',
+      calmEyebrow: 'Hard right now', tileNear: 'Be near', tileKid: 'For a child', kidTileLbl: '“For a child” button on the home screen', anchorAdd: 'My anchor — add your phrase',
       greetMorning: 'Good morning', greetDay: 'Good afternoon', greetEvening: 'Good evening', greetNight: 'Quiet night',
       fbSound: 'Sound + Vibration', fbVibro: 'Vibration only', fbVisual: 'Screen only',
       feedbackLabel: 'Feedback mode', langLabel: 'Language', sleepModeLabel: 'Sleep mode',
@@ -234,7 +235,7 @@
       bgSound: 'Background sound', bgOff: 'None', bgBrown: 'Noise', bgRain: 'Rain',
       noteTap: 'Tap the screen to start right away', voiceLang: 'Voice language',
       sleepStart: 'Close your eyes and start',
-      hintVisual: '“Screen only” mode: no voice, only dim text', hintVisualRadio: '“Screen only” mode: the radio glows, but with no voice', sleepExit: 'To exit, hold the screen for 2 seconds',
+      hintVisual: '“Screen only” mode: no voice, only dim text', hintVisualRadio: '“Screen only” mode: the radio glows, but with no voice', sleepExit: 'To exit, hold the screen for 2 seconds', sleepMore: 'A little more\u00A0· {m}\u00A0min', sleepMoreAria: 'One more sleep round of {m} minutes',
       hintNoVoice: 'No voice for this language was found on the device — text only',
       detox: 'Detox', detoxBack: 'Back to Detox',
       detoxLead: 'No tasks, no scores. Pick whatever feels closest right now',
@@ -310,7 +311,7 @@
       anchorSave: 'Сохранить', anchorClear: 'Убрать', anchorSaved: 'Сохранено. Пусть эта фраза греет тебя',
       back: 'Назад',
       sleepTitle: 'Помочь уснуть', sleepSub: 'Отсчёт, образы или радио издалека',
-      calmEyebrow: 'Сейчас тяжело', tileNear: 'Рядом', tileKid: 'Ребёнку', anchorAdd: 'Моя опора — добавь свою фразу',
+      calmEyebrow: 'Сейчас тяжело', tileNear: 'Рядом', tileKid: 'Ребёнку', kidTileLbl: 'Кнопка «Ребёнку» на главной', anchorAdd: 'Моя опора — добавь свою фразу',
       greetMorning: 'Доброе утро', greetDay: 'Добрый день', greetEvening: 'Добрый вечер', greetNight: 'Тихой ночи',
       fbSound: 'Звук + Вибро', fbVibro: 'Только Вибро', fbVisual: 'Только экран',
       feedbackLabel: 'Режим отклика', langLabel: 'Язык', sleepModeLabel: 'Режим засыпания',
@@ -337,7 +338,7 @@
       bgSound: 'Фоновый звук', bgOff: 'Без', bgBrown: 'Шум', bgRain: 'Дождь',
       noteTap: 'Коснись экрана, чтобы начать сразу', voiceLang: 'Язык озвучки',
       sleepStart: 'Закрыть глаза и начать',
-      hintVisual: 'Режим «Только экран»: без голоса, только тусклый текст', hintVisualRadio: 'Режим «Только экран»: радио светится, но без голоса', sleepExit: 'Чтобы выйти, удерживай экран 2 секунды',
+      hintVisual: 'Режим «Только экран»: без голоса, только тусклый текст', hintVisualRadio: 'Режим «Только экран»: радио светится, но без голоса', sleepExit: 'Чтобы выйти, удерживай экран 2 секунды', sleepMore: 'Ещё немножко\u00A0· {m}\u00A0мин', sleepMoreAria: 'Ещё один круг сна на {m} минут',
       hintNoVoice: 'Голос для этого языка не найден на устройстве — будет только текст',
       detox: 'Детокс', detoxBack: 'Назад к Детоксу',
       detoxLead: 'Здесь нет заданий и оценок. Выбери то, что сейчас ближе',
@@ -522,9 +523,29 @@
     _waveOut() {
       if (!this._waveGain) {
         this._waveGain = this.ctx.createGain();
-        this._waveGain.connect(this.ctx.destination);
+        // «з-під води»: на початку нового кола верхи спершу приглушені, потім відкриваються
+        this._lp = this.ctx.createBiquadFilter();
+        this._lp.type = 'lowpass'; this._lp.Q.value = 0.5; this._lp.frequency.value = this.ctx.sampleRate / 2;
+        this._waveGain.connect(this._lp).connect(this._softClip(this.ctx.destination));
       }
       return this._waveGain;
+    },
+    /* Останній захист від перевантаження. Обмежувач браузера сам трохи
+       підсилює звук, і піки голосу виходили за 1,0 — телефон їх обрізав, а це
+       чути як тріск. Тут усе тихіше за 0,8 проходить без змін, а гучніші піки
+       плавно заокруглюються, не доходячи до 1,0. */
+    _softClip(out) {
+      const c = this.ctx, pre = c.createGain(), sh = c.createWaveShaper(), R = 1.5, K = 0.8, N = 4097;
+      const curve = new Float32Array(N);
+      for (let i = 0; i < N; i++) {
+        const u = R * (i / (N - 1) * 2 - 1), a = Math.abs(u); // форма бачить вхід −1…1 як −1,5…1,5
+        curve[i] = Math.sign(u) * (a <= K ? a : K + (1 - K) * Math.tanh((a - K) / (1 - K)));
+      }
+      sh.curve = curve; sh.oversample = '2x';
+      pre.gain.value = 1 / R;
+      pre.connect(sh).connect(out);
+      this._clipOut = sh; // вихід — те, що йде в динамік (для перевірки)
+      return pre; // вхід обмежувача
     },
     wave: { on: false, t0: 0, total: 0, cyc: [], end: 0, timer: 0 },
     /* Рівень хвилі (0..1) через e секунд після початку сну */
@@ -544,16 +565,30 @@
       const w = this.wave;
       return w.on ? this.waveAt((performance.now() - w.t0) / 1000) : 1;
     },
-    waveStart(totalMs) {
+    /* emerge — секунд «виринання»: нове коло починається з тиші й глухого,
+       ніби з-під води, звуку; гучність і верхи повільно повертаються */
+    waveStart(totalMs, emerge = 0) {
       this.waveStop(true);
       const w = this.wave;
       w.on = true; w.t0 = performance.now(); w.total = Math.max(60, totalMs / 1000);
-      w.cyc = []; w.end = 0;
+      w.cyc = []; w.end = 0; w.holdUntil = performance.now() + (emerge ? emerge * 1000 + 300 : 0);
       const tick = (first) => {
         if (!w.on || !this._waveGain) return;
+        if (!first && performance.now() < w.holdUntil) return; // поки виринає — не заважаємо
         const g = this._waveGain.gain, now = this.ctx.currentTime, v = this.waveLevel();
-        g.cancelScheduledValues(now);
-        if (first) g.setValueAtTime(v, now); else g.setTargetAtTime(v, now, 1);
+        // підхоплюємо з поточного рівня: просте скасування повертало б наростання до тиші (провал)
+        if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(now);
+        else { const cur = g.value; g.cancelScheduledValues(now); g.setValueAtTime(cur, now); }
+        if (first && emerge) {
+          g.setValueAtTime(0.0001, now);
+          g.exponentialRampToValueAtTime(Math.max(0.001, v), now + emerge);
+          const f = this._lp.frequency, top = this.ctx.sampleRate / 2;
+          f.cancelScheduledValues(now);
+          f.setValueAtTime(240, now);
+          f.exponentialRampToValueAtTime(top * 0.98, now + emerge * 1.2);
+          f.setValueAtTime(top, now + emerge * 1.2 + 0.05);
+        } else if (first) g.setValueAtTime(v, now);
+        else g.setTargetAtTime(v, now, 1);
       };
       if (this.ctx) {
         this._waveOut(); this._out('fx'); // регулятор і обмежувач вже на місці
@@ -561,16 +596,32 @@
         w.timer = setInterval(() => tick(false), 1000);
       }
     },
+    /* Кінець сну: усе, що звучить (голос, радіо, мелодія, шум), разом
+       плавно стихає за sec секунд — навіть посеред фрази. Регулятор
+       повертається на 1 лише після того, як усе вже вимкнено (waveStop). */
+    fadeOut(sec) {
+      const w = this.wave;
+      clearInterval(w.timer); clearTimeout(w.reset);
+      w.on = false; w.fading = true;
+      if (!this.ctx) return;
+      const g = this._waveOut().gain, now = this.ctx.currentTime, v = Math.max(0.0001, g.value);
+      g.cancelScheduledValues(now);
+      g.setValueAtTime(v, now);
+      g.exponentialRampToValueAtTime(0.0001, now + sec); // за слухом — рівне стихання, без обриву наприкінці
+    },
     waveStop(instant) {
       const w = this.wave;
       clearInterval(w.timer); clearTimeout(w.reset);
-      if (!w.on && !instant) return;
-      w.on = false;
+      if (!w.on && !w.fading && !instant) return;
+      w.on = false; w.fading = false;
       const back = () => {
         if (!this._waveGain) return;
         const g = this._waveGain.gain, now = this.ctx.currentTime;
         g.cancelScheduledValues(now);
         g.setValueAtTime(1, now);
+        const f = this._lp.frequency;
+        f.cancelScheduledValues(now);
+        f.setValueAtTime(this.ctx.sampleRate / 2, now); // фільтр знову прозорий
       };
       // не одразу: шум ще стихає (до 1 с), і підскок гучності його б вигукнув
       if (instant) back(); else w.reset = setTimeout(back, 1500);
@@ -2275,8 +2326,10 @@
     sleepHintTimer = setTimeout(() => el.classList.remove('show'), ms);
   }
 
-  function startSleep() {
+  /* again — «Ще трошки»: нове коло тієї самої тривалості; звук виринає з тиші */
+  function startSleep(again = false) {
     const t = newToken();
+    $('sleep-more').hidden = true;
     clearTimeout(previewTimer); // зразок гучності чи фону більше не вимкне справжній фон сну
     stopVoice(); // зразок мови радіо, якщо ще звучить
     showScreen('s-b2');
@@ -2289,7 +2342,7 @@
     radioArt.toggleAttribute('hidden', !(settings.sleepMode === 'radio' && radioLang()));
     enterFullscreen();
     sleepText.textContent = '';
-    showSleepHint(7000);
+    if (!again) showSleepHint(7000);
     // Місяць росте рівно за обрану тривалість (8/15/25 хв): повний — кінець
     $('sleep-time').classList.remove('fade');
     const moonStart = Date.now(), moonMs = sleepMs();
@@ -2301,8 +2354,9 @@
     }, 2000);
     Wake.on();
     if (settings.bg !== 'off') Sound.startNoise(6, NOISE_LEVEL[settings.bg], settings.bg);
-    Sound.waveStart(sleepMs()); // гучність хвилями: довго стихає, трохи підіймається й знову стихає
-    ({ count: runCountdown, words: runWords, radio: runRadio }[settings.sleepMode] || runCountdown)(t);
+    // гучність хвилями: довго стихає, трохи підіймається й знову стихає; нове коло — виринає за 12 с
+    Sound.waveStart(sleepMs(), again ? 12 : 0);
+    ({ count: runCountdown, words: runWords, radio: runRadio }[settings.sleepMode] || runCountdown)(t, again);
   }
 
   /* Тривалість із Налаштувань: під неї підбирається надбавка до паузи. Якщо
@@ -2459,6 +2513,8 @@
   const RADIO_REC = Object.fromEntries(Object.entries(RADIO_SECTIONS).map(([k, s]) => [k, s.reduce((a, b) => a + b, 0)]));
   /* Номер першого шматка кожного пункту: [1, 6, 12, …] */
   const radioStarts = (key) => { let n = 1; return RADIO_SECTIONS[key].map((c) => { const s = n; n += c; return s; }); };
+  /* Румунські записи на ~2 дБ гучніші за інші й перевантажували звук (піки понад 1,0) */
+  const RADIO_GAIN = { ro: 0.78 };
   const radioClip = (key, i) => `radio-${key}/r-${String(i).padStart(2, '0')}.mp3`;
   /* Чи всі записи станції збережені в телефоні (для сайту без інтернету) */
   const radioSaved = (key) => Promise.all(Array.from({ length: RADIO_REC[key] || 0 }, (_, i) => caches.match('audio/' + radioClip(key, i + 1))))
@@ -2863,12 +2919,16 @@
   /* «Радіо»: одна передача для запису й для голосу телефону. Звучить
      станція, на якій стоїть шкала; перемикання обриває фразу, а нова
      станція починається з середини — ніби передача вже йшла. */
-  async function runRadio(t) {
+  async function runRadio(t, again) {
     if (!radioLang()) { runCountdown(t); return; }
     sleepText.classList.remove('is-word');
     sleepText.textContent = '';
     Tuner.start();
+    if (again) Tuner.mid = true; // нове коло: передача ніби й не переривалася — з довільного місця пункту
     const started = performance.now();
+    // час вийшов — не чекаємо кінця шматка: endSleep плавно приглушить те, що звучить
+    const over = () => performance.now() - started >= sleepMs();
+    const ending = wait(sleepMs(), t);
     const bags = {}, prog = {}; // bags — фрази голосу телефону, prog — де ми в записаній передачі
     const first = Tuner.current();
     if (first && first.rec && sleepVoice()) Clips.preload(radioClip(first.key, 1));
@@ -2880,7 +2940,7 @@
       // «Тільки екран»: приймач світиться, місяць росте, але голосу й мелодій немає
       if (!sleepVoice()) { await wait(Math.min(2000, Math.max(50, sleepMs() * (1 - p))), t); continue; }
       const rl = Tuner.current(), sig = Tuner.switched;
-      if (!rl) { await Promise.race([sig, wait(1500, t)]); if (t.cancelled) return; continue; }
+      if (!rl) { await Promise.race([sig, wait(1500, t), ending]); if (t.cancelled) return; continue; }
       const mid = Tuner.mid; Tuner.mid = false;
       const rec = rl.rec && Sound.ready;
       let failed = false; // запис не завантажився
@@ -2904,10 +2964,10 @@
         st.started = true;
         const i = st.next++;
         between = st.next > st.end;
-        const vol = (1 - p * 0.6) * SPEECH_BASE_VOLUME * (VOICE_BOOST[settings.bg] || 1);
+        const vol = (1 - p * 0.6) * SPEECH_BASE_VOLUME * (VOICE_BOOST[settings.bg] || 1) * (RADIO_GAIN[rl.key] || 1);
         Clips.play(radioClip(rl.key, i), vol, () => { failed = true; }, { bus: Tuner.au && Tuner.au.bus, mid });
         if (!between) Clips.preload(radioClip(rl.key, st.next));
-        await Promise.race([Clips.finished, wait(40000, t), sig]);
+        await Promise.race([Clips.finished, wait(40000, t), sig, ending]);
       } else {
         const list = RADIO_TEXT[rl.key];
         if (!bags[rl.key] || !bags[rl.key].length) bags[rl.key] = list.map((_, i) => i).sort(() => Math.random() - 0.5);
@@ -2921,10 +2981,11 @@
         await Promise.race([
           Speech.speakForeign(line, rl.tag, 0.82 - p * 0.12, vol),
           new Promise((r) => setTimeout(r, 25000)),
-          sig,
+          sig, ending,
         ]);
       }
       if (t.cancelled) return;
+      if (over()) break;
       if (failed) {
         const left = await Tuner.lose(rl.key);
         if (t.cancelled) return;
@@ -2937,39 +2998,50 @@
       if (Tuner.switched !== sig) continue; // станцію перемкнули — одразу далі
       if (rec && between) {
         // між пунктами — коротка тиша, тиха мелодія-заставка, і далі наступний пункт
-        await Promise.race([wait(800 + Math.random() * 500, t), sig]);
+        await Promise.race([wait(800 + Math.random() * 500, t), sig, ending]);
         if (t.cancelled) return;
+        if (over()) break;
         if (Tuner.switched === sig) {
           const jl = Jingles.play(rl.key, 1 - p * 0.6, Tuner.au && Tuner.au.bus);
-          await Promise.race([wait(Math.max(0, jl * 1000 - 600) + p * 1500, t), sig]);
+          await Promise.race([wait(Math.max(0, jl * 1000 - 600) + p * 1500, t), sig, ending]);
           if (t.cancelled) return;
+          if (over()) break;
         }
       } else {
         // усередині пункту — як між реченнями; голос телефону — так само
         const gap = !rec ? 120 + Math.random() * 160 + p * 500 : 250 + Math.random() * 300 + p * 400;
-        await Promise.race([wait(gap, t), sig]);
+        await Promise.race([wait(gap, t), sig, ending]);
         if (t.cancelled) return;
       }
     }
     endSleep(t);
   }
 
-  /* Кінець сну: текст гасне, шум стихає за 10 секунд, далі повна тиша:
+  /* Кінець сну: текст гасне, усі звуки разом стихають за 10 секунд, далі повна тиша:
      застосунок дозволяє екрану згаснути й вимикає звуковий канал, тож
      телефон вимикає екран і блокується так, як задано в його налаштуваннях. */
   async function endSleep(t) {
     sleepText.classList.add('fade');
-    Tuner.stop(2);
     $('sleep-radio').classList.add('fade');
     clearInterval(moonTimer); paintMoon(1); // повний місяць — читання завершене
     $('sleep-time').classList.add('fade');
+    // голос, радіо, мелодія й шум стихають разом за 10 с — без обриву посеред фрази;
+    // вимикаємо їх, лише коли вже нічого не чути
+    Sound.fadeOut(10);
+    await wait(10300, t);
+    Tuner.stop(0.2);
     stopVoice();
-    Sound.stopNoise(10);
-    await wait(10500, t);
-    Sound.waveStop(true); // усе вже стихло — регулятор повертаємо на 1
+    Sound.stopNoise(0.2);
+    await wait(500, t);
+    Sound.waveStop(true); // усе вимкнено — регулятор повертаємо на 1, стрибка не чути
     sleepText.textContent = '';
     Wake.off(); // далі телефон гасне й блокується за своїм тайм-аутом екрана
     Sound.sleep();
+    // «Ще трошки»: видно, поки екран не згасне; лишається й після розблокування
+    const more = $('sleep-more');
+    more.textContent = tr('sleepMore');
+    more.setAttribute('aria-label', tr('sleepMoreAria'));
+    more.hidden = false;
   }
 
   /* ---- Защита от случайного выхода: удержание 2 секунды ---- */
@@ -4273,7 +4345,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 89;
+  const APP_VERSION = 92;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
@@ -4462,6 +4534,11 @@
       settings.textSize = v; Store.set('textSize', v);
       document.documentElement.classList.toggle('text-lg', on);
     });
+    // Плитка «Дитині» на головній: можна сховати, якщо дітей поруч немає
+    bindSwitch($('set-kid'), settings.showKid, (on) => {
+      settings.showKid = on; Store.set('showKid', on ? '1' : '0');
+      $('btn-kid').hidden = !on;
+    });
     // Що відкривати при запуску
     if (!['home', 'calm', 'near'].includes(settings.start)) settings.start = 'home';
     bindRadio($('set-start'), 'value', settings.start, (v) => { settings.start = v; Store.set('start', v); });
@@ -4635,6 +4712,7 @@
     $('near-sound').addEventListener('click', nextNearSound);
 
     // Режим для дитини
+    $('btn-kid').hidden = !settings.showKid;
     $('btn-kid').addEventListener('click', () => { Sound.unlock(); startKid(); });
     $('kid-exit').addEventListener('click', goHome);
     $('kid-games').addEventListener('click', (e) => {
@@ -4681,6 +4759,10 @@
     // Б2: выход только удержанием
     const b2 = $('s-b2');
     b2.addEventListener('pointerdown', (e) => { e.preventDefault(); holdStart(e); });
+    // «Ще трошки»: дотик до кнопки — не вихід, утримання тут не рахується
+    const more = $('sleep-more');
+    ['pointerdown', 'pointerup'].forEach((ev) => more.addEventListener(ev, (e) => e.stopPropagation()));
+    more.addEventListener('click', () => { Sound.unlock(); startSleep(true); });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => b2.addEventListener(ev, () => {
       const early = !!holdTimer; // відпустили раніше, ніж за 2 с
       holdCancel();

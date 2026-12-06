@@ -511,6 +511,9 @@ html[data-theme="dawn"] { --fog-a: .2; --fog-b: .17; }
 #s-home .home-row > .pill-btn .ico { width: 24px; height: 24px; }
 #s-home .home-row > .pill-btn:nth-child(2) .ico { color: var(--amber); }
 #s-home .home-row > .pill-btn:nth-child(3) .ico { color: #F29C82; }
+/* «Дитині» сховано в Налаштуваннях — дві плитки на всю ширину */
+#s-home .home-row > #btn-kid[hidden] { display: none; }
+#s-home .home-row:has(> #btn-kid[hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 :root[data-theme="dawn"] #s-home .home-row > .pill-btn:nth-child(3) .ico { color: #C0634A; }
 #s-home .mode-btn { min-height: 52px; border-radius: 26px; color: var(--soft); font-weight: 700; font-size: calc(15px * var(--fs)); }
 .home-anchor.is-empty { color: var(--muted); }
@@ -1361,6 +1364,18 @@ html[data-theme="dawn"] { --canvas-bg: #EEE5D8; }
   opacity: 0; transition: opacity 1.6s ease;
 }
 .sleep-hint.show { opacity: 1; transition-duration: .5s; }
+/* «Ще трошки»: тьмяна тепла кнопка на чорному — помітна, але не будить */
+.sleep-more {
+  /* по центру на всю доступну ширину: з left: 50% кнопка стискалася вдвоє й текст ламався */
+  position: absolute; z-index: 2; left: 24px; right: 24px; margin-inline: auto; width: fit-content;
+  bottom: calc(120px + env(safe-area-inset-bottom));
+  min-height: 56px; padding: 8px 28px; border-radius: 28px; text-wrap: balance;
+  border: 1px solid rgba(165, 131, 91, .45); background: rgba(24, 18, 13, .7);
+  color: #B08A60; font-size: calc(18px * var(--fs)); font-weight: 600; line-height: 1.2;
+  animation: fade-in 2.5s ease both;
+}
+.sleep-more[hidden] { display: none; }
+.sleep-more:active { filter: brightness(1.3); }
 /* горизонтально місця внизу немає: підказка — вгорі */
 @media (max-height: 450px) {
   .sleep-hint { top: 10px; bottom: auto; }

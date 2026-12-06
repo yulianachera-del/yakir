@@ -229,6 +229,10 @@
               <button type="button" role="radio" data-value="25" data-i18n="min25">25 хв</button>
             </div>
           </div>
+          <div class="set-row">
+            <span class="set-label" id="lbl-kid" data-i18n="kidTileLbl">Кнопка «Дитині» на головній</span>
+            <button class="switch" id="set-kid" type="button" role="switch" aria-checked="true" aria-labelledby="lbl-kid"><i></i></button>
+          </div>
         </div>
       </section>
 
@@ -665,6 +669,8 @@
     </div>
     <div class="sleep-text" id="sleep-text"></div>
     <p class="sleep-hint" id="sleep-hint" role="status"></p>
+    <!-- після кінця сну: ще одне коло тієї самої тривалості -->
+    <button class="sleep-more" id="sleep-more" type="button" hidden></button>
     <!-- Ледь помітний місяць росте від молодого до повного: повний — читання завершене -->
     <svg class="sleep-time" id="sleep-time" viewBox="-12 -12 24 24" aria-hidden="true">
       <circle class="sleep-time__disk" r="10"/>
