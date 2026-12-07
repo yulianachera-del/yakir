@@ -200,7 +200,7 @@ html[data-theme="dawn"] { --fog-a: .2; --fog-b: .17; }
 .home-row > .pill-btn .ico { width: 26px; height: 26px; color: var(--sage); opacity: .9; }
 .home-row > .pill-btn:nth-child(2) .ico { color: var(--amber); }
 /* Плитки Детоксу й вкладки сну трохи прозорі — крізь них ледь видно туман */
-.tiles button, #sleep-mode button[role="radio"]:not([aria-checked="true"]) { background: color-mix(in srgb, var(--surface) 78%, transparent); }
+.tiles button, #sleep-mode button[role="checkbox"]:not([aria-checked="true"]) { background: color-mix(in srgb, var(--surface) 78%, transparent); }
 .tiles .ico { width: 28px; height: 28px; color: var(--sage); opacity: .9; }
 .tiles button:nth-child(4n+2) .ico, .tiles button:nth-child(4n+3) .ico { color: var(--amber); }
 
@@ -1111,8 +1111,6 @@ html[data-theme="dawn"] { --canvas-bg: #EEE5D8; }
 /* не влазить поруч із назвою (великий текст, вузький екран) — переходить на другий рядок */
 .setup .row--static { flex-wrap: wrap; row-gap: 8px; }
 .setup .row--static > span { flex: 999 1 86px; min-width: 0; }
-#bg-sound { flex: 1 0 auto; padding: 3px; }
-#bg-sound button { min-height: 48px; }
 .tabs { display: flex; flex-direction: column; gap: 10px; }
 .tabs button[hidden] { display: none; }
 .tabs button {
@@ -1144,7 +1142,11 @@ html[data-theme="dawn"] { --canvas-bg: #EEE5D8; }
 .hint[hidden] { display: none; }
 /* «Радіо здалеку»: кнопка мови прямо в рядку, праворуч */
 .tab-wrap { position: relative; display: flex; flex-direction: column; }
-.tab-wrap:has(.lang-chip:not([hidden])) #tab-radio { padding-right: 96px; }
+.tab-wrap:has(.lang-chip:not([hidden])) > button[role="checkbox"] { padding-right: 96px; }
+/* Сон: обраний блок позначено галочкою — їх можна обрати кілька */
+#sleep-mode .tabs__title { display: flex; align-items: baseline; gap: 8px; }
+#sleep-mode button[aria-checked="true"] .tabs__title::before { content: "✓"; flex: none; color: var(--amber); font-weight: 700; }
+#btn-sleep-start:disabled { opacity: .45; }
 .tabs .lang-chip {
   position: absolute; top: 50%; right: 12px; transform: translateY(-50%);
   min-height: var(--tap); min-width: 72px; padding: 0 14px;

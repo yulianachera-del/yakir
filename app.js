@@ -22,10 +22,12 @@
 
   const settings = {
     feedback: Store.get('feedback', 'sound'),   // sound | vibro | visual
-    sleepMode: Store.get('sleepMode', 'count'), // count | words | radio
+    // що звучить уві сні: count або words (лише одне) і/або radio, через «+»; шум — у bg
+    sleepMode: Store.get('sleepMode', 'count'),
     radioLang: Store.get('radioLang', ''),       // es | it | pt | ro — мова «Радіо»; '' — перша наявна
     // фон для сну: off | brown | rain (стара настройка noise='1' → brown)
     bg: Store.get('sleepBg', Store.get('noise', '0') === '1' ? 'brown' : 'off'),
+    bgKind: Store.get('sleepBgKind', Store.get('sleepBg', 'brown') === 'rain' ? 'rain' : 'brown'), // який фон вмикає блок «Шум»
     voiceCues: Store.get('voiceCues', '1') === '1', // голосові команди в потоці «Скинути напругу»
     lang: Store.get('lang', 'uk'),             // uk | en | ru — мова інтерфейсу й озвучення
     sleepMin: Store.get('sleepMin', '8'),      // 8 | 15 | 25 — тривалість сну
@@ -121,14 +123,15 @@
       tapAnywhere: 'Натискай будь-де на екрані',
       finalText: 'Кілька хвилин для себе — це вже добре',
       toSleep: 'Перейти до засинання', toHome: 'На головну',
-      countTitle: 'Зворотний відлік (100 → 0)', countSub: 'Монотонний рахунок назад, темп сповільнюється',
+      countTitle: 'Зворотний відлік (100 → 0)', countSub: 'Монотонний рахунок назад, темп сповільнюється',
       wordsTitle: 'Образи (Перемішування)', wordsSub: 'Випадкові спокійні слова, {m} хвилин',
       radioTitle: 'Радіо здалеку', radioSub: 'Тихий голос читає іноземною мовою',
       radioLangLbl: 'Мова радіо',
       radioTune: 'Шкала налаштування: потягни, щоб знайти іншу станцію',
       radioGap: 'ніде|між світами|десь між містами|між хвилями|нічний ефір|в морі',
       radioNoVoice: 'Для радіо потрібен голос іспанської, італійської, португальської або румунської мови. Додай його в налаштуваннях телефона: Синтезатор мовлення Google → Встановити голосові дані',
-      bgSound: 'Фоновий звук', bgOff: 'Без', bgBrown: 'Шум', bgRain: 'Дощ',
+      bgBrown: 'Шум', bgRain: 'Дощ', noiseTitle: 'Шум', noiseSub: 'Рівний шум або дощ. Можна й без голосу', noiseKindLbl: 'Звук фону',
+      pickSeveral: 'Можна обрати кілька: відлік або образи, радіо й шум', pickNone: 'Обери хоча б щось одне', pickRadioMix: 'Звучать разом. На екрані — радіо',
       noteTap: 'Торкнись екрана, щоб почати одразу', voiceLang: 'Мова озвучення',
       sleepStart: 'Заплющити очі й почати',
       hintVisual: 'Режим «Тільки екран»: без голосу, лише тьмяний текст', hintVisualRadio: 'Режим «Тільки екран»: радіо світиться, але без голосу', sleepExit: 'Щоб вийти, утримуй екран 2 секунди', sleepMore: 'Ще трошки\u00A0· {m}\u00A0хв', sleepMoreAria: 'Ще одне коло сну на {m} хвилин',
@@ -225,14 +228,15 @@
       tapAnywhere: 'Tap anywhere on the screen',
       finalText: 'A few minutes for yourself is already good',
       toSleep: 'Continue to sleep', toHome: 'Back to home',
-      countTitle: 'Countdown (100 → 0)', countSub: 'Steady counting down, slowing as it goes',
+      countTitle: 'Countdown (100 → 0)', countSub: 'Steady counting down, slowing as it goes',
       wordsTitle: 'Images (Shuffle)', wordsSub: 'Random calm words, {m} minutes',
       radioTitle: 'Distant radio', radioSub: 'A quiet voice reads in a foreign language',
       radioLangLbl: 'Radio language',
       radioTune: 'Tuning dial: drag to find another station',
       radioGap: 'nowhere|between worlds|somewhere between cities|between the waves|night air|at sea',
       radioNoVoice: 'The radio needs a Spanish, Italian, Portuguese or Romanian voice. Add one in your phone settings: Speech Recognition & Synthesis by Google → Install voice data',
-      bgSound: 'Background sound', bgOff: 'None', bgBrown: 'Noise', bgRain: 'Rain',
+      bgBrown: 'Noise', bgRain: 'Rain', noiseTitle: 'Noise', noiseSub: 'Steady noise or rain. Works without a voice too', noiseKindLbl: 'Background sound',
+      pickSeveral: 'You can pick several: countdown or images, radio and noise', pickNone: 'Pick at least one', pickRadioMix: 'They play together. The radio is on screen',
       noteTap: 'Tap the screen to start right away', voiceLang: 'Voice language',
       sleepStart: 'Close your eyes and start',
       hintVisual: '“Screen only” mode: no voice, only dim text', hintVisualRadio: '“Screen only” mode: the radio glows, but with no voice', sleepExit: 'To exit, hold the screen for 2 seconds', sleepMore: 'A little more\u00A0· {m}\u00A0min', sleepMoreAria: 'One more sleep round of {m} minutes',
@@ -328,14 +332,15 @@
       tapAnywhere: 'Нажимай в любом месте экрана',
       finalText: 'Несколько минут для себя — это уже хорошо',
       toSleep: 'Перейти к засыпанию', toHome: 'На главную',
-      countTitle: 'Обратный отсчёт (100 → 0)', countSub: 'Монотонный счёт назад, темп замедляется',
+      countTitle: 'Обратный отсчёт (100 → 0)', countSub: 'Монотонный счёт назад, темп замедляется',
       wordsTitle: 'Образы (Перемешивание)', wordsSub: 'Случайные спокойные слова, {m} минут',
       radioTitle: 'Радио издалека', radioSub: 'Тихий голос читает на иностранном языке',
       radioLangLbl: 'Язык радио',
       radioTune: 'Шкала настройки: потяни, чтобы найти другую станцию',
       radioGap: 'нигде|между мирами|где-то между городами|между волнами|ночной эфир|в море',
       radioNoVoice: 'Для радио нужен голос испанского, итальянского, португальского или румынского языка. Добавь его в настройках телефона: Синтезатор речи Google → Установить голосовые данные',
-      bgSound: 'Фоновый звук', bgOff: 'Без', bgBrown: 'Шум', bgRain: 'Дождь',
+      bgBrown: 'Шум', bgRain: 'Дождь', noiseTitle: 'Шум', noiseSub: 'Ровный шум или дождь. Можно и без голоса', noiseKindLbl: 'Звук фона',
+      pickSeveral: 'Можно выбрать несколько: отсчёт или образы, радио и шум', pickNone: 'Выбери хотя бы что-то одно', pickRadioMix: 'Звучат вместе. На экране — радио',
       noteTap: 'Коснись экрана, чтобы начать сразу', voiceLang: 'Язык озвучки',
       sleepStart: 'Закрыть глаза и начать',
       hintVisual: 'Режим «Только экран»: без голоса, только тусклый текст', hintVisualRadio: 'Режим «Только экран»: радио светится, но без голоса', sleepExit: 'Чтобы выйти, удерживай экран 2 секунды', sleepMore: 'Ещё немножко\u00A0· {m}\u00A0мин', sleepMoreAria: 'Ещё один круг сна на {m} минут',
@@ -1404,6 +1409,10 @@
     },
   };
 
+  /* Окремий програвач для радіо: спільні файли й пам'ять, але власний «поточний»
+     запис — тож відлік чи образи не обривають передачу, а вона не обриває їх */
+  const RadioClips = Object.assign(Object.create(Clips), { current: null, gen: 0, finished: Promise.resolve() });
+
   /* ================= 4. Вибро и Wake Lock ================= */
   const Haptic = {
     supported: typeof navigator.vibrate === 'function',
@@ -1651,7 +1660,7 @@
     // записаний голос можна підсилити понад 1, синтезатор — ні
     return Speech.speak(text, settings.lang, rate, Math.min(1, volume), onFail);
   }
-  function stopVoice() { Speech.stop(); Clips.stop(); }
+  function stopVoice() { Speech.stop(); Clips.stop(); RadioClips.stop(); }
 
   /* ================= 6. Поток А: «Сбросить напряжение» ================= */
   const stagesA = [$('a1'), $('a2'), $('a3'), $('a4')];
@@ -2298,10 +2307,12 @@
      Шум (якщо ввімкнено) стишується разом із голосом, щоб слова
      весь час лишалися ледь-ледь гучнішими за нього. */
   const sleepVoice = () => settings.feedback !== 'visual';
-  function sleepTick(key, text, pace, isWord) {
-    sleepText.classList.toggle('is-word', isWord);
-    sleepText.textContent = text;
-    if (settings.bg !== 'off') Sound.setNoiseLevel(NOISE_LEVEL[settings.bg] * pace.vol, 2);
+  function sleepTick(key, text, pace, isWord, aux) {
+    if (!aux) {
+      sleepText.classList.toggle('is-word', isWord);
+      sleepText.textContent = text;
+      if (settings.bg !== 'off') Sound.setNoiseLevel(NOISE_LEVEL[settings.bg] * pace.vol, 2);
+    }
     if (sleepVoice()) say(key, String(text), pace.rate, pace.vol * SPEECH_BASE_VOLUME * (VOICE_BOOST[settings.bg] || 1));
   }
 
@@ -2339,7 +2350,9 @@
     const radioArt = $('sleep-radio');
     radioArt.classList.remove('fade', 'is-awake');
     // у SVG властивості .hidden немає — лише атрибут
-    radioArt.toggleAttribute('hidden', !(settings.sleepMode === 'radio' && radioLang()));
+    const voice = sleepHas('count') ? 'count' : sleepHas('words') ? 'words' : '';
+    const radio = sleepHas('radio');
+    radioArt.toggleAttribute('hidden', !(radio && radioLang()));
     enterFullscreen();
     sleepText.textContent = '';
     if (!again) showSleepHint(7000);
@@ -2356,14 +2369,27 @@
     if (settings.bg !== 'off') Sound.startNoise(6, NOISE_LEVEL[settings.bg], settings.bg);
     // гучність хвилями: довго стихає, трохи підіймається й знову стихає; нове коло — виринає за 12 с
     Sound.waveStart(sleepMs(), again ? 12 : 0);
-    ({ count: runCountdown, words: runWords, radio: runRadio }[settings.sleepMode] || runCountdown)(t, again);
+    const runVoice = voice === 'words' ? runWords : runCountdown;
+    /* Радіо разом із відліком чи образами: на екрані приймач, числа й слова
+       лише звучать (aux), а кінець сну веде радіо */
+    if (radio && voice && radioLang()) { runRadio(t, again, true); runVoice(t, { aux: true }); }
+    else if (radio) runRadio(t, again, false, voice ? runVoice : null);
+    else if (voice) runVoice(t);
+    else runNoise(t); // «Тільки шум»: без голосу, лише фон і місяць
+  }
+
+  /* «Тільки шум»: фон звучить усю обрану тривалість (хвилями, див. waveStart) */
+  async function runNoise(t) {
+    await wait(sleepMs(), t);
+    endSleep(t);
   }
 
   /* Тривалість із Налаштувань: під неї підбирається надбавка до паузи. Якщо
      відлік із найдовшими дозволеними паузами закінчиться раніше (15 і 25 хв),
      далі до кінця таймера звучить лише тихий фон. */
   const sleepMs = () => Number(settings.sleepMin) * 60 * 1000;
-  async function runCountdown(t) {
+  async function runCountdown(t, opts = {}) {
+    const aux = !!opts.aux;
     const started = performance.now();
     const fixed = 101 * (1000 + COUNT_SPEECH_MS);
     const A = Math.max(300, Math.min(COUNT_A_MAX, (sleepMs() - fixed) / COUNT_A_UNITS));
@@ -2374,11 +2400,14 @@
       const pace = countPace(n, A);
       const key = 'n-' + n;
       const clip = sleepVoice() && Clips.has(`${settings.lang}/${key}.mp3`);
+      if (t.ending || (aux && performance.now() - started >= sleepMs())) return;
       if (recorded && !Clips.has(`${settings.lang}/${key}.mp3`)) {
+        if (aux) { /* числа без запису мовчать */ } else {
         sleepText.classList.remove('is-word');
         sleepText.textContent = n;
         if (settings.bg !== 'off') Sound.setNoiseLevel(NOISE_LEVEL[settings.bg] * pace.vol, 2);
-      } else sleepTick(key, n, pace, false);
+        }
+      } else sleepTick(key, n, pace, false, aux);
       if (recorded && n > 1) Clips.preload(`${settings.lang}/n-${n - 1}.mp3`);
       // записане число: чекаємо, поки дозвучить (не довше 5 с); синтезатор чи
       // беззвучний режим — приблизна тривалість числа
@@ -2387,6 +2416,7 @@
       if (t.cancelled) return;
       await wait(pace.base + pace.extra, t);
     }
+    if (aux) return; // кінець сну веде радіо
     // відлік скінчився раніше за таймер: число гасне, фон тихо грає до кінця
     const left = sleepMs() - (performance.now() - started);
     if (left > 3000) {
@@ -2398,13 +2428,14 @@
     endSleep(t);
   }
 
-  async function runWords(t) {
+  async function runWords(t, opts = {}) {
+    const aux = !!opts.aux;
     const list = WORDS[settings.lang] || WORDS.uk;
     let bag = [], lastWord = null; // у мішку — індекси слів (за ними ж шукається MP3 w-<індекс>)
     const started = performance.now();
     for (;;) {
       const p = Math.min(1, (performance.now() - started) / sleepMs());
-      if (p >= 1) break;
+      if (p >= 1 || t.ending) break;
       // «Мешок» без повторов: все слова проходят по разу, затем перемешиваются заново
       if (bag.length === 0) {
         bag = list.map((_, i) => i);
@@ -2416,10 +2447,10 @@
       }
       lastWord = bag.pop();
       const pace = wordPace(p);
-      sleepTick('w-' + lastWord, list[lastWord], pace, true);
+      sleepTick('w-' + lastWord, list[lastWord], pace, true, aux);
       await wait(pace.ms, t);
     }
-    endSleep(t);
+    if (!aux) endSleep(t);
   }
 
   /* ---- «Радіо»: монотонне читання незрозумілою мовою ----
@@ -2919,23 +2950,29 @@
   /* «Радіо»: одна передача для запису й для голосу телефону. Звучить
      станція, на якій стоїть шкала; перемикання обриває фразу, а нова
      станція починається з середини — ніби передача вже йшла. */
-  async function runRadio(t, again) {
-    if (!radioLang()) { runCountdown(t); return; }
+  /* mix — разом із відліком чи образами (радіо тихіше, шумом керує воно);
+     alt — чим звучати, якщо радіо немає (обраний голос або відлік) */
+  const RADIO_MIX = 0.6;
+  async function runRadio(t, again, mix = false, alt = null) {
+    if (!radioLang()) { (alt || runCountdown)(t); return; }
+    const level = mix ? RADIO_MIX : 1;
     sleepText.classList.remove('is-word');
     sleepText.textContent = '';
     Tuner.start();
     if (again) Tuner.mid = true; // нове коло: передача ніби й не переривалася — з довільного місця пункту
     const started = performance.now();
     // час вийшов — не чекаємо кінця шматка: endSleep плавно приглушить те, що звучить
-    const over = () => performance.now() - started >= sleepMs();
-    const ending = wait(sleepMs(), t);
+    // таймер сну спрацював — кінець, навіть якщо годинник відстав (інакше цикл крутився б без пауз)
+    let timeUp = false;
+    const over = () => timeUp || performance.now() - started >= sleepMs();
+    const ending = wait(sleepMs(), t).then(() => { timeUp = true; });
     const bags = {}, prog = {}; // bags — фрази голосу телефону, prog — де ми в записаній передачі
     const first = Tuner.current();
-    if (first && first.rec && sleepVoice()) Clips.preload(radioClip(first.key, 1));
+    if (first && first.rec && sleepVoice()) RadioClips.preload(radioClip(first.key, 1));
     await wait(2500, t);
     for (;;) {
       const p = Math.min(1, (performance.now() - started) / sleepMs());
-      if (p >= 1 || t.cancelled) break;
+      if (p >= 1 || timeUp || t.cancelled) break;
       if (settings.bg !== 'off') Sound.setNoiseLevel(NOISE_LEVEL[settings.bg] * (1 - p * 0.6), 2);
       // «Тільки екран»: приймач світиться, місяць росте, але голосу й мелодій немає
       if (!sleepVoice()) { await wait(Math.min(2000, Math.max(50, sleepMs() * (1 - p))), t); continue; }
@@ -2964,10 +3001,10 @@
         st.started = true;
         const i = st.next++;
         between = st.next > st.end;
-        const vol = (1 - p * 0.6) * SPEECH_BASE_VOLUME * (VOICE_BOOST[settings.bg] || 1) * (RADIO_GAIN[rl.key] || 1);
-        Clips.play(radioClip(rl.key, i), vol, () => { failed = true; }, { bus: Tuner.au && Tuner.au.bus, mid });
-        if (!between) Clips.preload(radioClip(rl.key, st.next));
-        await Promise.race([Clips.finished, wait(40000, t), sig, ending]);
+        const vol = level * (1 - p * 0.6) * SPEECH_BASE_VOLUME * (VOICE_BOOST[settings.bg] || 1) * (RADIO_GAIN[rl.key] || 1);
+        RadioClips.play(radioClip(rl.key, i), vol, () => { failed = true; }, { bus: Tuner.au && Tuner.au.bus, mid });
+        if (!between) RadioClips.preload(radioClip(rl.key, st.next));
+        await Promise.race([RadioClips.finished, wait(40000, t), sig, ending]);
       } else {
         const list = RADIO_TEXT[rl.key];
         if (!bags[rl.key] || !bags[rl.key].length) bags[rl.key] = list.map((_, i) => i).sort(() => Math.random() - 0.5);
@@ -2976,7 +3013,7 @@
           const w = line.split(' ');
           if (w.length > 4) line = w.slice(1 + Math.floor(Math.random() * (w.length / 2))).join(' ');
         }
-        const vol = (1 - p * 0.6) * SPEECH_BASE_VOLUME;
+        const vol = level * (1 - p * 0.6) * SPEECH_BASE_VOLUME;
         // чекаємо кінця фрази (з запасом, якщо синтезатор не повідомить)
         await Promise.race([
           Speech.speakForeign(line, rl.tag, 0.82 - p * 0.12, vol),
@@ -2989,9 +3026,11 @@
       if (failed) {
         const left = await Tuner.lose(rl.key);
         if (t.cancelled) return;
-        if (!left) { // жодної станції — відлік замість тиші
+        if (!left) { // жодної станції: відлік замість тиші, а в парі — лишається обраний голос
           Tuner.stop(); $('sleep-radio').toggleAttribute('hidden', true);
-          runCountdown(t); return;
+          if (!mix) { (alt || runCountdown)(t); return; }
+          await wait(Math.max(0, sleepMs() - (performance.now() - started)), t);
+          break;
         }
         continue;
       }
@@ -3002,7 +3041,7 @@
         if (t.cancelled) return;
         if (over()) break;
         if (Tuner.switched === sig) {
-          const jl = Jingles.play(rl.key, 1 - p * 0.6, Tuner.au && Tuner.au.bus);
+          const jl = Jingles.play(rl.key, level * (1 - p * 0.6), Tuner.au && Tuner.au.bus);
           await Promise.race([wait(Math.max(0, jl * 1000 - 600) + p * 1500, t), sig, ending]);
           if (t.cancelled) return;
           if (over()) break;
@@ -3021,6 +3060,8 @@
      застосунок дозволяє екрану згаснути й вимикає звуковий канал, тож
      телефон вимикає екран і блокується так, як задано в його налаштуваннях. */
   async function endSleep(t) {
+    if (t.ending) return;
+    t.ending = true; // голос, що звучав у парі з радіо, далі не говорить
     sleepText.classList.add('fade');
     $('sleep-radio').classList.add('fade');
     clearInterval(moonTimer); paintMoon(1); // повний місяць — читання завершене
@@ -4274,6 +4315,64 @@
     }));
   }
 
+  /* ---- Що звучить уві сні: блоки вмикаються й вимикаються дотиком ----
+     Відлік або образи (обидва — голос, тож лише одне), радіо й шум можна
+     поєднувати. Без жодного блока почати не можна. */
+  const SLEEP_PARTS = ['count', 'words', 'radio'];
+  function cleanSleepMode(v) {
+    let parts = String(v || '').split('+').filter((p) => SLEEP_PARTS.includes(p));
+    if (parts.includes('count')) parts = parts.filter((p) => p !== 'words');
+    return SLEEP_PARTS.filter((p) => parts.includes(p)).join('+');
+  }
+  function sleepHas(k) {
+    return k === 'noise' ? settings.bg !== 'off' : settings.sleepMode.split('+').includes(k);
+  }
+  function setSleepBg(v) {
+    settings.bg = v; Store.set('sleepBg', v);
+    if (v !== 'off') { settings.bgKind = v; Store.set('sleepBgKind', v); }
+    // зразок обраного фону на 3 с, щоб почути різницю ще до сну
+    Sound.unlock();
+    clearTimeout(previewTimer);
+    if (v === 'off') Sound.stopNoise(0.4);
+    else {
+      Sound.startNoise(0.4, NOISE_LEVEL[v], v);
+      previewTimer = setTimeout(() => { if (currentScreen === 's-b1') Sound.stopNoise(1.2); }, 3000);
+    }
+  }
+  function toggleSleepPart(k) {
+    if (k === 'noise') setSleepBg(sleepHas('noise') ? 'off' : settings.bgKind);
+    else {
+      let parts = settings.sleepMode.split('+').filter(Boolean);
+      if (parts.includes(k)) parts = parts.filter((p) => p !== k);
+      else {
+        // відлік і образи — обидва голос: новий замінює попередній
+        if (k === 'count') parts = parts.filter((p) => p !== 'words');
+        if (k === 'words') parts = parts.filter((p) => p !== 'count');
+        parts.push(k);
+      }
+      settings.sleepMode = cleanSleepMode(parts.join('+'));
+      Store.set('sleepMode', settings.sleepMode);
+    }
+    paintSleepMode();
+    updateVoiceHint();
+  }
+  /* Кнопка «Шум / Дощ»: перший дотик вмикає шум, далі — змінює звук */
+  function cycleNoiseKind() {
+    if (!sleepHas('noise')) { toggleSleepPart('noise'); return; }
+    setSleepBg(settings.bg === 'rain' ? 'brown' : 'rain');
+    paintSleepMode();
+  }
+  function paintSleepMode() {
+    const any = SLEEP_PARTS.some(sleepHas) || sleepHas('noise');
+    document.querySelectorAll('#sleep-mode button[role="checkbox"]').forEach((b) => b.setAttribute('aria-checked', String(sleepHas(b.dataset.value))));
+    const chip = $('noise-kind'), kind = sleepHas('noise') ? settings.bg : settings.bgKind;
+    chip.textContent = tr(kind === 'rain' ? 'bgRain' : 'bgBrown');
+    chip.setAttribute('aria-label', tr('noiseKindLbl') + ': ' + chip.textContent);
+    const hint = $('sleep-pick-hint');
+    hint.textContent = tr(!any ? 'pickNone' : sleepHas('radio') && (sleepHas('count') || sleepHas('words')) ? 'pickRadioMix' : 'pickSeveral');
+    $('btn-sleep-start').disabled = !any;
+  }
+
   /* Кнопка режиму на головному: міні-картинки звуку, вібрації або ока */
   const FB_MODES = ['sound', 'vibro', 'visual'];
   const FB_LABEL = { sound: 'fbSound', vibro: 'fbVibro', visual: 'fbVisual' };
@@ -4295,11 +4394,12 @@
     const hint = $('voice-hint');
     if (!hint) return;
     let text = '';
-    if (settings.feedback === 'visual') text = tr(settings.sleepMode === 'radio' ? 'hintVisualRadio' : 'hintVisual');
+    if (settings.feedback === 'visual') text = sleepHas('radio') ? tr('hintVisualRadio') : sleepHas('count') || sleepHas('words') ? tr('hintVisual') : '';
     else if (!Speech.available(settings.lang)) text = tr('hintNoVoice');
     hint.textContent = text;
     hint.hidden = !text;
     paintRadioLangs();
+    paintSleepMode(); // і назви на кнопці «Шум / Дощ» та підказка — мовою застосунку
   }
 
   /* «Радіо»: вкладка є завжди. Коли воно обране — вибір мови з наявних
@@ -4310,7 +4410,7 @@
     const list = radioLangs();
     const cur = radioLang();
     chip.hidden = !cur;
-    note.hidden = settings.sleepMode !== 'radio' || !!cur;
+    note.hidden = !sleepHas('radio') || !!cur;
     note.textContent = tr('radioNoVoice');
     if (cur) {
       chip.textContent = cur.key.toUpperCase();
@@ -4325,7 +4425,7 @@
   function cycleRadioLang() {
     const list = radioLangs();
     if (!list.length) return;
-    if (settings.sleepMode !== 'radio') $('tab-radio').click();
+    if (!sleepHas('radio')) toggleSleepPart('radio');
     else if (list.length > 1) {
       const cur = radioLang();
       const next = list[(list.findIndex((l) => l.key === (cur && cur.key)) + 1) % list.length];
@@ -4345,7 +4445,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 93;
+  const APP_VERSION = 94;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
@@ -4737,23 +4837,17 @@
 
     // Б1
     $('b1-exit').addEventListener('click', goHome);
-    if (!['count', 'words', 'radio'].includes(settings.sleepMode)) settings.sleepMode = 'count';
-    bindRadio($('sleep-mode'), 'value', settings.sleepMode, (v) => { settings.sleepMode = v; Store.set('sleepMode', v); updateVoiceHint(); });
+    settings.sleepMode = cleanSleepMode(settings.sleepMode);
+    document.querySelectorAll('#sleep-mode button[role="checkbox"]').forEach((b) => b.addEventListener('click', () => toggleSleepPart(b.dataset.value)));
+    $('noise-kind').addEventListener('click', cycleNoiseKind);
     $('radio-lang').addEventListener('click', cycleRadioLang);
     document.querySelectorAll('.lang-btn').forEach((b) => b.addEventListener('click', nextLang));
     bindDetox();
     bindSettings();
     applyLang();
     if (!['off', 'brown', 'rain'].includes(settings.bg)) settings.bg = 'off';
-    bindRadio($('bg-sound'), 'value', settings.bg, (v) => {
-      settings.bg = v; Store.set('sleepBg', v);
-      // зразок обраного фону на 3 с, щоб почути різницю ще до сну
-      Sound.unlock();
-      clearTimeout(previewTimer);
-      if (v === 'off') { Sound.stopNoise(0.4); return; }
-      Sound.startNoise(0.4, NOISE_LEVEL[v], v);
-      previewTimer = setTimeout(() => { if (currentScreen === 's-b1') Sound.stopNoise(1.2); }, 3000);
-    });
+    if (!sleepHas('count') && !sleepHas('words') && !sleepHas('radio') && settings.bg === 'off') settings.sleepMode = 'count';
+    paintSleepMode();
     $('btn-sleep-start').addEventListener('click', () => { Sound.unlock(); startSleep(); });
 
     // Б2: выход только удержанием

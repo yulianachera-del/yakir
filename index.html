@@ -606,33 +606,35 @@
     </header>
 
     <div class="setup">
-      <div class="tabs" id="sleep-mode" role="radiogroup" data-i18n-aria="sleepModeLabel">
-        <button type="button" role="radio" data-value="count">
+      <!-- Блоки вмикаються й вимикаються дотиком; відлік або образи, радіо й шум можна поєднувати -->
+      <div class="tabs" id="sleep-mode" role="group" data-i18n-aria="sleepModeLabel">
+        <button type="button" role="checkbox" data-value="count">
           <span class="tabs__title" data-i18n="countTitle">Зворотний відлік (100 → 0)</span>
           <span class="tabs__sub" data-i18n="countSub">Монотонний рахунок назад, темп сповільнюється</span>
         </button>
-        <button type="button" role="radio" data-value="words">
+        <button type="button" role="checkbox" data-value="words">
           <span class="tabs__title" data-i18n="wordsTitle">Образи (Перемішування)</span>
           <span class="tabs__sub" data-i18n="wordsSub">Випадкові спокійні слова, 15 хвилин</span>
         </button>
         <div class="tab-wrap">
-          <button type="button" role="radio" data-value="radio" id="tab-radio">
+          <button type="button" role="checkbox" data-value="radio" id="tab-radio">
             <span class="tabs__title" data-i18n="radioTitle">Радіо здалеку</span>
             <span class="tabs__sub" data-i18n="radioSub">Тихий голос читає іноземною мовою</span>
           </button>
           <!-- Мова радіо: кожне натискання — наступна з наявних (ES → IT → PT → RO) -->
           <button type="button" class="lang-chip" id="radio-lang" hidden></button>
         </div>
-      </div>
-
-      <div class="row row--static">
-        <span data-i18n="bgSound">Фоновий звук</span>
-        <div class="segmented segmented--small" id="bg-sound" role="radiogroup" data-i18n-aria="bgSound">
-          <button type="button" role="radio" data-value="off" data-i18n="bgOff">Без</button>
-          <button type="button" role="radio" data-value="brown" data-i18n="bgBrown">Шум</button>
-          <button type="button" role="radio" data-value="rain" data-i18n="bgRain">Дощ</button>
+        <div class="tab-wrap">
+          <button type="button" role="checkbox" data-value="noise" id="tab-noise">
+            <span class="tabs__title" data-i18n="noiseTitle">Шум</span>
+            <span class="tabs__sub" data-i18n="noiseSub">Рівний шум або дощ. Можна й без голосу</span>
+          </button>
+          <!-- Звук фону: кожне натискання — Шум ↔ Дощ -->
+          <button type="button" class="lang-chip" id="noise-kind"></button>
         </div>
       </div>
+
+      <p class="hint" id="sleep-pick-hint" aria-live="polite"></p>
 
       <p class="hint" id="radio-hint" hidden></p>
 
