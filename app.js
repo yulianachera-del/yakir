@@ -2428,6 +2428,9 @@
     endSleep(t);
   }
 
+  /* Записи слів на 1–1,6 дБ тихіші за записи чисел, і слова стишуються сильніше.
+     Поруч із радіо це +2,9 дБ: посередині сну слова ≈ на 1 дБ гучніші за числа */
+  const WORDS_MIX_GAIN = 1.4;
   async function runWords(t, opts = {}) {
     const aux = !!opts.aux;
     const list = WORDS[settings.lang] || WORDS.uk;
@@ -2447,6 +2450,8 @@
       }
       lastWord = bag.pop();
       const pace = wordPace(p);
+      // у парі з радіо слова не мають губитися: стихають повільніше й звучать трохи гучніше за числа відліку
+      if (aux) pace.vol = (1 - p * 0.5) * WORDS_MIX_GAIN;
       sleepTick('w-' + lastWord, list[lastWord], pace, true, aux);
       await wait(pace.ms, t);
     }
@@ -4447,7 +4452,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 95;
+  const APP_VERSION = 96;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
