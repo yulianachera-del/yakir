@@ -3069,7 +3069,13 @@
     // голос, радіо, мелодія й шум стихають разом за 10 с — без обриву посеред фрази;
     // вимикаємо їх, лише коли вже нічого не чути
     Sound.fadeOut(10);
-    await wait(10300, t);
+    // «Ще трошки» з'являється за 4 с до тиші: поки звук ще ледь чути
+    await wait(6300, t);
+    const more = $('sleep-more');
+    more.textContent = tr('sleepMore');
+    more.setAttribute('aria-label', tr('sleepMoreAria'));
+    more.hidden = false;
+    await wait(4000, t);
     Tuner.stop(0.2);
     stopVoice();
     Sound.stopNoise(0.2);
@@ -3078,11 +3084,7 @@
     sleepText.textContent = '';
     Wake.off(); // далі телефон гасне й блокується за своїм тайм-аутом екрана
     Sound.sleep();
-    // «Ще трошки»: видно, поки екран не згасне; лишається й після розблокування
-    const more = $('sleep-more');
-    more.textContent = tr('sleepMore');
-    more.setAttribute('aria-label', tr('sleepMoreAria'));
-    more.hidden = false;
+    // «Ще трошки» лишається, поки екран не згасне, і після розблокування
   }
 
   /* ---- Защита от случайного выхода: удержание 2 секунды ---- */
@@ -4445,7 +4447,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 94;
+  const APP_VERSION = 95;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
@@ -4856,7 +4858,12 @@
     // «Ще трошки»: дотик до кнопки — не вихід, утримання тут не рахується
     const more = $('sleep-more');
     ['pointerdown', 'pointerup'].forEach((ev) => more.addEventListener(ev, (e) => e.stopPropagation()));
-    more.addEventListener('click', () => { Sound.unlock(); startSleep(true); });
+    more.addEventListener('click', () => {
+      Sound.unlock();
+      // натиснули ще під час затухання: старе радіо й голос вимикаємо (вже майже не чути)
+      Tuner.stop(0.1); stopVoice();
+      startSleep(true);
+    });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => b2.addEventListener(ev, () => {
       const early = !!holdTimer; // відпустили раніше, ніж за 2 с
       holdCancel();

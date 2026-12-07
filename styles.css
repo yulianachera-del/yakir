@@ -1362,22 +1362,25 @@ html[data-theme="dawn"] { --canvas-bg: #EEE5D8; }
 .sleep-hint {
   position: absolute; left: 24px; right: 24px; bottom: calc(68px + env(safe-area-inset-bottom));
   margin: 0; text-align: center; text-wrap: balance; pointer-events: none;
-  font-size: calc(16px * var(--fs)); line-height: 1.35; color: #A5835B;
+  font-size: calc(16px * var(--fs)); line-height: 1.35; color: rgba(130, 88, 52, .8);
   opacity: 0; transition: opacity 1.6s ease;
 }
-.sleep-hint.show { opacity: 1; transition-duration: .5s; }
+/* так само тьмяно, як приймач «Радіо здалеку» (його кольори й прозорість) */
+.sleep-hint.show { opacity: .62; transition-duration: .5s; }
 /* «Ще трошки»: тьмяна тепла кнопка на чорному — помітна, але не будить */
 .sleep-more {
   /* по центру на всю доступну ширину: з left: 50% кнопка стискалася вдвоє й текст ламався */
   position: absolute; z-index: 2; left: 24px; right: 24px; margin-inline: auto; width: fit-content;
   bottom: calc(120px + env(safe-area-inset-bottom));
   min-height: 56px; padding: 8px 28px; border-radius: 28px; text-wrap: balance;
-  border: 1px solid rgba(165, 131, 91, .45); background: rgba(24, 18, 13, .7);
-  color: #B08A60; font-size: calc(18px * var(--fs)); font-weight: 600; line-height: 1.2;
-  animation: fade-in 2.5s ease both;
+  /* кольори й прозорість приймача «Радіо здалеку»: так само тьмяно */
+  border: 2px solid #2A2017; background: #14100C;
+  color: rgba(130, 88, 52, .8); font-size: calc(18px * var(--fs)); font-weight: 600; line-height: 1.2;
+  opacity: .62; animation: fade-dim 2.5s ease both;
 }
+@keyframes fade-dim { from { opacity: 0; } to { opacity: .62; } }
 .sleep-more[hidden] { display: none; }
-.sleep-more:active { filter: brightness(1.3); }
+.sleep-more:active { filter: brightness(1.4); }
 /* горизонтально місця внизу немає: підказка — вгорі */
 @media (max-height: 450px) {
   .sleep-hint { top: 10px; bottom: auto; }
