@@ -1,13 +1,13 @@
 /* Service Worker: при установке кладёт все файлы приложения в кэш,
    дальше отвечает из кэша (cache-first) — приложение работает без сети.
    При обновлении файлов увеличьте номер версии в CACHE. */
-const CACHE = 'anchor-v97'; // разом із APP_VERSION в app.js
+const CACHE = 'anchor-v100'; // разом із APP_VERSION в app.js
 /* Прослухані записи «Радіо» (es, it, ro) живуть окремо й переживають оновлення.
    Якщо самі записи зміняться — збільшити номер тут і вписати їх у RADIO_REDONE. */
-const RADIO_CACHE = 'anchor-radio-2';
-// Записи, змінені для anchor-radio-2 (румунські — з довшими паузами):
+const RADIO_CACHE = 'anchor-radio-3';
+// Записи, змінені для anchor-radio-3 (усі стиснені до 80 кбіт/с):
 // їхні старі копії не переносимо, решту радіо переносимо, щоб не качати знову
-const RADIO_REDONE = /\/audio\/radio-ro\//;
+const RADIO_REDONE = /\/audio\/radio-(es|it|ro)\//;
 const isRadio = (url) => /\/audio\/radio-(es|it|ro)\//.test(url);
 const ASSETS = [
   './',
@@ -45,7 +45,7 @@ async function cacheVoiceClips(cache) {
     const res = await fetch(fresh('./audio/index.json'));
     const { files = [] } = await res.clone().json();
     await cache.put('./audio/index.json', res);
-    // Записи «Радіо» іспанською, італійською й румунською — ~42 МБ: на сайті їх
+    // Записи «Радіо» іспанською, італійською й румунською — ~28 МБ: на сайті їх
     // не тягнемо при кожному оновленні, вони кешуються, коли вперше прозвучать.
     // (У застосунку з Google Play усі файли й так лежать усередині.)
     const now = files.filter((f) => !/^radio-(es|it|ro)\//.test(f));

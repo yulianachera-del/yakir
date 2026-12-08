@@ -158,6 +158,8 @@ button:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
   animation: fade-in 0.6s ease both;
 }
 .screen[hidden], .stage[hidden] { display: none; }
+/* лише для читача екрана: пальцем не натиснути, але TalkBack знаходить */
+.sr-only { position: absolute; left: 0; bottom: 0; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* М'яке розчинення: попередній екран ще мить видно, він тане,
    а новий проступає поверх нього */
@@ -411,7 +413,7 @@ html[data-theme="dawn"] { --fog-a: .2; --fog-b: .17; }
 .set-group .segmented--line button[aria-checked="true"] { box-shadow: none; background: rgba(var(--sage-rgb), .28); color: var(--text); font-weight: 700; }
 /* на вузькому екрані з великим текстом три варіанти мають уміститися в рамку */
 .set-group .segmented--line button { font-size: min(calc(15px * var(--fs)), 4.4vw); }
-.set-group #set-start button { font-size: min(calc(15px * var(--fs)), 4vw); }
+.set-group #set-start button, .set-group #set-lang button { font-size: min(calc(15px * var(--fs)), 3.6vw); }
 #set-sleep button[aria-checked="true"] { background: rgba(var(--amber-rgb), .26); }
 .set-group #update-check { min-height: 48px; padding: 0 14px; border-radius: 24px; background: transparent; color: var(--sage); font-size: calc(14px * var(--fs)); font-weight: 700; }
 .set-group .set-link { color: var(--text); font-size: calc(16px * var(--fs)); font-weight: 600; }
@@ -1090,6 +1092,9 @@ html[data-theme="dawn"] { --canvas-bg: #EEE5D8; }
   transition: color .4s ease;
 }
 #a2.tense .timer { color: var(--amber); }
+/* найдовша інструкція вправ: трохи менша, щоб не налазила на кнопку звуку */
+#s-flow-a #a4, #s-flow-a #a2 { padding-top: 52px; } /* a2: з великим шрифтом інструкція заходила під динамік */
+#s-flow-a #bf-text { font-size: calc(clamp(21px, 5.8vw, 28px) * var(--fs)); }
 
 /* ===== А3: тап-зона на весь экран ===== */
 .tap-area { width: 100%; border-radius: 28px; gap: 34px; padding: 16px; }
@@ -1145,7 +1150,7 @@ html[data-theme="dawn"] { --canvas-bg: #EEE5D8; }
 .tab-wrap:has(.lang-chip:not([hidden])) > button[role="checkbox"] { padding-right: 96px; }
 /* Сон: обраний блок позначено галочкою — їх можна обрати кілька */
 #sleep-mode .tabs__title { display: flex; align-items: baseline; gap: 8px; }
-#sleep-mode button[aria-checked="true"] .tabs__title::before { content: "✓"; flex: none; color: var(--amber); font-weight: 700; }
+#sleep-mode button[aria-checked="true"] .tabs__title::before { content: "✓"; content: "✓" / ""; flex: none; color: var(--amber); font-weight: 700; }
 #btn-sleep-start:disabled { opacity: .45; }
 .tabs .lang-chip {
   position: absolute; top: 50%; right: 12px; transform: translateY(-50%);
@@ -1217,6 +1222,8 @@ html[data-theme="dawn"] { --canvas-bg: #EEE5D8; }
   white-space: nowrap; color: rgba(130,88,52,.8); transition: color .3s;
   pointer-events: none;
 }
+/* крайня праворуч довга назва: трохи всередину, щоб не обрізалась із великим шрифтом */
+.sr-city[data-key="ro"] { transform: translateX(-64%); }
 .sr-city::after { /* позначка станції на шкалі */
   content: ""; position: absolute; left: 50%; top: calc(92px - var(--y)); width: 1.5px; height: 14px;
   background: rgba(140,95,55,.8);

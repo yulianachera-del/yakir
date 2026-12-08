@@ -59,27 +59,27 @@
   const I18N = {
     uk: {
       appName: 'Якір',
-      intro: 'Працює повністю без інтернету. Допомагає швидко скинути напругу після тривоги або заснути',
       start: 'Почати',
       calmTitle: 'Скинути напругу', calmSub: 'Подихай і відчуй опору •\u00A04\u00A0хвилини',
       near: 'Побути поруч', nearText: 'Я поруч. Нічого не треба робити',
       settings: 'Налаштування', setLang: 'Мова', setTheme: 'Тема', themeNight: 'Ніч', themeDusk: 'Сутінки', themeDawn: 'Світанок', setIcon: 'Іконка застосунку',
       iconDefault: 'Звичайна', iconBright: 'Помітна', iconCalm: 'Спокійна',
       iconHint: 'Нова іконка з’явиться, коли прибереш «Якір» з головного екрана й додаси знову',
-      setUpdate: 'Оновлення', version: 'Версія', updCheck: 'Перевірити оновлення', updApply: 'Оновити зараз',
+      version: 'Версія', updCheck: 'Перевірити оновлення', updApply: 'Оновити зараз',
       updChecking: 'Перевіряю…', updLatest: 'У тебе найновіша версія', updFound: 'Є нова версія. Вона вже завантажена',
       updOffline: 'Немає з’єднання з інтернетом. Спробуй пізніше — застосунок працює й так',
       updNoSupport: 'Оновлення приходять самі, коли телефон в інтернеті',
       updPlay: 'Google Play', updAppStore: 'App Store',
-      setText: 'Розмір тексту', textLargeLbl: 'Великий текст', cuesHint: 'Голос веде вправу', grpLook: 'Вигляд', grpVoice: 'Звук', grpPractice: 'Вправи', grpAbout: 'Про застосунок', introT1: 'Працює без інтернету', introP1: 'Навіть в укритті чи без зв’язку. Допомагає скинути напругу після тривоги або заснути', introT2: 'Звук веде тебе', introP2: 'Не треба нічого читати: вдих і видих можна почути й відчути. Коли поруч люди — вистачить вібрації або тихого світла на екрані', introT3: 'Усе лишається тут', introP3: 'Без реєстрації й реклами. Твої записи бачиш лише ти — вони не виходять за межі телефона', introNext: 'Далі', introSkip: 'Пропустити', introBad: 'Мені зараз погано — одразу до вправи', introStep: 'Крок {n} з 3', icVoice: 'Звук', icVibro: 'Вібрація', icScreen: 'Тільки екран', textNormal: 'Звичайний', textLarge: 'Великий',
+      textLargeLbl: 'Великий текст', cuesHint: 'Голос веде вправу', grpLook: 'Вигляд', grpVoice: 'Звук', grpPractice: 'Вправи', grpAbout: 'Про застосунок', introT1: 'Працює без інтернету', introP1: 'Навіть в укритті чи без зв’язку. Допомагає скинути напругу після тривоги або заснути', introT2: 'Звук веде тебе', introP2: 'Не треба нічого читати: вдих і видих можна почути й відчути. Коли поруч люди — вистачить вібрації або тихого світла на екрані', introT3: 'Усе лишається тут', introP3: 'Без реєстрації й реклами. Твої записи бачиш лише ти — вони не виходять за межі телефона', introNext: 'Далі', introSkip: 'Пропустити', introStep: 'Крок {n} з 3', icVoice: 'Звук', icVibro: 'Вібрація', icScreen: 'Тільки екран',
       setStart: 'Що відкривати при запуску', startHome: 'Головну',
       startHint: 'Одразу потрапиш у вправу, без вибору. На головну — хрестиком', startSub: 'Одразу у вправу, без вибору',
-      setVoice: 'Голос', voiceCuesLbl: 'Голосові підказки', on: 'Увімк.', off: 'Вимк.',
+      voiceCuesLbl: 'Голосові підказки', on: 'Увімк.', off: 'Вимк.',
       voiceSpeed: 'Темп голосу', speedSlow: 'Повільніше', speedNormal: 'Звичайно',
-      setVolume: 'Гучність фону', volHint: 'Для шуму, дощу й інших фонових звуків',
+      setVolume: 'Гучність фону',
+      sleepLeave: 'Вийти зі сну', canvasDraw: 'Полотно: малюй пальцем світлом', canvasGarden: 'Звуковий сад: торкнися, щоб зазвучало', canvasWater: 'Тиха вода: торкнися, щоб пішла брижа',
+      radioSaveLbl: 'Радіо без інтернету', radioSaveSub: 'Щоб усі станції звучали без мережі. Близько 30 МБ', radioSaveBtn: 'Зберегти', radioSaving: 'Зберігаю… {n}%', radioSaveDone: 'Збережено: радіо звучить без інтернету', radioSaveFail: 'Не вдалося зберегти все. Перевір інтернет і вільне місце',
       volLow: 'Тихіше', volMid: 'Звичайно', volHigh: 'Гучніше',
       setSleep: 'Тривалість сну', min8: '8 хв', min15: '15 хв', min25: '25 хв',
-      sleepDurHint: 'Для відліку й для слів. Потім звук і текст тихо згасають',
       donate: 'Підтримати проєкт', donateSub: 'Добровільно. Якір завжди безкоштовний',
       share: 'Поділитися застосунком', shareText: 'Якір — офлайн-самодопомога завжди з тобою: скинути напругу або заснути. Безкоштовно, без реклами.',
       shareCopied: 'Посилання скопійовано',
@@ -100,15 +100,15 @@
       sugTense: 'Так буває — тілу потрібно більше часу. Можемо повільно пройти ще раз або просто побути поруч',
       sugEased: 'Добре. Хочеш перемкнутися на щось легке?',
       sugSleepy: 'Тоді допоможу заснути', goDetox: 'У Детокс',
-      anchorTitle: 'Моя опора', anchorOpen: 'Моя опора — фраза для важкої хвилини',
+      anchorTitle: 'Моя опора',
       anchorLead: 'Напиши фразу для себе або ім’я близької людини. Я покажу це у важку хвилину',
       anchorPh: 'Наприклад: «Це мине. Я впораюся»', anchorExample: 'Це мине. Я впораюся', anchorNote: 'Зберігається лише на цьому телефоні',
       anchorSave: 'Зберегти', anchorClear: 'Прибрати', anchorSaved: 'Збережено. Хай ця фраза гріє тебе',
       back: 'Назад',
       sleepTitle: 'Допомогти заснути', sleepSub: 'Відлік, образи або радіо здалеку',
-      calmEyebrow: 'Зараз важко', tileNear: 'Поруч', tileKid: 'Дитині', kidTileLbl: 'Кнопка «Дитині» на головній', anchorAdd: 'Моя опора — додай свою фразу',
+      tileNear: 'Поруч', tileKid: 'Дитині', kidTileLbl: 'Кнопка «Дитині» на головній', anchorAdd: 'Моя опора — додай свою фразу',
       greetMorning: 'Доброго ранку', greetDay: 'Добрий день', greetEvening: 'Добрий вечір', greetNight: 'Тиха ніч',
-      fbSound: 'Звук + Вібро', fbVibro: 'Тільки Вібро', fbVisual: 'Тільки екран',
+      fbSound: 'Звук + вібро', fbVibro: 'Тільки вібро', fbVisual: 'Тільки екран',
       feedbackLabel: 'Режим відгуку', langLabel: 'Мова', sleepModeLabel: 'Режим засинання',
       exit: 'Вийти на головний екран', skip: 'Пропустити',
       ready: 'Приготуйся', inhale: 'Вдих носом', topup: 'Довдих', exhale: 'Повільний видих ротом',
@@ -132,7 +132,7 @@
       radioNoVoice: 'Для радіо потрібен голос іспанської, італійської, португальської або румунської мови. Додай його в налаштуваннях телефона: Синтезатор мовлення Google → Встановити голосові дані',
       bgBrown: 'Шум', bgRain: 'Дощ', noiseTitle: 'Шум', noiseSub: 'Рівний шум або дощ. Можна й без голосу', noiseKindLbl: 'Звук фону',
       pickSeveral: 'Можна обрати кілька: відлік або образи, радіо й шум', pickNone: 'Обери хоча б щось одне', pickRadioMix: 'Звучать разом. На екрані — радіо',
-      noteTap: 'Торкнись екрана, щоб почати одразу', voiceLang: 'Мова озвучення',
+      noteTap: 'Торкнись екрана, щоб почати одразу',
       sleepStart: 'Заплющити очі й почати',
       hintVisual: 'Режим «Тільки екран»: без голосу, лише тьмяний текст', hintVisualRadio: 'Режим «Тільки екран»: радіо світиться, але без голосу', sleepExit: 'Щоб вийти, утримуй екран 2 секунди', sleepMore: 'Ще трошки\u00A0· {m}\u00A0хв', sleepMoreAria: 'Ще одне коло сну на {m} хвилин',
       hintNoVoice: 'Голосу для цієї мови на пристрої не знайдено — буде лише текст',
@@ -140,7 +140,7 @@
       detoxLead: 'Тут немає завдань і оцінок. Обери те, що зараз ближче',
       dDraw: 'Малювання світлом', dDrawSub: 'Лінії світяться й тануть',
       dGarden: 'Звуковий сад', dGardenSub: 'Кожен дотик звучить м’яко',
-      dBubbles: 'Тиха вода', dBubblesSub: 'Дощ із бульбашками, краплі на склі, хвилі', wavesHint: 'Торкнися води — піде легка брижа.\nМісяць і зорі можна пересувати',
+      dBubbles: 'Тиха вода', dBubblesSub: 'Дощ із бульбашками, краплі на склі, хвилі',
       scRain: 'Дощ', scGlass: 'Краплі на склі', scWaves: 'Хвилі',
       dSmile: 'Про те, про се', dSmileSub: 'Знайоме ні про що', smileNext: 'Ще одну',
       dThought: 'Відпустити думку', dThoughtSub: 'Напиши — і дивись, як воно тане',
@@ -158,32 +158,31 @@
       noteA3: 'Добре. Тепер повернімося в кімнату, де ти є',
       breathHint: 'Не встигаєш у такт — нічого. Головне — довгий видих',
       muscleHint: 'Напружуй лише до комфортної межі',
-      finalSub: 'Якщо тривога ще висока — це нормально. Можна пройти ще раз',
       again: 'Пройти ще раз',
     },
     en: {
       appName: 'Anchor',
-      intro: 'Works fully offline. Helps you quickly release tension after an alert, or fall asleep',
       start: 'Start',
       calmTitle: 'Release tension', calmSub: 'Breathe and feel steady again •\u00A04\u00A0minutes',
       near: 'Stay with me', nearText: 'I’m here. You don’t have to do anything',
       settings: 'Settings', setLang: 'Language', setTheme: 'Theme', themeNight: 'Night', themeDusk: 'Dusk', themeDawn: 'Dawn', setIcon: 'App icon',
       iconDefault: 'Standard', iconBright: 'Bright', iconCalm: 'Calm',
       iconHint: 'The new icon appears after you remove “Anchor” from the home screen and add it again',
-      setUpdate: 'Updates', version: 'Version', updCheck: 'Check for updates', updApply: 'Update now',
+      version: 'Version', updCheck: 'Check for updates', updApply: 'Update now',
       updChecking: 'Checking…', updLatest: 'You have the latest version', updFound: 'A new version is ready. It has already downloaded',
       updOffline: 'No internet connection. Try later — the app works anyway',
       updNoSupport: 'Updates arrive on their own when the phone is online',
       updPlay: 'Google Play', updAppStore: 'App Store',
-      setText: 'Text size', textLargeLbl: 'Large text', cuesHint: 'A voice guides the practice', grpLook: 'Appearance', grpVoice: 'Sound', grpPractice: 'Practices', grpAbout: 'About', introT1: 'Works offline', introP1: 'Even in a shelter or with no signal. Helps you release tension after an alert or fall asleep', introT2: 'Sound guides you', introP2: 'No need to read anything: you hear and feel each breath. With people around, vibration or a soft light on the screen is enough', introT3: 'Everything stays here', introP3: 'No sign-up, no ads. Only you can see what you write — it never leaves your phone', introNext: 'Next', introSkip: 'Skip', introBad: 'I feel bad right now — go to the exercise', introStep: 'Step {n} of 3', icVoice: 'Sound', icVibro: 'Vibration', icScreen: 'Screen only', textNormal: 'Normal', textLarge: 'Large',
+      textLargeLbl: 'Large text', cuesHint: 'A voice guides the practice', grpLook: 'Appearance', grpVoice: 'Sound', grpPractice: 'Practices', grpAbout: 'About', introT1: 'Works offline', introP1: 'Even in a shelter or with no signal. Helps you release tension after an alert or fall asleep', introT2: 'Sound guides you', introP2: 'No need to read anything: you hear and feel each breath. With people around, vibration or a soft light on the screen is enough', introT3: 'Everything stays here', introP3: 'No sign-up, no ads. Only you can see what you write — it never leaves your phone', introNext: 'Next', introSkip: 'Skip', introStep: 'Step {n} of 3', icVoice: 'Sound', icVibro: 'Vibration', icScreen: 'Screen only',
       setStart: 'Open on launch', startHome: 'Home',
       startHint: 'Go straight into the practice, no choosing. ✕ takes you home', startSub: 'Straight into the practice',
-      setVoice: 'Voice', voiceCuesLbl: 'Voice prompts', on: 'On', off: 'Off',
+      voiceCuesLbl: 'Voice prompts', on: 'On', off: 'Off',
       voiceSpeed: 'Voice pace', speedSlow: 'Slower', speedNormal: 'Normal',
-      setVolume: 'Background volume', volHint: 'For noise, rain and other background sounds',
+      setVolume: 'Background volume',
+      sleepLeave: 'Leave sleep mode', canvasDraw: 'Canvas: draw with light using your finger', canvasGarden: 'Sound garden: touch to play a sound', canvasWater: 'Quiet water: touch to make a ripple',
+      radioSaveLbl: 'Radio offline', radioSaveSub: 'So every station plays with no connection. About 30 MB', radioSaveBtn: 'Save', radioSaving: 'Saving… {n}%', radioSaveDone: 'Saved: the radio plays offline', radioSaveFail: 'Could not save everything. Check your connection and free space',
       volLow: 'Quieter', volMid: 'Normal', volHigh: 'Louder',
       setSleep: 'Sleep length', min8: '8 min', min15: '15 min', min25: '25 min',
-      sleepDurHint: 'For counting and for words. Then sound and text fade quietly',
       donate: 'Support the project', donateSub: 'Optional. Anchor is always free',
       share: 'Share the app', shareText: 'Anchor — offline self-help that is always with you: release tension or fall asleep. Free, no ads.',
       shareCopied: 'Link copied',
@@ -204,13 +203,13 @@
       sugTense: 'That happens — the body needs more time. We can go through it again slowly, or I can just stay with you',
       sugEased: 'Good. Would you like to switch to something light?',
       sugSleepy: 'Then let me help you fall asleep', goDetox: 'Go to Detox',
-      anchorTitle: 'My anchor', anchorOpen: 'My anchor — words for a hard moment',
+      anchorTitle: 'My anchor',
       anchorLead: 'Write a phrase for yourself, or the name of someone close. I will show it to you in a hard moment',
       anchorPh: 'For example: “This will pass. I can do this”', anchorExample: 'This will pass. I can do this', anchorNote: 'Saved only on this phone',
       anchorSave: 'Save', anchorClear: 'Remove', anchorSaved: 'Saved. Let these words keep you warm',
       back: 'Back',
       sleepTitle: 'Help me sleep', sleepSub: 'Countdown, images or distant radio',
-      calmEyebrow: 'Hard right now', tileNear: 'Be near', tileKid: 'For a child', kidTileLbl: '“For a child” button on the home screen', anchorAdd: 'My anchor — add your phrase',
+      tileNear: 'Be near', tileKid: 'For a child', kidTileLbl: '“For a child” button on the home screen', anchorAdd: 'My anchor — add your phrase',
       greetMorning: 'Good morning', greetDay: 'Good afternoon', greetEvening: 'Good evening', greetNight: 'Quiet night',
       fbSound: 'Sound + Vibration', fbVibro: 'Vibration only', fbVisual: 'Screen only',
       feedbackLabel: 'Feedback mode', langLabel: 'Language', sleepModeLabel: 'Sleep mode',
@@ -237,7 +236,7 @@
       radioNoVoice: 'The radio needs a Spanish, Italian, Portuguese or Romanian voice. Add one in your phone settings: Speech Recognition & Synthesis by Google → Install voice data',
       bgBrown: 'Noise', bgRain: 'Rain', noiseTitle: 'Noise', noiseSub: 'Steady noise or rain. Works without a voice too', noiseKindLbl: 'Background sound',
       pickSeveral: 'You can pick several: countdown or images, radio and noise', pickNone: 'Pick at least one', pickRadioMix: 'They play together. The radio is on screen',
-      noteTap: 'Tap the screen to start right away', voiceLang: 'Voice language',
+      noteTap: 'Tap the screen to start right away',
       sleepStart: 'Close your eyes and start',
       hintVisual: '“Screen only” mode: no voice, only dim text', hintVisualRadio: '“Screen only” mode: the radio glows, but with no voice', sleepExit: 'To exit, hold the screen for 2 seconds', sleepMore: 'A little more\u00A0· {m}\u00A0min', sleepMoreAria: 'One more sleep round of {m} minutes',
       hintNoVoice: 'No voice for this language was found on the device — text only',
@@ -245,7 +244,7 @@
       detoxLead: 'No tasks, no scores. Pick whatever feels closest right now',
       dDraw: 'Light drawing', dDrawSub: 'Lines glow and melt away',
       dGarden: 'Sound garden', dGardenSub: 'Every touch sounds soft',
-      dBubbles: 'Quiet water', dBubblesSub: 'Rain with bubbles, drops on glass, waves', wavesHint: 'Touch the water for a gentle ripple.\nYou can move the moon and the stars',
+      dBubbles: 'Quiet water', dBubblesSub: 'Rain with bubbles, drops on glass, waves',
       scRain: 'Rain', scGlass: 'Drops on glass', scWaves: 'Waves',
       dSmile: 'This and that', dSmileSub: 'Familiar things about nothing much', smileNext: 'One more',
       dThought: 'Let a thought go', dThoughtSub: 'Write it down and watch it fade',
@@ -263,32 +262,31 @@
       noteA3: 'Good. Now let’s come back to the room you are in',
       breathHint: 'Out of rhythm? That’s fine. The long breath out is what matters',
       muscleHint: 'Tense only as far as feels comfortable',
-      finalSub: 'If the anxiety is still high, that’s normal. You can go through it once more',
       again: 'Go through it again',
     },
     ru: {
       appName: 'Якорь',
-      intro: 'Работает полностью без интернета. Помогает быстро сбросить напряжение после тревоги или уснуть',
       start: 'Начать',
       calmTitle: 'Сбросить напряжение', calmSub: 'Подыши и почувствуй опору •\u00A04\u00A0минуты',
       near: 'Побыть рядом', nearText: 'Я рядом. Ничего не нужно делать',
       settings: 'Настройки', setLang: 'Язык', setTheme: 'Тема', themeNight: 'Ночь', themeDusk: 'Сумерки', themeDawn: 'Рассвет', setIcon: 'Иконка приложения',
       iconDefault: 'Обычная', iconBright: 'Заметная', iconCalm: 'Спокойная',
       iconHint: 'Новая иконка появится, когда уберёшь «Якорь» с главного экрана и добавишь снова',
-      setUpdate: 'Обновления', version: 'Версия', updCheck: 'Проверить обновления', updApply: 'Обновить сейчас',
+      version: 'Версия', updCheck: 'Проверить обновления', updApply: 'Обновить сейчас',
       updChecking: 'Проверяю…', updLatest: 'У тебя самая новая версия', updFound: 'Есть новая версия. Она уже загружена',
       updOffline: 'Нет подключения к интернету. Попробуй позже — приложение работает и так',
       updNoSupport: 'Обновления приходят сами, когда телефон в интернете',
       updPlay: 'Google Play', updAppStore: 'App Store',
-      setText: 'Размер текста', textLargeLbl: 'Крупный текст', cuesHint: 'Голос ведёт упражнение', grpLook: 'Внешний вид', grpVoice: 'Звук', grpPractice: 'Упражнения', grpAbout: 'О приложении', introT1: 'Работает без интернета', introP1: 'Даже в укрытии или без связи. Помогает снять напряжение после тревоги или уснуть', introT2: 'Звук ведёт тебя', introP2: 'Ничего не нужно читать: вдох и выдох можно услышать и почувствовать. Если рядом люди — хватит вибрации или тихого света на экране', introT3: 'Всё остаётся здесь', introP3: 'Без регистрации и рекламы. Твои записи видишь только ты — они не покидают телефон', introNext: 'Дальше', introSkip: 'Пропустить', introBad: 'Мне сейчас плохо — сразу к упражнению', introStep: 'Шаг {n} из 3', icVoice: 'Звук', icVibro: 'Вибрация', icScreen: 'Только экран', textNormal: 'Обычный', textLarge: 'Крупный',
+      textLargeLbl: 'Крупный текст', cuesHint: 'Голос ведёт упражнение', grpLook: 'Внешний вид', grpVoice: 'Звук', grpPractice: 'Упражнения', grpAbout: 'О приложении', introT1: 'Работает без интернета', introP1: 'Даже в укрытии или без связи. Помогает снять напряжение после тревоги или уснуть', introT2: 'Звук ведёт тебя', introP2: 'Ничего не нужно читать: вдох и выдох можно услышать и почувствовать. Если рядом люди — хватит вибрации или тихого света на экране', introT3: 'Всё остаётся здесь', introP3: 'Без регистрации и рекламы. Твои записи видишь только ты — они не покидают телефон', introNext: 'Дальше', introSkip: 'Пропустить', introStep: 'Шаг {n} из 3', icVoice: 'Звук', icVibro: 'Вибрация', icScreen: 'Только экран',
       setStart: 'Что открывать при запуске', startHome: 'Главную',
       startHint: 'Сразу попадёшь в упражнение, без выбора. На главную — крестиком', startSub: 'Сразу в упражнение, без выбора',
-      setVoice: 'Голос', voiceCuesLbl: 'Голосовые подсказки', on: 'Вкл.', off: 'Выкл.',
+      voiceCuesLbl: 'Голосовые подсказки', on: 'Вкл.', off: 'Выкл.',
       voiceSpeed: 'Темп голоса', speedSlow: 'Медленнее', speedNormal: 'Обычно',
-      setVolume: 'Громкость фона', volHint: 'Для шума, дождя и других фоновых звуков',
+      setVolume: 'Громкость фона',
+      sleepLeave: 'Выйти из сна', canvasDraw: 'Холст: рисуй пальцем светом', canvasGarden: 'Звуковой сад: коснись, чтобы зазвучало', canvasWater: 'Тихая вода: коснись, чтобы пошла рябь',
+      radioSaveLbl: 'Радио без интернета', radioSaveSub: 'Чтобы все станции звучали без сети. Около 30 МБ', radioSaveBtn: 'Сохранить', radioSaving: 'Сохраняю… {n}%', radioSaveDone: 'Сохранено: радио звучит без интернета', radioSaveFail: 'Не получилось сохранить всё. Проверь интернет и свободное место',
       volLow: 'Тише', volMid: 'Обычно', volHigh: 'Громче',
       setSleep: 'Длительность сна', min8: '8 мин', min15: '15 мин', min25: '25 мин',
-      sleepDurHint: 'Для отсчёта и для слов. Потом звук и текст тихо гаснут',
       donate: 'Поддержать проект', donateSub: 'Добровольно. Якорь всегда бесплатный',
       share: 'Поделиться приложением', shareText: 'Якорь — офлайн-самопомощь всегда с тобой: снять напряжение или заснуть. Бесплатно, без рекламы.',
       shareCopied: 'Ссылка скопирована',
@@ -309,15 +307,15 @@
       sugTense: 'Так бывает — телу нужно больше времени. Можем медленно пройти ещё раз или просто побыть рядом',
       sugEased: 'Хорошо. Хочешь переключиться на что-то лёгкое?',
       sugSleepy: 'Тогда помогу уснуть', goDetox: 'В Детокс',
-      anchorTitle: 'Моя опора', anchorOpen: 'Моя опора — фраза для трудной минуты',
+      anchorTitle: 'Моя опора',
       anchorLead: 'Напиши фразу для себя или имя близкого человека. Я покажу это в трудную минуту',
       anchorPh: 'Например: «Это пройдёт. Я справлюсь»', anchorExample: 'Это пройдёт. Я справлюсь', anchorNote: 'Хранится только на этом телефоне',
       anchorSave: 'Сохранить', anchorClear: 'Убрать', anchorSaved: 'Сохранено. Пусть эта фраза греет тебя',
       back: 'Назад',
       sleepTitle: 'Помочь уснуть', sleepSub: 'Отсчёт, образы или радио издалека',
-      calmEyebrow: 'Сейчас тяжело', tileNear: 'Рядом', tileKid: 'Ребёнку', kidTileLbl: 'Кнопка «Ребёнку» на главной', anchorAdd: 'Моя опора — добавь свою фразу',
+      tileNear: 'Рядом', tileKid: 'Ребёнку', kidTileLbl: 'Кнопка «Ребёнку» на главной', anchorAdd: 'Моя опора — добавь свою фразу',
       greetMorning: 'Доброе утро', greetDay: 'Добрый день', greetEvening: 'Добрый вечер', greetNight: 'Тихой ночи',
-      fbSound: 'Звук + Вибро', fbVibro: 'Только Вибро', fbVisual: 'Только экран',
+      fbSound: 'Звук + вибро', fbVibro: 'Только вибро', fbVisual: 'Только экран',
       feedbackLabel: 'Режим отклика', langLabel: 'Язык', sleepModeLabel: 'Режим засыпания',
       exit: 'Выйти на главный экран', skip: 'Пропустить',
       ready: 'Приготовься', inhale: 'Вдох носом', topup: 'Довдох', exhale: 'Медленный выдох ртом',
@@ -341,7 +339,7 @@
       radioNoVoice: 'Для радио нужен голос испанского, итальянского, португальского или румынского языка. Добавь его в настройках телефона: Синтезатор речи Google → Установить голосовые данные',
       bgBrown: 'Шум', bgRain: 'Дождь', noiseTitle: 'Шум', noiseSub: 'Ровный шум или дождь. Можно и без голоса', noiseKindLbl: 'Звук фона',
       pickSeveral: 'Можно выбрать несколько: отсчёт или образы, радио и шум', pickNone: 'Выбери хотя бы что-то одно', pickRadioMix: 'Звучат вместе. На экране — радио',
-      noteTap: 'Коснись экрана, чтобы начать сразу', voiceLang: 'Язык озвучки',
+      noteTap: 'Коснись экрана, чтобы начать сразу',
       sleepStart: 'Закрыть глаза и начать',
       hintVisual: 'Режим «Только экран»: без голоса, только тусклый текст', hintVisualRadio: 'Режим «Только экран»: радио светится, но без голоса', sleepExit: 'Чтобы выйти, удерживай экран 2 секунды', sleepMore: 'Ещё немножко\u00A0· {m}\u00A0мин', sleepMoreAria: 'Ещё один круг сна на {m} минут',
       hintNoVoice: 'Голос для этого языка не найден на устройстве — будет только текст',
@@ -349,7 +347,7 @@
       detoxLead: 'Здесь нет заданий и оценок. Выбери то, что сейчас ближе',
       dDraw: 'Рисование светом', dDrawSub: 'Линии светятся и тают',
       dGarden: 'Звуковой сад', dGardenSub: 'Каждое касание звучит мягко',
-      dBubbles: 'Тихая вода', dBubblesSub: 'Пузыри, капли на стекле, волны', wavesHint: 'Коснись воды — пойдёт лёгкая рябь.\nЛуну и звёзды можно передвигать',
+      dBubbles: 'Тихая вода', dBubblesSub: 'Пузыри, капли на стекле, волны',
       scRain: 'Дождь', scGlass: 'Капли на стекле', scWaves: 'Волны',
       dSmile: 'Про то, про сё', dSmileSub: 'Ни о чём и обо всём', smileNext: 'Ещё одну',
       dThought: 'Отпустить мысль', dThoughtSub: 'Напиши — и смотри, как она тает',
@@ -367,7 +365,6 @@
       noteA3: 'Хорошо. Теперь вернёмся в комнату, где ты находишься',
       breathHint: 'Не попадаешь в ритм — ничего. Главное — длинный выдох',
       muscleHint: 'Напрягай только до комфортного предела',
-      finalSub: 'Если тревога ещё высокая — это нормально. Можно пройти ещё раз',
       again: 'Пройти ещё раз',
     },
   };
@@ -392,6 +389,7 @@
     });
     paintFeedback();
     glueTileIcons();
+    if (currentScreen === 's-settings') paintRadioSave();
     document.querySelectorAll('#set-lang button').forEach((b) => {
       b.setAttribute('aria-checked', String(b.dataset.value === settings.lang));
     });
@@ -1452,7 +1450,7 @@
         try { if (navigator.vibrate(list)) return; } catch (e) { /* fallback ниже */ }
         if (!('ontouchstart' in window)) return; // десктоп: молчим
       }
-      // У режимі «Звук + Вібро» довгі вібро-візерунки вже мають звуковий
+      // У режимі «Звук + вібро» довгі вібро-візерунки вже мають звуковий
       // супровід (тон, голос) — щоб не було каші, «тук» лишаємо лише коротким.
       const total = list.reduce((sum, ms) => sum + ms, 0);
       if (settings.feedback === 'sound' && total > 400) return;
@@ -1676,7 +1674,7 @@
   const VOICE_PROMPTS = false;
   const voiceOn = () => VOICE_PROMPTS && soundOn() && settings.voiceCues;
 
-  /* Голосова команда етапу — лише в режимі «Звук + Вібро» й коли
+  /* Голосова команда етапу — лише в режимі «Звук + вібро» й коли
      користувач не вимкнув голос кнопкою в шапці. */
   function cue(key, text) {
     if (voiceOn()) say(key, text, 0.9, 0.85);
@@ -1690,7 +1688,7 @@
     try { return Math.max(minMs, (await Clips._load(path)).duration * 1000 + 400); } catch (e) { return minMs; }
   }
   /* Динамік у шапці вправи — той самий режим, що й кнопка на головній:
-     увімкнений = «Звук + Вібро», вимкнений = «Лише вібро» */
+     увімкнений = «Звук + вібро», вимкнений = «Лише вібро» */
   function paintVoiceButton() {
     const btn = $('a-voice');
     btn.hidden = false;
@@ -2302,9 +2300,9 @@
   }
 
   /* Один «такт» сна: показать текст и подать сигнал согласно режиму отклика.
-     Звук + Вібро і Тільки Вібро → голос; Тільки екран → лише тьмяний текст. */
+     Звук + вібро і Тільки вібро → голос; Тільки екран → лише тьмяний текст. */
   /* У сні вібрації немає взагалі: вона будить. Голос звучить і в режимі
-     «Звук + Вібро», і в «Тільки Вібро»; мовчить лише «Тільки екран».
+     «Звук + вібро», і в «Тільки вібро»; мовчить лише «Тільки екран».
      Шум (якщо ввімкнено) стишується разом із голосом, щоб слова
      весь час лишалися ледь-ледь гучнішими за нього. */
   const sleepVoice = () => settings.feedback !== 'visual';
@@ -3226,7 +3224,7 @@
      Висота дотику вибирає ноту пентатоніки (вище — тонше): у цій гамі
      будь-які поєднання звучать злагоджено, тож «сфальшивити» неможливо.
      Кожен дотик лишає коло, що повільно розходиться. Звук є лише в режимі
-     «Звук + Вібро»; в інших режимах лишаються кола й легка вібрація. */
+     «Звук + вібро»; в інших режимах лишаються кола й легка вібрація. */
   // Від «до» першої октави (262 Гц): нижчі ноти динамік телефона майже не відтворює
   const GARDEN_NOTES = [261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33, 659.25, 783.99, 880.0];
   const garden = { ripples: [], lastNote: new Map(), view: null };
@@ -3292,7 +3290,7 @@
   /* ---- Фонові сцени за бульбашками ----
      Три спокійні сцени перемикає лише сам користувач — кнопкою внизу,
      з плавним перетіканням: дощ, краплі на склі, хвилі. У режимі
-     «Звук + Вібро» кожна має свій тихий звук. Кольори — сіро-зелені,
+     «Звук + вібро» кожна має свій тихий звук. Кольори — сіро-зелені,
      без синього. */
   const SCENES = ['rain', 'glass', 'waves'];
   const SCENE_KEYS = { rain: 'scRain', glass: 'scGlass', waves: 'scWaves' };
@@ -4455,7 +4453,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 97;
+  const APP_VERSION = 100;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
@@ -4507,8 +4505,54 @@
       f.querySelector('.set-value > span').textContent = on ? on.textContent.trim() : '';
     });
   }
+  /* ---- «Радіо без інтернету» (лише сайт: у застосунку записи вже всередині) ----
+     Сайт зберігає es/it/ro тільки після першого прослуховування; кнопка
+     качає все одразу. Назва кешу — та сама, що RADIO_CACHE у sw.js. */
+  const RADIO_STORE = 'anchor-radio-3';
+  let radioSavePct = -1, radioSaveFailed = false;
+  const radioFiles = () => Object.keys(RADIO_REC).filter(radioRec)
+    .flatMap((key) => Array.from({ length: RADIO_REC[key] }, (_, i) => 'audio/' + radioClip(key, i + 1)));
+  async function radioMissing() {
+    const files = radioFiles();
+    const have = await Promise.all(files.map((f) => caches.match(f)));
+    return files.filter((f, i) => !have[i]);
+  }
+  async function paintRadioSave() {
+    const row = $('radio-save-row');
+    if (NATIVE || !('caches' in window) || !radioFiles().length) { row.hidden = true; return; }
+    let done = false;
+    try { done = !(await radioMissing()).length; } catch (e) { row.hidden = true; return; }
+    const busy = radioSavePct >= 0;
+    row.hidden = false;
+    $('radio-save-sub').textContent = busy ? tr('radioSaving').replace('{n}', radioSavePct)
+      : tr(done ? 'radioSaveDone' : radioSaveFailed ? 'radioSaveFail' : 'radioSaveSub');
+    $('radio-save').hidden = done;
+    $('radio-save').disabled = busy;
+  }
+  async function saveRadio() {
+    if (radioSavePct >= 0) return;
+    radioSavePct = 0; radioSaveFailed = false;
+    try {
+      // просимо браузер не стирати збережене, коли на телефоні мало місця
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+      const cache = await caches.open(RADIO_STORE);
+      const list = await radioMissing(), total = list.length;
+      paintRadioSave();
+      // по одному: слабкий зв'язок не захлинається, а обірване продовжиться з того ж місця
+      for (let i = 0; i < total; i++) {
+        const res = await fetch(list[i]);
+        if (!res.ok) throw new Error('radio ' + res.status);
+        await cache.put(list[i], res);
+        radioSavePct = Math.round(((i + 1) / total) * 100);
+        $('radio-save-sub').textContent = tr('radioSaving').replace('{n}', radioSavePct);
+      }
+    } catch (e) { radioSaveFailed = true; }
+    radioSavePct = -1;
+    paintRadioSave();
+  }
   function openSettings() {
     paintAbout();
+    paintRadioSave();
     const A = plugin('App');
     if (A) A.getInfo().then((i) => { nativeVersion = `${i.version} (${i.build})`; paintAbout(); }).catch(() => {});
     updStatus(updateReady ? 'updFound' : '');
@@ -4661,6 +4705,7 @@
       Sound.unlock(); Speech.speak('10, 9, 8', settings.lang, 1, Math.min(1, SPEECH_BASE_VOLUME)); // одразу чути новий темп (синтезатор)
     });
     // Гучність фону: зразок звуку, щоб одразу почути різницю
+    $('radio-save').addEventListener('click', saveRadio);
     bindRadio($('set-volume'), 'value', settings.volume, (v) => {
       settings.volume = v; Store.set('volume', v);
       Sound.unlock(); Sound.setVolume(v);
@@ -4866,6 +4911,8 @@
     // «Ще трошки»: дотик до кнопки — не вихід, утримання тут не рахується
     const more = $('sleep-more');
     ['pointerdown', 'pointerup'].forEach((ev) => more.addEventListener(ev, (e) => e.stopPropagation()));
+    // для TalkBack: утримати екран з ним не вийде, тому є невидима кнопка виходу
+    $('sleep-exit').addEventListener('click', goHome);
     more.addEventListener('click', () => {
       Sound.unlock();
       // натиснули ще під час затухання: старе радіо й голос вимикаємо (вже майже не чути)

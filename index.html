@@ -128,7 +128,7 @@
     </div>
     <button class="mode-btn" id="feedback" type="button">
       <span class="mode-btn__icons" id="fb-icons" aria-hidden="true"></span>
-      <span id="fb-label">Звук + Вібро</span>
+      <span id="fb-label">Звук + вібро</span>
     </button>
   </section>
 
@@ -198,6 +198,14 @@
               <button type="button" role="radio" data-value="mid" data-i18n="volMid">Звичайно</button>
               <button type="button" role="radio" data-value="high" data-i18n="volHigh">Гучніше</button>
             </div>
+          </div>
+          <!-- Лише сайт: показує app.js (paintRadioSave) -->
+          <div class="set-row" id="radio-save-row" hidden>
+            <span class="set-row__text">
+              <span class="set-label" data-i18n="radioSaveLbl">Радіо без інтернету</span>
+              <span class="set-sub" id="radio-save-sub" aria-live="polite"></span>
+            </span>
+            <button class="btn btn--ghost btn--line" id="radio-save" type="button" data-i18n="radioSaveBtn">Зберегти</button>
           </div>
         </div>
       </section>
@@ -482,17 +490,17 @@
     </header>
 
     <div class="d-pane" id="d-draw" hidden>
-      <canvas id="draw-canvas"></canvas>
+      <canvas id="draw-canvas" role="img" data-i18n-aria="canvasDraw"></canvas>
       <button class="pill-btn d-toggle" id="kaleido" type="button" aria-pressed="true" data-i18n="kaleido">Калейдоскоп</button>
     </div>
 
     <div class="d-pane" id="d-garden" hidden>
-      <canvas id="garden-canvas"></canvas>
+      <canvas id="garden-canvas" role="img" data-i18n-aria="canvasGarden"></canvas>
       <p class="muted soft-hint d-float" id="garden-hint"></p>
     </div>
 
     <div class="d-pane" id="d-bubbles" hidden>
-      <canvas id="bubbles-canvas"></canvas>
+      <canvas id="bubbles-canvas" role="img" data-i18n-aria="canvasWater"></canvas>
       <button class="pill-btn d-toggle" id="scene-btn" type="button"></button>
     </div>
 
@@ -671,6 +679,7 @@
     </div>
     <div class="sleep-text" id="sleep-text"></div>
     <p class="sleep-hint" id="sleep-hint" role="status"></p>
+    <button class="sr-only" id="sleep-exit" type="button" data-i18n="sleepLeave">Вийти зі сну</button>
     <!-- після кінця сну: ще одне коло тієї самої тривалості -->
     <button class="sleep-more" id="sleep-more" type="button" hidden></button>
     <!-- Ледь помітний місяць росте від молодого до повного: повний — читання завершене -->
