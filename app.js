@@ -546,7 +546,8 @@
         const u = R * (i / (N - 1) * 2 - 1), a = Math.abs(u); // форма бачить вхід −1…1 як −1,5…1,5
         curve[i] = Math.sign(u) * (a <= K ? a : K + (1 - K) * Math.tanh((a - K) / (1 - K)));
       }
-      sh.curve = curve; sh.oversample = '2x';
+      // без передискретизації: її фільтр після кривої знову виводив піки понад 1,0 (до 1,04)
+      sh.curve = curve; sh.oversample = 'none';
       pre.gain.value = 1 / R;
       pre.connect(sh).connect(out);
       this._clipOut = sh; // вихід — те, що йде в динамік (для перевірки)
@@ -4376,7 +4377,7 @@
     chip.textContent = tr(kind === 'rain' ? 'bgRain' : 'bgBrown');
     chip.setAttribute('aria-label', tr('noiseKindLbl') + ': ' + chip.textContent);
     const hint = $('sleep-pick-hint');
-    hint.textContent = tr(!any ? 'pickNone' : sleepHas('radio') && (sleepHas('count') || sleepHas('words')) ? 'pickRadioMix' : 'pickSeveral');
+    hint.textContent = tr(!any ? 'pickSeveral' : sleepHas('radio') && (sleepHas('count') || sleepHas('words')) ? 'pickRadioMix' : 'pickSeveral');
     $('btn-sleep-start').disabled = !any;
   }
 
@@ -4401,7 +4402,9 @@
     const hint = $('voice-hint');
     if (!hint) return;
     let text = '';
-    if (settings.feedback === 'visual') text = sleepHas('radio') ? tr('hintVisualRadio') : sleepHas('count') || sleepHas('words') ? tr('hintVisual') : '';
+    // нічого не обрано: кнопка неактивна, і пояснення має бути видно поруч із нею, а не внизу списку
+    if (!SLEEP_PARTS.some(sleepHas) && !sleepHas('noise')) text = tr('pickNone');
+    else if (settings.feedback === 'visual') text = sleepHas('radio') ? tr('hintVisualRadio') : sleepHas('count') || sleepHas('words') ? tr('hintVisual') : '';
     else if (!Speech.available(settings.lang)) text = tr('hintNoVoice');
     hint.textContent = text;
     hint.hidden = !text;
@@ -4452,7 +4455,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 96;
+  const APP_VERSION = 97;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
