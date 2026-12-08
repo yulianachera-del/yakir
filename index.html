@@ -341,95 +341,166 @@
     <div class="stage kid-stage" id="kid-stage">
       <div class="kid-art-wrap">
       <div class="kid-ring" aria-hidden="true"></div>
-      <svg class="kid-art" id="kid-balloon" viewBox="0 0 220 340" aria-hidden="true">
+      <!-- kid-art:start -->
+      <svg class="kid-art kid-bear kid-bear--b" id="kid-balloon" viewBox="4 66 296 304" aria-hidden="true">
         <defs>
-          <radialGradient id="kbFill" cx="38%" cy="32%" r="75%">
-            <stop offset="0" style="stop-color: var(--kid-c1, #FFD2BC)"/>
-            <stop offset=".45" style="stop-color: var(--kid-c2, #F29C82)"/>
-            <stop offset="1" style="stop-color: var(--kid-c3, #B9585A)"/>
-          </radialGradient>
-          <radialGradient id="kbShine"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-        </defs>
-        <g class="kb-fly">
-          <path d="M110 214C96 240 124 262 108 290 96 312 116 326 110 340" stroke="#CFC6DA" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>
-          <g class="kb-scale">
-            <path d="M110 18C160 18 192 58 192 106 192 160 150 202 110 210 70 202 28 160 28 106 28 58 60 18 110 18Z" fill="url(#kbFill)"/>
-            <path d="M101 208L110 222 119 208Z" style="fill: var(--kid-c3, #B9585A)"/>
-            <ellipse cx="78" cy="62" rx="22" ry="30" fill="url(#kbShine)" transform="rotate(-24 78 62)" opacity=".75"/>
-            <g class="kb-face kb-face--calm">
-              <circle cx="90" cy="112" r="5" fill="#4A2530"/><circle cx="130" cy="112" r="5" fill="#4A2530"/>
-              <circle cx="88" cy="110" r="1.6" fill="#fff"/><circle cx="128" cy="110" r="1.6" fill="#fff"/>
-              <path d="M100 128q10 8 20 0" stroke="#4A2530" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <radialGradient id="kbfur" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#E3AE7C"/><stop offset=".5" stop-color="#B9804F"/><stop offset="1" stop-color="#7A4C30"/></radialGradient>
+        <radialGradient id="kbhead" cx="42%" cy="34%" r="72%"><stop offset="0" stop-color="#EBB988"/><stop offset=".55" stop-color="#C08656"/><stop offset="1" stop-color="#83533A"/></radialGradient>
+        <radialGradient id="kbcream" cx="45%" cy="35%" r="75%"><stop offset="0" stop-color="#FFF4E2"/><stop offset=".7" stop-color="#F3D7B2"/><stop offset="1" stop-color="#DDB68C"/></radialGradient>
+        <radialGradient id="kbear" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#F7B9A0"/><stop offset="1" stop-color="#D98F76"/></radialGradient>
+        <radialGradient id="kbnose" cx="40%" cy="30%" r="70%"><stop offset="0" stop-color="#6A4036"/><stop offset="1" stop-color="#2E1A16"/></radialGradient>
+        <radialGradient id="kbblush"><stop offset="0" stop-color="#FF8F86" stop-opacity=".6"/><stop offset="1" stop-color="#FF8F86" stop-opacity="0"/></radialGradient>
+        <radialGradient id="kbshadow"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      </defs>
+        <defs><radialGradient id="kbFill" cx="36%" cy="30%" r="75%">
+          <stop offset="0" style="stop-color: var(--kid-c1, #FFD2BC)"/><stop offset=".45" style="stop-color: var(--kid-c2, #F29C82)"/><stop offset="1" style="stop-color: var(--kid-c3, #B9585A)"/>
+        </radialGradient></defs>
+        <g transform="translate(-34 0) translate(150 352) scale(.9) translate(-150 -352)">
+        <ellipse cx="150" cy="352" rx="100" ry="14" fill="url(#kbshadow)"/>
+        <g class="kbr">
+          <ellipse cx="150" cy="282" rx="82" ry="70" fill="url(#kbfur)"/>
+          <path d="M231.6 289Q237.9 294 230.4 296.9M228.2 302.9Q233.3 309.1 225.4 310.3M221.6 315.9Q225.4 323 217.3 322.6M212 327.5Q214.3 335.2 206.5 333.3M200 337.3Q200.7 345.3 193.4 341.8M185.9 344.8Q185 352.8 178.5 347.9M170.4 349.8Q167.9 357.4 162.5 351.4M154 352Q150 359 146 352M137.5 351.4Q132.1 357.4 129.6 349.8M121.5 347.9Q115 352.8 114.1 344.8M106.6 341.8Q99.3 345.3 100 337.3M93.5 333.3Q85.7 335.2 88 327.5M82.7 322.6Q74.6 323 78.4 315.9M74.6 310.3Q66.7 309.1 71.8 302.9M69.6 296.9Q62.1 294 68.4 289" fill="#8E5B3A"/>
+          <ellipse cx="154" cy="292" rx="50" ry="46" fill="url(#kbcream)"/>
+          <ellipse cx="102" cy="336" rx="30" ry="19" fill="url(#kbfur)"/><ellipse cx="198" cy="336" rx="30" ry="19" fill="url(#kbfur)"/>
+          <g fill="#E9B48C">
+            <ellipse cx="100" cy="338" rx="15" ry="11"/><ellipse cx="200" cy="338" rx="15" ry="11"/>
+            <circle cx="88" cy="326" r="4.5"/><circle cx="100" cy="323" r="4.5"/><circle cx="112" cy="326" r="4.5"/>
+            <circle cx="188" cy="326" r="4.5"/><circle cx="200" cy="323" r="4.5"/><circle cx="212" cy="326" r="4.5"/>
+          </g>
+          <ellipse cx="94" cy="272" rx="20" ry="30" fill="url(#kbfur)" transform="rotate(28 94 272)"/>
+          <g class="kh">
+            <g class="kear-l"><circle cx="84" cy="92" r="30" fill="url(#kbhead)"/><circle cx="87" cy="96" r="17" fill="url(#kbear)"/></g>
+            <g class="kear-r"><circle cx="216" cy="92" r="27" fill="url(#kbhead)"/><circle cx="212" cy="96" r="13" fill="url(#kbear)"/></g>
+            <ellipse cx="150" cy="160" rx="86" ry="76" fill="url(#kbhead)"/>
+            <path d="M71.6 129.1Q67.1 122.3 75.2 121.9M81.2 114.6Q78.3 107.1 86.3 108.5M94.1 102.4Q93 94.4 100.5 97.5M109.8 92.9Q110.4 84.9 117 89.5M127.3 86.7Q129.7 79 135.1 85M146 84Q150 77 154 84M164.9 85Q170.3 79 172.7 86.7M183 89.5Q189.6 84.9 190.2 92.9M199.5 97.5Q207 94.4 205.9 102.4M213.7 108.5Q221.7 107.1 218.8 114.6M224.8 121.9Q232.9 122.3 228.4 129.1" fill="#C99063"/>
+            <path d="M138 86q5-16 12-4q6-14 12 2" fill="#C99063"/>
+            <g class="kface">
+              <g class="kpuff">
+                <ellipse cx="150" cy="192" rx="56" ry="34" fill="url(#kbcream)"/>
+                <circle cx="114" cy="196" r="25" fill="url(#kbcream)"/><circle cx="188" cy="196" r="19" fill="url(#kbcream)"/>
+                <ellipse cx="110" cy="196" rx="17" ry="13" fill="url(#kbblush)"/><ellipse cx="190" cy="196" rx="13" ry="11" fill="url(#kbblush)"/>
+              </g>
+              <ellipse cx="151" cy="188" rx="40" ry="30" fill="url(#kbcream)"/>
+              <ellipse cx="98" cy="182" rx="20" ry="12" fill="url(#kbblush)"/><ellipse cx="204" cy="182" rx="15" ry="11" fill="url(#kbblush)"/>
+              <g class="keo">
+                <ellipse cx="118" cy="148" rx="10" ry="12.5" fill="#2E1A16"/><ellipse cx="183" cy="148" rx="8" ry="12" fill="#2E1A16"/>
+                <circle cx="115" cy="143" r="4" fill="#fff"/><circle cx="181" cy="143" r="3.4" fill="#fff"/>
+                <circle cx="122" cy="154" r="1.8" fill="#fff" opacity=".8"/>
+                <path d="M106 128q12-7 23-1M172 127q10-6 20 1" stroke="#6E4330" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </g>
+              <g class="kec" stroke="#2E1A16" fill="none" stroke-linecap="round">
+                <path d="M106 150q12 10 24 0M172 150q10 9 20 0" stroke-width="4"/><path d="M104 147l-5-3" stroke-width="2.6"/>
+              </g>
+              <g class="khappy" stroke="#2E1A16" stroke-width="4.4" fill="none" stroke-linecap="round">
+                <path d="M106 152q12-14 24 0M172 152q10-13 20 0"/>
+              </g>
+              <g class="knose">
+                <path d="M138 172q14-10 28 0q-2 14-14 16q-12-2-14-16Z" fill="url(#kbnose)"/>
+                <ellipse cx="147" cy="172" rx="5" ry="2.6" fill="#fff" opacity=".55"/>
+                <path d="M152 188v6" stroke="#3A221C" stroke-width="3" stroke-linecap="round"/>
+                <circle class="km-p" cx="155" cy="202" r="4.5" fill="#5A2E2A"/><path class="km-happy" d="M138 194q14 16 28 0" stroke="#3A221C" stroke-width="3.4" fill="#7A3A34" stroke-linecap="round"/>
+              </g>
             </g>
-            <g class="kb-face kb-face--happy">
-              <path d="M84 112q6-8 12 0M124 112q6-8 12 0" stroke="#4A2530" stroke-width="4" fill="none" stroke-linecap="round"/>
-              <path d="M96 126q14 16 28 0" stroke="#4A2530" stroke-width="3.4" fill="none" stroke-linecap="round"/>
-            </g>
-            <ellipse cx="78" cy="128" rx="9" ry="5" fill="#FF8C8C" opacity=".35"/>
-            <ellipse cx="142" cy="128" rx="9" ry="5" fill="#FF8C8C" opacity=".35"/>
+          </g>
+        </g></g>
+        <g class="kb-fly" style="transform-origin: 152.3px 222.9px">
+          <path d="M150.3 222.9L166.3 219.9" stroke="var(--kid-c3, #B9585A)" stroke-width="6" stroke-linecap="round"/>
+          <g class="kb-scale" style="transform-origin: 164.3px 219.9px">
+            <path transform="translate(14.3 7.9)" d="M150 212C156 190 170 162 204 160 236 158 252 184 248 208 244 236 214 250 186 240 168 234 156 222 150 212Z" fill="url(#kbFill)"/>
+            <ellipse cx="220.3" cy="185.9" rx="13" ry="7" fill="#fff" opacity=".5" transform="rotate(-18 220.3 185.9)"/>
           </g>
         </g>
+        <g class="kpaw" style="transform-origin: 132.3px 272.9px"><ellipse cx="158.3" cy="248.9" rx="17" ry="24" fill="url(#kbfur)" transform="rotate(-70 158.3 248.9)"/>
+            <ellipse cx="160.3" cy="236.9" rx="9" ry="7" fill="#E9B48C" transform="rotate(-70 158.3 248.9)"/></g>
       </svg>
-      <svg class="kid-art" id="kid-candle" viewBox="0 0 240 320" aria-hidden="true" hidden>
+      <svg class="kid-art kid-bear kid-bear--c" id="kid-candle" viewBox="4 66 296 304" aria-hidden="true" hidden>
         <defs>
-          <radialGradient id="kcFlame" cx="50%" cy="72%" r="62%">
-            <stop offset="0" stop-color="#FFF6D8"/><stop offset=".34" stop-color="#FFD27A"/>
-            <stop offset=".68" stop-color="#FF9A3C"/><stop offset="1" stop-color="#FF6E28" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="kcCore" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#FFF3C9"/><stop offset="1" stop-color="#FFF3C9" stop-opacity="0"/></radialGradient>
-          <radialGradient id="kcBlue"><stop offset="0" stop-color="#6E96FF" stop-opacity=".8"/><stop offset="1" stop-color="#6E96FF" stop-opacity="0"/></radialGradient>
+        <radialGradient id="kcfur" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#E3AE7C"/><stop offset=".5" stop-color="#B9804F"/><stop offset="1" stop-color="#7A4C30"/></radialGradient>
+        <radialGradient id="kchead" cx="42%" cy="34%" r="72%"><stop offset="0" stop-color="#EBB988"/><stop offset=".55" stop-color="#C08656"/><stop offset="1" stop-color="#83533A"/></radialGradient>
+        <radialGradient id="kccream" cx="45%" cy="35%" r="75%"><stop offset="0" stop-color="#FFF4E2"/><stop offset=".7" stop-color="#F3D7B2"/><stop offset="1" stop-color="#DDB68C"/></radialGradient>
+        <radialGradient id="kcear" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#F7B9A0"/><stop offset="1" stop-color="#D98F76"/></radialGradient>
+        <radialGradient id="kcnose" cx="40%" cy="30%" r="70%"><stop offset="0" stop-color="#6A4036"/><stop offset="1" stop-color="#2E1A16"/></radialGradient>
+        <radialGradient id="kcblush"><stop offset="0" stop-color="#FF8F86" stop-opacity=".6"/><stop offset="1" stop-color="#FF8F86" stop-opacity="0"/></radialGradient>
+        <radialGradient id="kcshadow"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+      </defs>
+        <defs>
+          <linearGradient id="kcPetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE6EE"/><stop offset=".6" stop-color="#F7A6C0"/><stop offset="1" stop-color="#D96A90"/></linearGradient>
+          <linearGradient id="kcWax" x1="0" x2="1"><stop offset="0" stop-color="#D8C3A2"/><stop offset=".45" stop-color="#FBF2E3"/><stop offset="1" stop-color="#C2A985"/></linearGradient>
+          <radialGradient id="kcFlame" cx="50%" cy="75%" r="65%"><stop offset="0" stop-color="#FFF8DC"/><stop offset=".35" stop-color="#FFD27A"/><stop offset=".75" stop-color="#FF9A3C"/><stop offset="1" stop-color="#FF6E28" stop-opacity="0"/></radialGradient>
           <radialGradient id="kcGlow"><stop offset="0" stop-color="#FFBA6E" stop-opacity=".34"/><stop offset=".45" stop-color="#FFA05A" stop-opacity=".1"/><stop offset="1" stop-color="#FFA05A" stop-opacity="0"/></radialGradient>
-          <linearGradient id="kcWax" x1="0" x2="1"><stop offset="0" stop-color="#D8C3A2"/><stop offset=".38" stop-color="#F3E6CF"/><stop offset=".52" stop-color="#FBF2E3"/><stop offset=".78" stop-color="#E2CFB0"/><stop offset="1" stop-color="#BFA784"/></linearGradient>
-          <linearGradient id="kcWaxTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE2B0" stop-opacity=".55"/><stop offset="1" stop-color="#FFE2B0" stop-opacity="0"/></linearGradient>
-          <radialGradient id="kcDish" cx="50%" cy="40%"><stop offset="0" stop-color="#6E5A48"/><stop offset=".7" stop-color="#3E3128"/></radialGradient>
-          <radialGradient id="kcShadow"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-          <linearGradient id="kfPetalA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE6D8"/><stop offset=".55" stop-color="#F6A88C"/><stop offset="1" stop-color="#D8695E"/></linearGradient>
-          <linearGradient id="kfPetalB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF1E8"/><stop offset=".6" stop-color="#FFC2A6"/><stop offset="1" stop-color="#E88470"/></linearGradient>
-          <linearGradient id="kfLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A6CDB0"/><stop offset="1" stop-color="#5E8A6C"/></linearGradient>
-          <linearGradient id="kcAirG" gradientUnits="userSpaceOnUse" x1="60" y1="0" x2="112" y2="0"><stop offset="0" stop-color="#DCE6FF" stop-opacity="0"/><stop offset="1" stop-color="#DCE6FF" stop-opacity=".75"/></linearGradient>
-          <filter id="kcSoft"x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.4"/></filter>
         </defs>
-        <g class="kc-candle">
-          <circle class="kc-glow" cx="150" cy="104" r="104" fill="url(#kcGlow)"/>
-          <ellipse cx="150" cy="300" rx="82" ry="10" fill="url(#kcShadow)"/>
-          <ellipse cx="150" cy="288" rx="58" ry="11" fill="url(#kcDish)"/>
-          <rect x="112" y="150" width="76" height="140" rx="10" fill="url(#kcWax)"/>
-          <rect x="112" y="150" width="76" height="40" rx="10" fill="url(#kcWaxTop)"/>
-          <ellipse cx="150" cy="151" rx="38" ry="7" fill="#FFF3DC"/>
-          <path d="M126 152v26q0 6 5 6t5-6v-26z" fill="#F7EAD4"/>
-          <path d="M168 152v12q0 4 3.5 4t3.5-4v-12z" fill="#F1E1C6"/>
-          <path d="M150 132v18" stroke="#2B1E17" stroke-width="3" stroke-linecap="round"/>
-          <g class="kc-flame">
-            <path d="M150 44C170 76 176 100 166 122 160 136 140 136 134 122 124 100 130 76 150 44Z" fill="url(#kcFlame)" filter="url(#kcSoft)"/>
-            <path d="M150 88C158 100 159 114 155 124 153 128 147 128 145 124 141 114 142 100 150 88Z" fill="url(#kcCore)"/>
-            <ellipse cx="150" cy="130" rx="7" ry="6" fill="url(#kcBlue)"/>
+        <circle class="kc-glow" cx="252" cy="208" r="74" fill="url(#kcGlow)"/>
+        <g transform="translate(-38 0) translate(150 352) scale(.9) translate(-150 -352)">
+        <ellipse cx="150" cy="352" rx="100" ry="14" fill="url(#kcshadow)"/>
+        <g class="kbr">
+          <ellipse cx="150" cy="282" rx="82" ry="70" fill="url(#kcfur)"/>
+          <path d="M231.6 289Q237.9 294 230.4 296.9M228.2 302.9Q233.3 309.1 225.4 310.3M221.6 315.9Q225.4 323 217.3 322.6M212 327.5Q214.3 335.2 206.5 333.3M200 337.3Q200.7 345.3 193.4 341.8M185.9 344.8Q185 352.8 178.5 347.9M170.4 349.8Q167.9 357.4 162.5 351.4M154 352Q150 359 146 352M137.5 351.4Q132.1 357.4 129.6 349.8M121.5 347.9Q115 352.8 114.1 344.8M106.6 341.8Q99.3 345.3 100 337.3M93.5 333.3Q85.7 335.2 88 327.5M82.7 322.6Q74.6 323 78.4 315.9M74.6 310.3Q66.7 309.1 71.8 302.9M69.6 296.9Q62.1 294 68.4 289" fill="#8E5B3A"/>
+          <ellipse cx="154" cy="292" rx="50" ry="46" fill="url(#kccream)"/>
+          <ellipse cx="102" cy="336" rx="30" ry="19" fill="url(#kcfur)"/><ellipse cx="198" cy="336" rx="30" ry="19" fill="url(#kcfur)"/>
+          <g fill="#E9B48C">
+            <ellipse cx="100" cy="338" rx="15" ry="11"/><ellipse cx="200" cy="338" rx="15" ry="11"/>
+            <circle cx="88" cy="326" r="4.5"/><circle cx="100" cy="323" r="4.5"/><circle cx="112" cy="326" r="4.5"/>
+            <circle cx="188" cy="326" r="4.5"/><circle cx="200" cy="323" r="4.5"/><circle cx="212" cy="326" r="4.5"/>
           </g>
-          <g class="kc-air" fill="none" stroke="url(#kcAirG)" stroke-linecap="round" stroke-width="3">
-            <path d="M64 92h44"/>
-            <path d="M76 106h34"/>
-            <path d="M68 120h40"/>
-          </g>
-          <g class="kc-smoke" fill="none" stroke="#E9DED0" stroke-width="2" stroke-linecap="round" opacity="0">
-            <path d="M150 126c-8-12 8-18 0-30s8-18 0-30"/>
-          </g>
-        </g>
-        <g class="kc-flower">
-          <path d="M42 214C46 246 36 272 42 306" stroke="#6F9A7C" stroke-width="3.6" fill="none" stroke-linecap="round"/>
-          <path d="M41 262C22 254 12 236 14 222 30 230 38 244 41 262Z" fill="url(#kfLeaf)"/>
-          <path d="M43 284C60 276 70 260 68 246 53 254 45 268 43 284Z" fill="url(#kfLeaf)"/>
-          <g class="kf-bloom">
-            <!-- серединка: видно, коли квітка розкривається -->
-            <g class="kf-heart" fill="#FFD27A">
-              <path d="M42 206V161M37 204l-6-38M47 204l6-38" stroke="#F5C25E" stroke-width="1.6" stroke-linecap="round"/>
-              <circle cx="42" cy="158.5" r="3.2"/><circle cx="30.6" cy="164" r="2.7"/><circle cx="53.4" cy="164" r="2.7"/>
+          <ellipse cx="94" cy="272" rx="20" ry="30" fill="url(#kcfur)" transform="rotate(28 94 272)"/>
+          <g class="kh">
+            <g class="kear-l"><circle cx="84" cy="92" r="30" fill="url(#kchead)"/><circle cx="87" cy="96" r="17" fill="url(#kcear)"/></g>
+            <g class="kear-r"><circle cx="216" cy="92" r="27" fill="url(#kchead)"/><circle cx="212" cy="96" r="13" fill="url(#kcear)"/></g>
+            <ellipse cx="150" cy="160" rx="86" ry="76" fill="url(#kchead)"/>
+            <path d="M71.6 129.1Q67.1 122.3 75.2 121.9M81.2 114.6Q78.3 107.1 86.3 108.5M94.1 102.4Q93 94.4 100.5 97.5M109.8 92.9Q110.4 84.9 117 89.5M127.3 86.7Q129.7 79 135.1 85M146 84Q150 77 154 84M164.9 85Q170.3 79 172.7 86.7M183 89.5Q189.6 84.9 190.2 92.9M199.5 97.5Q207 94.4 205.9 102.4M213.7 108.5Q221.7 107.1 218.8 114.6M224.8 121.9Q232.9 122.3 228.4 129.1" fill="#C99063"/>
+            <path d="M138 86q5-16 12-4q6-14 12 2" fill="#C99063"/>
+            <g class="kface">
+              <g class="kpuff">
+                <ellipse cx="150" cy="192" rx="56" ry="34" fill="url(#kccream)"/>
+                <circle cx="114" cy="196" r="25" fill="url(#kccream)"/><circle cx="188" cy="196" r="19" fill="url(#kccream)"/>
+                <ellipse cx="110" cy="196" rx="17" ry="13" fill="url(#kcblush)"/><ellipse cx="190" cy="196" rx="13" ry="11" fill="url(#kcblush)"/>
+              </g>
+              <ellipse cx="151" cy="188" rx="40" ry="30" fill="url(#kccream)"/>
+              <ellipse cx="98" cy="182" rx="20" ry="12" fill="url(#kcblush)"/><ellipse cx="204" cy="182" rx="15" ry="11" fill="url(#kcblush)"/>
+              <g class="keo">
+                <ellipse cx="118" cy="148" rx="10" ry="12.5" fill="#2E1A16"/><ellipse cx="183" cy="148" rx="8" ry="12" fill="#2E1A16"/>
+                <circle cx="115" cy="143" r="4" fill="#fff"/><circle cx="181" cy="143" r="3.4" fill="#fff"/>
+                <circle cx="122" cy="154" r="1.8" fill="#fff" opacity=".8"/>
+                <path d="M106 128q12-7 23-1M172 127q10-6 20 1" stroke="#6E4330" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </g>
+              <g class="kec" stroke="#2E1A16" fill="none" stroke-linecap="round">
+                <path d="M106 150q12 10 24 0M172 150q10 9 20 0" stroke-width="4"/><path d="M104 147l-5-3" stroke-width="2.6"/>
+              </g>
+              <g class="khappy" stroke="#2E1A16" stroke-width="4.4" fill="none" stroke-linecap="round">
+                <path d="M106 152q12-14 24 0M172 152q10-13 20 0"/>
+              </g>
+              <g class="knose">
+                <path d="M138 172q14-10 28 0q-2 14-14 16q-12-2-14-16Z" fill="url(#kcnose)"/>
+                <ellipse cx="147" cy="172" rx="5" ry="2.6" fill="#fff" opacity=".55"/>
+                <path d="M152 188v6" stroke="#3A221C" stroke-width="3" stroke-linecap="round"/>
+                <path class="km-smile" d="M142 196q10 9 20 0" stroke="#3A221C" stroke-width="3.2" fill="none" stroke-linecap="round"/><g class="km-o"><ellipse cx="154" cy="201" rx="6" ry="7" fill="#5A2E2A"/><ellipse cx="154" cy="203" rx="3.2" ry="2.8" fill="#C9665E"/></g><path class="km-happy" d="M138 194q14 16 28 0" stroke="#3A221C" stroke-width="3.4" fill="#7A3A34" stroke-linecap="round"/>
+              </g>
             </g>
-            <path class="kf-petal kf-petal--l" d="M42 218C22 216 16 190 26 168 34 178 39 190 42 202Z" fill="url(#kfPetalA)"/>
-            <path class="kf-petal kf-petal--r" d="M42 218C62 216 68 190 58 168 50 178 45 190 42 202Z" fill="url(#kfPetalA)"/>
-            <path class="kf-petal kf-petal--c" d="M42 220C28 218 26 192 42 166 58 192 56 218 42 220Z" fill="url(#kfPetalB)"/>
-            <path d="M38 180c2 8 3 18 4 28" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none" stroke-linecap="round"/>
           </g>
+        </g></g>
+        <ellipse cx="252" cy="342" rx="34" ry="7" fill="#3E3128"/>
+        <rect x="234" y="240" width="36" height="100" rx="7" fill="url(#kcWax)"/>
+        <ellipse cx="252" cy="241" rx="18" ry="4" fill="#FFF3DC"/>
+        <path d="M252 230v11" stroke="#2B1E17" stroke-width="2.4" stroke-linecap="round"/>
+        <g class="kc-flame"><path d="M252 184C266 204 268 218 262 228 258 234 246 234 242 228 236 218 238 204 252 184Z" fill="url(#kcFlame)"/></g>
+        <g class="kc-air" stroke="#DCE6FF" stroke-width="3" stroke-linecap="round" fill="none">
+          <path d="M160.3 221.8h61.7"/><path d="M162.3 231.8q20 1 55.7 8"/><path d="M160.3 211.8q18-7 55.7 -6"/>
+        </g>
+        <g class="kc-hold" style="transform-origin: 124.3px 300px">
+          <g class="kc-scent" fill="#FFD9E6"><circle cx="110.3" cy="187.8" r="3"/><circle cx="124.3" cy="177.8" r="2"/><circle cx="116.3" cy="167.8" r="1.6"/></g>
+          <path d="M122.3 268Q128.3 240 120.3 221.8" stroke="#5E8A6C" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M125.3 244C142.3 238 150.3 224 148.3 214 134.3 220 126.3 230 125.3 244Z" fill="#7FB08E"/>
+          <g transform="translate(120.3 217.8) scale(.8)">
+            <path d="M0 12C-18 10-24-12-14-32-6-22-2-10 0 2Z" fill="url(#kcPetal)"/>
+            <path d="M0 12C18 10 24-12 14-32 6-22 2-10 0 2Z" fill="url(#kcPetal)"/>
+            <path d="M0 14C-14 12-16-12 0-36 16-12 14 12 0 14Z" fill="url(#kcPetal)"/>
+            <circle cx="0" cy="-8" r="5" fill="#FFD27A"/>
+          </g>
+          <ellipse cx="126.3" cy="272" rx="17" ry="24" fill="url(#kcfur)" transform="rotate(-10 126.3 272)"/>
+            <ellipse cx="128.3" cy="260" rx="9" ry="7" fill="#E9B48C" transform="rotate(-10 126.3 272)"/>
         </g>
       </svg>
+      <!-- kid-art:end -->
       </div>
       <p class="instruction" id="kid-text" aria-live="polite"></p>
       <p class="kid-sub" id="kid-sub"></p>

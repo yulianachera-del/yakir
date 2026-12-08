@@ -694,7 +694,7 @@ html[data-theme="dawn"] .near-sound[data-on="1"] { color: #754A2B; border-color:
 .kid-stage { gap: 10px; }
 .kid-stage .instruction { color: var(--kid-ink); font-weight: 800; }
 /* малюнок займає лише місце, що лишається над підказкою, крапками й кнопками */
-.kid-art { width: min(56vw, 240px, max(64px, (100vh - 345px * var(--fs)) * .6)); height: auto; overflow: visible; flex: none; position: relative; z-index: 1; }
+.kid-art { width: min(68vw, 290px, max(64px, (100vh - 345px * var(--fs)) * .9)); height: auto; overflow: visible; flex: none; position: relative; z-index: 1; }
 .kid-art[hidden] { display: none; }
 /* Тепле кільце-ритм за кулькою: росте на видиху разом із нею — ритм видно і без звуку */
 .kid-art-wrap { position: relative; display: grid; place-items: center; flex: none; }
@@ -708,65 +708,67 @@ html[data-theme="dawn"] .near-sound[data-on="1"] { color: #754A2B; border-color:
   pointer-events: none;
 }
 .kid-screen--candle .kid-ring { opacity: 0; }
-.kb-scale { transform-origin: 110px 214px; transform: scale(var(--kid-s, .35)); transition: transform var(--kid-dur, 0ms) ease-in-out; }
-.kb-fly { transform-origin: 110px 340px; animation: kb-sway 6s ease-in-out infinite; }
-@keyframes kb-sway { 0%, 100% { rotate: -2.5deg; } 50% { rotate: 2.5deg; } }
-.fly .kb-fly { translate: 0 -160%; transition: translate 3.2s cubic-bezier(.45, 0, .7, .4); }
-.kb-face--happy { opacity: 0; transition: opacity .6s ease; }
-.kb-face--calm { transition: opacity .6s ease; }
-.fly .kb-face--happy { opacity: 1; }
-.fly .kb-face--calm { opacity: 0; }
+/* Ведмежатко (малюнки генерує voice-tools/kid-art/make-kid-svg.mjs).
+   --t — наскільки мордочка повернута вправо, --tilt — нахил голови.
+   Вдих (.sniff): очі відкриті, грудка трохи піднімається.
+   Видих (.blow): очі заплющені, щічки надуваються, ведмежатко дме.
+   Похвала (.fly / .cwave): усміхається, очі-дужки. */
+.kid-bear { --t: 0px; --tilt: 0deg; }
+.kid-bear * { transform-box: view-box; }
+.kid-bear .kh { transform: rotate(var(--tilt)); transform-origin: 150px 236px; transition: transform 1.1s cubic-bezier(.4, .1, .3, 1); }
+.kid-bear .kface { transform: translateX(var(--t)); transition: transform 1.1s cubic-bezier(.4, .1, .3, 1); }
+.kid-bear .knose { transform: translateX(calc(var(--t) * .25)); transition: transform 1.1s cubic-bezier(.4, .1, .3, 1); }
+.kid-bear .kear-l { transform: translateX(calc(var(--t) * .35)); transition: transform 1.1s cubic-bezier(.4, .1, .3, 1); }
+.kid-bear .kear-r { transform: translate(calc(var(--t) * -.5), calc(var(--t) * .15)); transition: transform 1.1s cubic-bezier(.4, .1, .3, 1); }
+.kid-bear .kbr { transform-origin: 150px 350px; transition: transform 3s ease-in-out; }
+.sniff .kid-bear .kbr { transform: scale(1.02, 1.035); }
+.kid-bear .kpuff { transform-origin: 150px 192px; transform: scale(.72); opacity: 0; transition: transform .9s ease-out, opacity .6s ease; }
+.blow .kid-bear .kpuff { transform: scale(1.06); opacity: 1; }
+.kid-bear :is(.keo, .kec, .khappy, .km-smile, .km-o, .km-p, .km-happy) { transition: opacity .45s ease; }
+.kid-bear :is(.kec, .khappy, .km-o, .km-happy) { opacity: 0; }
+.blow .kid-bear .keo { opacity: 0; }
+.blow .kid-bear .kec { opacity: 1; }
+:is(.fly, .cwave) .kid-bear :is(.keo, .kec, .km-smile, .km-o, .km-p) { opacity: 0; }
+:is(.fly, .cwave) .kid-bear :is(.khappy, .km-happy) { opacity: 1; }
+/* Кулька: голова весь час до кульки; кулька біля рота росте з кожним видихом */
+.kid-bear--b { --t: 24px; --tilt: 10deg; }
+.kb-scale { transform: scale(var(--kid-s, .35)); transition: transform var(--kid-dur, 0ms) ease-in-out; }
+.fly .kb-fly { transform: translate(70px, -150%) rotate(8deg); opacity: 0; transition: transform 3.2s cubic-bezier(.45, 0, .7, .4), opacity 1s ease 2.2s; }
 .fly .kid-ring { opacity: 0; }
-/* Свічка: на вдиху квітка «під'їжджає» до носа й виростає, свічка відступає;
-   на видиху квітка йде на задній план, а свічка наближається, полум'я хилиться */
-.kc-flame { transform-origin: 150px 132px; animation: kc-idle 1.8s ease-in-out infinite; }
-.kc-glow { transform-origin: 150px 104px; animation: kc-glow 2.4s ease-in-out infinite; transition: opacity 1s ease; }
+.kpaw { transition: transform .8s cubic-bezier(.3, .8, .3, 1); }
+.fly .kpaw { transform: translate(58px, -6px) rotate(-30deg); animation: kpaw-wave .6s ease-in-out .8s 5 alternate; }
+@keyframes kpaw-wave { from { rotate: 0deg; } to { rotate: -16deg; } }
+/* Свічка: на вдиху квітка під носиком, на видиху голова повертається до свічки й дме */
+.kid-bear--c { --t: 4px; }
+.blow .kid-bear--c { --t: 24px; --tilt: 8deg; }
+.kc-hold { transition: transform 1.1s cubic-bezier(.4, .1, .3, 1), opacity .8s ease; }
+.blow .kc-hold { transform: translate(-6px, 44px) rotate(-14deg); }
+.cwave .kc-hold { transform: translate(-4px, 30px) rotate(-8deg); }
+.kc-scent { opacity: 0; }
+.sniff .kc-scent { animation: kc-scent 3s ease-out infinite; }
+@keyframes kc-scent { 0% { opacity: 0; transform: translateY(6px); } 35% { opacity: .9; } 100% { opacity: 0; transform: translateY(-16px); } }
+.kc-flame { transform-origin: 252px 230px; animation: kc-idle 1.8s ease-in-out infinite; }
+.kc-glow { transform-origin: 252px 208px; animation: kc-glow 2.4s ease-in-out infinite; transition: opacity 1s ease; }
 @keyframes kc-glow { 0%, 100% { opacity: .9; transform: scale(1); } 50% { opacity: .65; transform: scale(.94); } }
 @keyframes kc-idle { 0%, 100% { transform: skewX(-2deg) scale(1, 1); } 35% { transform: skewX(2deg) scale(.97, 1.05); } 70% { transform: skewX(-1deg) scale(1.02, .97); } }
-/* видих: вогник лише хилиться від подиху, як у макеті, і мерехтить */
+/* видих: вогник лише хилиться від подиху й мерехтить, але не гасне */
 @keyframes kc-lean { 0%, 100% { transform: rotate(14deg) skewX(-9deg) scale(.94, 1); } 30% { transform: rotate(20deg) skewX(-14deg) scale(.9, .92); } 60% { transform: rotate(10deg) skewX(-6deg) scale(.96, 1.04); } }
 /* похвала: вогник махає — хитається з боку в бік, світло тепліше */
 @keyframes kc-wave { 0%, 100% { transform: rotate(-12deg) scale(1.04, 1.08); } 50% { transform: rotate(12deg) scale(1.04, 1.08); } }
 .blow .kc-flame { animation: kc-lean 1.6s ease-in-out infinite; }
 .cwave .kc-flame { animation: kc-wave 1.1s ease-in-out 3; }
 .cwave .kc-glow { opacity: 1; }
-/* потоки повітря летять зліва до вогника лише на видиху */
+/* потоки повітря від рота до вогника лише на видиху */
 .kc-air path { opacity: 0; }
-.blow .kc-air path { animation: kc-air 2.4s ease-out infinite; }
-.blow .kc-air path:nth-child(2) { animation-delay: .5s; }
-.blow .kc-air path:nth-child(3) { animation-delay: 1.1s; }
-@keyframes kc-air { 0% { transform: translateX(-20px); opacity: 0; } 30% { opacity: .8; } 100% { transform: translateX(40px); opacity: 0; } }
-/* квітка: на вдиху виходить уперед і повільно розпускається — бічні
-   пелюстки відхиляються, видно серединку; на видиху знову стуляється
-   й тихо відходить на задній план */
-.kc-flower, .kc-candle { transition: transform 1.6s cubic-bezier(.3, .8, .3, 1), opacity 1.2s ease; }
-.kc-flower { transform-origin: 42px 306px; }
-.kc-candle { transform-origin: 150px 290px; }
-.kf-bloom { transform-origin: 42px 214px; transition: transform 1.6s ease; }
-/* пелюстки відхиляються від основи, а не обертаються навколо неї: точка
-   повороту — трохи вище основи, рух повільний і м'який, як у справжньої квітки */
-.kf-petal, .kf-heart { transition: transform 3s cubic-bezier(.4, .1, .3, 1), opacity 2.4s ease; }
-.kf-petal--l { transform-origin: 38px 208px; }
-.kf-petal--r { transform-origin: 46px 208px; }
-.kf-petal--c, .kf-heart { transform-origin: 42px 214px; }
-.kf-heart { opacity: 0; transform: scale(.85, .7); }
-.sniff .kc-flower { transform: translate(56px, -10px) scale(1.45); }
-.sniff .kf-bloom { animation: kf-sway 3.4s ease-in-out infinite; }
-.sniff .kf-petal--l { transform: rotate(-11deg) scale(1.02, 1); }
-.sniff .kf-petal--r { transform: rotate(11deg) scale(1.02, 1); }
-.sniff .kf-petal--c { transform: scale(.98, .96); }
-.sniff .kf-heart { opacity: .85; transform: scale(.95, .85); }
-@keyframes kf-sway { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
-.sniff .kc-candle { transform: scale(.82); opacity: .35; }
-.blow .kc-flower { transform: scale(.72); opacity: .35; }
-.blow .kc-candle { transform: scale(1.06); }
+.blow .kc-air path { animation: kc-air 2.4s ease-out .5s infinite; }
+.blow .kc-air path:nth-child(2) { animation-delay: 1s; }
+.blow .kc-air path:nth-child(3) { animation-delay: 1.6s; }
+@keyframes kc-air { 0% { transform: translateX(-14px); opacity: 0; } 30% { opacity: .8; } 100% { transform: translateX(26px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .kc-flame, .blow .kc-flame, .cwave .kc-flame, .sniff .kf-bloom, .blow .kc-air path { animation: none; }
+  .kc-flame, .blow .kc-flame, .cwave .kc-flame, .sniff .kc-scent, .blow .kc-air path, .fly .kpaw { animation: none; }
   .blow .kc-flame { transform: rotate(14deg) skewX(-9deg); }
+  .blow .kc-air path { opacity: .6; }
 }
-/* Кулька: на вдиху нетерпляче погойдується, на видиху росте */
-.sniff .kb-scale { animation: kb-wiggle .9s ease-in-out infinite alternate; }
-@keyframes kb-wiggle { from { rotate: -5deg; } to { rotate: 5deg; } }
 .kid-sub { margin: -4px 0 0; min-height: 1.3em; text-align: center; font-size: calc(17px * var(--fs)); font-weight: 600; color: var(--kid-soft); }
 /* Кроки — крапки; поточна — довша */
 .kid-dots { display: flex; gap: 10px; justify-content: center; min-height: 10px; margin-top: 8px; }
@@ -797,7 +799,7 @@ html[data-theme="dawn"] .near-sound[data-on="1"] { color: #754A2B; border-color:
 .kid-games button[aria-checked="true"] { background: #F3ECE2; color: #2A2843; font-weight: 800; }
 .kid-games .ico { width: 20px; height: 20px; }
 @media (prefers-reduced-motion: reduce) {
-  .kid-stars circle, .kb-fly, .kc-glow { animation: none; }
+  .kid-stars circle, .kc-glow { animation: none; }
 }
 .near-sound { background: transparent; border-color: #23262C; color: #6F6658; font-weight: 500; margin-top: 10px; }
 .near-sound[data-on="1"] { color: #A07C55; border-color: rgba(var(--amber-rgb),.35); }
@@ -1329,7 +1331,7 @@ html[data-theme="dawn"] { --canvas-bg: #EEE5D8; }
 .intro-steps { overflow-y: auto; justify-content: safe center; }
 #d-step { overflow-y: auto; justify-content: safe center; }
 #d-step > * { flex-shrink: 0; }
-.kid-screen:has(.kid-tip[open]) .kid-art { width: min(44vw, 190px, max(48px, (100vh - 440px * var(--fs)) * .6)); }
+.kid-screen:has(.kid-tip[open]) .kid-art { width: min(54vw, 230px, max(48px, (100vh - 440px * var(--fs)) * .9)); }
 @media (max-height: 720px) {
   /* динамік — унизу праворуч, у рядку «Пропустити»: вгорі він закривав текст */
   .head-btns .voice-btn {

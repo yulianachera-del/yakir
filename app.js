@@ -20,6 +20,21 @@
     },
   };
 
+  /* Мова телефона: перша з наших (uk, en, ru) у списку мов пристрою, інакше
+     українська. Береться, лише поки людина сама не обрала мову (тоді вона
+     зберігається), тож застосунок іде за мовою телефона, якщо її змінити.
+     У застосунку з Google Play це мови системи Android. */
+  function deviceLang() {
+    try {
+      const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (const l of list) {
+        const p = String(l || '').toLowerCase().split(/[-_]/)[0];
+        if (p === 'uk' || p === 'en' || p === 'ru') return p;
+      }
+    } catch (e) { /* немає даних про мову */ }
+    return 'uk';
+  }
+
   const settings = {
     feedback: Store.get('feedback', 'sound'),   // sound | vibro | visual
     // що звучить уві сні: count або words (лише одне) і/або radio, через «+»; шум — у bg
@@ -29,7 +44,7 @@
     bg: Store.get('sleepBg', Store.get('noise', '0') === '1' ? 'brown' : 'off'),
     bgKind: Store.get('sleepBgKind', Store.get('sleepBg', 'brown') === 'rain' ? 'rain' : 'brown'), // який фон вмикає блок «Шум»
     voiceCues: Store.get('voiceCues', '1') === '1', // голосові команди в потоці «Скинути напругу»
-    lang: Store.get('lang', 'uk'),             // uk | en | ru — мова інтерфейсу й озвучення
+    lang: Store.get('lang', '') || deviceLang(), // uk | en | ru — мова інтерфейсу й озвучення
     sleepMin: Store.get('sleepMin', '8'),      // 8 | 15 | 25 — тривалість сну
     textSize: Store.get('textSize', 'normal'), // normal | large
     start: Store.get('start', 'home'),         // home | calm | near — що відкривати при запуску
@@ -370,7 +385,7 @@
   };
   const LANG_ORDER = ['uk', 'en', 'ru'];
   const LANG_CODE = { uk: 'UA', en: 'EN', ru: 'RU' };
-  if (!I18N[settings.lang]) settings.lang = 'uk';
+  if (!I18N[settings.lang]) settings.lang = deviceLang(); // зіпсоване значення — як за першого запуску
   // нерозривний пробіл перед тире: рядок ніколи не починається з «—»
   const keepDash = (s) => String(s).replace(/ ([—–])/g, '\u00A0$1');
   const tr = (key) => keepDash((I18N[settings.lang][key] || I18N.uk[key] || key).replace('{m}', settings.sleepMin));
@@ -3275,7 +3290,7 @@
      бульбашку з тихим «плюх» і колом; на її місце знизу випливає нова.
      Рахунку немає: лопати можна, а можна просто дивитися. */
   const bubbles = { items: [], pops: [], view: null, lastT: 0 };
-  const POP_LIFE = 480;
+  const POP_LIFE = 600;
   const bubbleX = (b) => b.x + Math.sin(b.ph) * 10;
 
   function spawnBubble(anywhere) {
@@ -3285,7 +3300,41 @@
       x: r + 10 + Math.random() * Math.max(1, w - 2 * r - 20),
       y: anywhere ? Math.random() * h : h + r + Math.random() * 80,
       r, vy: 12 + Math.random() * 18, ph: Math.random() * Math.PI * 2, hue: 25 + Math.random() * 125,
+      rot: Math.random() * Math.PI * 2, spin: (Math.random() - 0.5) * 0.5,
     };
+  }
+  /* Мильна плівка: райдужний обідок, де кольори плавно перетікають один в один
+     (конічний градієнт) і повільно обертаються; усередині — майже прозоро,
+     угорі блиск світла. На світлій темі кольори глибші, щоб їх було видно */
+  const FILM = { dark: ['#FF9FD0', '#C9A8FF', '#8FD8FF', '#9FF0D0', '#FFE79A', '#FFB8A0', '#FF9FD0'],
+    light: ['#E0629E', '#8E6FE0', '#3E9FD8', '#3FB892', '#D9A72E', '#E07A5C', '#E0629E'] };
+  function drawBubble(ctx, x, y, r, rot, alpha) {
+    const light = isLight();
+    const film = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, r * 0.1, x, y, r);
+    film.addColorStop(0, 'rgba(255,255,255,0.02)');
+    film.addColorStop(0.75, light ? 'rgba(120,140,220,0.05)' : 'rgba(180,200,255,0.05)');
+    film.addColorStop(1, light ? 'rgba(220,120,190,0.14)' : 'rgba(255,200,240,0.16)');
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = film;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    let rim;
+    if (ctx.createConicGradient) {
+      rim = ctx.createConicGradient(rot, x, y);
+      const cols = FILM[light ? 'light' : 'dark'];
+      cols.forEach((c, i) => rim.addColorStop(i / (cols.length - 1), c));
+    } else rim = light ? 'rgba(120,110,200,0.8)' : 'rgba(200,190,255,0.8)'; // старі WebView без конічного градієнта
+    const lw = Math.max(1.6, r * 0.07);
+    ctx.strokeStyle = rim;
+    ctx.globalAlpha = alpha * 0.75; ctx.lineWidth = lw;
+    ctx.beginPath(); ctx.arc(x, y, r - lw / 2, 0, Math.PI * 2); ctx.stroke();
+    // той самий перелив ширше й прозоріше всередині — дає об'єм
+    ctx.globalAlpha = alpha * 0.16; ctx.lineWidth = r * 0.28;
+    ctx.beginPath(); ctx.arc(x, y, r * 0.84, 0, Math.PI * 2); ctx.stroke();
+    ctx.globalAlpha = alpha;
+    ctx.fillStyle = light ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.75)';
+    ctx.beginPath(); ctx.ellipse(x - r * 0.42, y - r * 0.45, r * 0.2, r * 0.09, -0.7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    ctx.beginPath(); ctx.arc(x + r * 0.45, y + r * 0.4, r * 0.06, 0, Math.PI * 2); ctx.fill();
   }
   /* ---- Фонові сцени за бульбашками ----
      Три спокійні сцени перемикає лише сам користувач — кнопкою внизу,
@@ -3738,36 +3787,33 @@
     // бульбашки лише в дощі: на склі — краплі, у хвилях — вода
     const bubbleAlpha = Math.max(0, 1 - glassWeight(now) - sceneWeight('waves', now));
     ctx.save();
-    ctx.globalAlpha = bubbleAlpha;
     bubbles.items.forEach((b, i) => {
       b.y -= b.vy * dt;
       b.ph += dt * 0.8;
+      b.rot += dt * b.spin;
       if (b.y < -b.r) { bubbles.items[i] = spawnBubble(false); return; }
-      const x = bubbleX(b);
-      ctx.beginPath();
-      ctx.arc(x, b.y, b.r, 0, Math.PI * 2);
-      ctx.fillStyle = `hsla(${b.hue}, 45%, ${L(64)}%,0.07)`;
-      ctx.fill();
-      ctx.lineWidth = 1.6;
-      ctx.strokeStyle = `hsla(${b.hue}, 45%, ${L(66)}%, 0.5)`;
-      ctx.stroke();
-      ctx.beginPath(); // відблиск
-      ctx.arc(x, b.y, b.r * 0.68, Math.PI * 1.1, Math.PI * 1.45);
-      ctx.lineWidth = 2.4;
-      ctx.lineCap = 'round';
-      ctx.strokeStyle = isLight() ? `hsla(${b.hue}, 40%, 96%, 0.8)` : `hsla(${b.hue}, 50%, 78%, 0.45)`;
-      ctx.stroke();
+      if (bubbleAlpha > 0.01) drawBubble(ctx, bubbleX(b), b.y, b.r, b.rot, bubbleAlpha);
     });
     ctx.restore();
+    // тихе лопання: тонке кільце розходиться й тане, розлітаються крапельки
     while (bubbles.pops.length && now - bubbles.pops[0].t > POP_LIFE) bubbles.pops.shift();
+    ctx.save();
     for (const p of bubbles.pops) {
-      const k = (now - p.t) / POP_LIFE;
+      const k = (now - p.t) / POP_LIFE, col = `hsla(${p.hue}, 55%, ${L(80)}%, `;
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r * (1 + k * 0.6), 0, Math.PI * 2);
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = `hsla(${p.hue}, 45%, ${L(70)}%, ${(1 - k) * 0.6})`;
+      ctx.arc(p.x, p.y, p.r * (1 + k * 0.5), 0, Math.PI * 2);
+      ctx.lineWidth = 1.5;
+      ctx.strokeStyle = col + (1 - k) * 0.6 + ')';
       ctx.stroke();
+      ctx.fillStyle = col + (1 - k) * 0.8 + ')';
+      for (let j = 0; j < 7; j++) {
+        const a = (j / 7) * Math.PI * 2 + p.r, d = p.r * (1 + k);
+        ctx.beginPath();
+        ctx.arc(p.x + Math.cos(a) * d, p.y + Math.sin(a) * d + k * k * 18, 1.8 * (1 - k) + 0.3, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
+    ctx.restore();
     Detox.raf = requestAnimationFrame(bubblesFrame);
   }
   function bubbleTap(e) {
@@ -4453,7 +4499,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 100;
+  const APP_VERSION = 102;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
