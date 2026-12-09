@@ -279,6 +279,7 @@
             </span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           </a>
+          <button class="row set-link" id="help-set" type="button"><span data-i18n="helpSet">Екстрена допомога</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <a class="row set-link" id="privacy-link" href="./privacy.html"><span data-i18n="privacy">Приватність</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
         </div>
       </section>
@@ -318,6 +319,25 @@
       <p class="muted soft-hint" data-i18n="anchorNote">Зберігається лише на цьому телефоні</p>
       <button class="btn btn--primary" id="anchor-save" type="button" data-i18n="anchorSave">Зберегти</button>
       <button class="btn btn--ghost" id="anchor-clear" type="button" data-i18n="anchorClear">Прибрати</button>
+    </div>
+  </section>
+
+  <!-- «Допомога»: екстрений номер, гарячі лінії і чесне застереження -->
+  <section class="screen screen--flow" id="s-help" hidden>
+    <header class="flow-head">
+      <h1 class="flow-title" data-i18n="helpTitle">Допомога</h1>
+      <button class="close" id="help-exit" type="button" data-i18n-aria="back">✕</button>
+    </header>
+    <div class="d-pane d-pane--pad help-pane">
+      <p class="help-lead" data-i18n="helpLead">Якщо тобі чи комусь поруч загрожує небезпека — подзвони 112</p>
+      <a class="btn btn--primary help-call" href="tel:112" data-i18n="helpCall">Подзвонити 112</a>
+      <p class="muted soft-hint" data-i18n="help112">112 — єдиний номер екстреної допомоги в Україні та в країнах Європи</p>
+      <div class="help-card">
+        <p data-i18n="helpLines">Хочеш поговорити з кимось? Тут зібрано гарячі лінії підтримки в Україні та інших країнах</p>
+        <a class="btn btn--ghost help-site" id="help-site" href="https://findahelpline.com" target="_blank" rel="noopener">findahelpline.com</a>
+        <p class="muted help-small" data-i18n="helpNet">Сайт відкриється в браузері, потрібен інтернет</p>
+      </div>
+      <p class="muted soft-hint help-note" data-i18n="helpNote">«Якір» — інструмент самодопомоги. Він не ставить діагнозів, не лікує і не замінює лікаря чи психолога</p>
     </div>
   </section>
 
@@ -668,12 +688,14 @@
       <button class="btn btn--ghost" type="button" data-feel="eased" data-i18n="feelEased">Трохи відпустило</button>
       <button class="btn btn--ghost" type="button" data-feel="sleepy" data-i18n="feelSleepy">Хочеться спати</button>
       <button class="skip js-home" type="button" data-i18n="toHome">На головну</button>
+      <button class="help-link js-help" type="button" data-i18n="helpLink">Потрібна допомога зараз</button>
     </div>
     <div class="stack" id="final-next" hidden>
       <p class="feel-q" id="final-suggest"></p>
       <button class="btn btn--primary" id="final-go" type="button"></button>
       <button class="btn btn--ghost" id="final-alt" type="button" hidden></button>
       <button class="btn btn--ghost js-home" type="button" data-i18n="toHome">На головну</button>
+      <button class="help-link js-help" id="final-help" type="button" data-i18n="helpLink" hidden>Потрібна допомога зараз</button>
     </div>
   </section>
 

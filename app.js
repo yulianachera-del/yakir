@@ -115,6 +115,12 @@
       sugTense: 'Так буває — тілу потрібно більше часу. Можемо повільно пройти ще раз або просто побути поруч',
       sugEased: 'Добре. Хочеш перемкнутися на щось легке?',
       sugSleepy: 'Тоді допоможу заснути', goDetox: 'У Детокс',
+      helpTitle: 'Допомога', helpLink: 'Потрібна допомога зараз', helpSet: 'Екстрена допомога',
+      helpLead: 'Якщо тобі чи комусь поруч загрожує небезпека — подзвони 112', helpCall: 'Подзвонити 112',
+      help112: '112 — єдиний номер екстреної допомоги в Україні та в країнах Європи',
+      helpLines: 'Хочеш поговорити з кимось? Тут зібрано гарячі лінії підтримки в Україні та інших країнах',
+      helpNet: 'Сайт відкриється в браузері, потрібен інтернет',
+      helpNote: '«Якір» — інструмент самодопомоги. Він не ставить діагнозів, не лікує і не замінює лікаря чи психолога',
       anchorTitle: 'Моя опора',
       anchorLead: 'Напиши фразу для себе або ім’я близької людини. Я покажу це у важку хвилину',
       anchorPh: 'Наприклад: «Це мине. Я впораюся»', anchorExample: 'Це мине. Я впораюся', anchorNote: 'Зберігається лише на цьому телефоні',
@@ -218,6 +224,12 @@
       sugTense: 'That happens — the body needs more time. We can go through it again slowly, or I can just stay with you',
       sugEased: 'Good. Would you like to switch to something light?',
       sugSleepy: 'Then let me help you fall asleep', goDetox: 'Go to Detox',
+      helpTitle: 'Help', helpLink: 'I need help now', helpSet: 'Emergency help',
+      helpLead: 'If you or someone near you is in danger, call 112', helpCall: 'Call 112',
+      help112: '112 is the single emergency number in Ukraine and across Europe',
+      helpLines: 'Want to talk to someone? This site lists support helplines in Ukraine and other countries',
+      helpNet: 'The site opens in your browser and needs internet',
+      helpNote: 'Yakir is a self-help tool. It does not diagnose or treat, and it does not replace a doctor or a psychologist',
       anchorTitle: 'My anchor',
       anchorLead: 'Write a phrase for yourself, or the name of someone close. I will show it to you in a hard moment',
       anchorPh: 'For example: “This will pass. I can do this”', anchorExample: 'This will pass. I can do this', anchorNote: 'Saved only on this phone',
@@ -322,6 +334,12 @@
       sugTense: 'Так бывает — телу нужно больше времени. Можем медленно пройти ещё раз или просто побыть рядом',
       sugEased: 'Хорошо. Хочешь переключиться на что-то лёгкое?',
       sugSleepy: 'Тогда помогу уснуть', goDetox: 'В Детокс',
+      helpTitle: 'Помощь', helpLink: 'Нужна помощь сейчас', helpSet: 'Экстренная помощь',
+      helpLead: 'Если тебе или кому-то рядом угрожает опасность — позвони 112', helpCall: 'Позвонить 112',
+      help112: '112 — единый номер экстренной помощи в Украине и в странах Европы',
+      helpLines: 'Хочешь поговорить с кем-то? Здесь собраны горячие линии поддержки в Украине и других странах',
+      helpNet: 'Сайт откроется в браузере, нужен интернет',
+      helpNote: '«Якорь» — инструмент самопомощи. Он не ставит диагнозов, не лечит и не заменяет врача или психолога',
       anchorTitle: 'Моя опора',
       anchorLead: 'Напиши фразу для себя или имя близкого человека. Я покажу это в трудную минуту',
       anchorPh: 'Например: «Это пройдёт. Я справлюсь»', anchorExample: 'Это пройдёт. Я справлюсь', anchorNote: 'Хранится только на этом телефоне',
@@ -2017,6 +2035,20 @@
     (anchorReturn || leaveToHome)();
   }
 
+  /* ---- «Допомога» ----
+     Екстрений номер і гарячі лінії. Відкривається з фіналу вправи
+     і з Налаштувань; ✕ і «Назад» повертають туди, звідки прийшли. */
+  let helpReturn = null;
+  function openHelp(returnTo) {
+    helpReturn = returnTo;
+    showScreen('s-help');
+  }
+  function closeHelp() {
+    const back = helpReturn || leaveToHome;
+    helpReturn = null;
+    back();
+  }
+
   /* ---- Фінал потоку А: одна коротка фраза і м'яке «Як ти зараз?» ----
      Три відповіді без оцінок. Вибір ніде не зберігається — він лише
      підказує наступний крок: повторити, перемкнутися в Детокс чи заснути. */
@@ -2039,6 +2071,7 @@
     $('final-suggest').textContent = tr(feelChoice.text);
     $('final-go').textContent = tr(feelChoice.label);
     $('final-alt').hidden = !feelChoice.alt;
+    $('final-help').hidden = kind !== 'tense'; // «Ще напружено» — поруч і шлях до допомоги
     if (feelChoice.alt) $('final-alt').textContent = tr(feelChoice.altLabel);
     $('final-text').hidden = true;
     $('final-ask').hidden = true;
@@ -4522,7 +4555,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 105;
+  const APP_VERSION = 106;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
@@ -4839,13 +4872,15 @@
       if (NATIVE) return;
       const depth = (e.state && e.state.depth) || 0;
       if (SUBSCREENS.includes(currentScreen)) goParent(true);
-      if (depth === 0 && currentScreen !== 's-home' && currentScreen !== 's-intro') leaveToHome();
+      if (depth === 0 && currentScreen === 's-help') closeHelp();
+      else if (depth === 0 && currentScreen !== 's-home' && currentScreen !== 's-intro') leaveToHome();
     });
     // У застосунку Android: свайп чи кнопка «Назад»
     const capApp = plugin('App');
     if (capApp) {
       capApp.addListener('backButton', () => {
         if (SUBSCREENS.includes(currentScreen)) goParent(false);
+        else if (currentScreen === 's-help') closeHelp();
         else if (currentScreen === 's-home' || currentScreen === 's-intro') capApp.minimizeApp();
         else leaveToHome();
       });
@@ -4950,6 +4985,10 @@
     // «Моя опора»
     $('home-anchor').addEventListener('click', () => openAnchor(goHome));
     $('anchor-exit').addEventListener('click', closeAnchor);
+    // «Допомога»: з фіналу вправи (фінал лишається як був) і з Налаштувань
+    document.querySelectorAll('.js-help').forEach((b) => b.addEventListener('click', () => { stopEverything(); openHelp(() => showScreen('s-a-final')); }));
+    $('help-set').addEventListener('click', () => openHelp(() => showScreen('s-settings')));
+    $('help-exit').addEventListener('click', closeHelp);
     $('anchor-input').addEventListener('input', paintAnchorCount);
     $('anchor-save').addEventListener('click', () => {
       const value = $('anchor-input').value.trim();

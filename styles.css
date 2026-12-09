@@ -975,6 +975,18 @@ html[data-theme="dawn"] { --canvas-bg: #EEE5D8; }
 .row .lang-btn { background: var(--bg); min-width: 84px; font-size: calc(17px * var(--fs)); }
 
 /* М'які підказки й підводки */
+/* «Допомога» */
+.help-pane { gap: 14px; }
+.help-lead { margin: 4px 0 0; text-align: center; font-size: calc(21px * var(--fs)); line-height: 1.35; text-wrap: balance; }
+a.btn { display: flex; align-items: center; justify-content: center; text-decoration: none; text-align: center; }
+.help-call { color: var(--on-accent); }
+.help-card { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; padding: 16px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); }
+.help-card p { margin: 0; text-align: center; line-height: 1.4; text-wrap: balance; }
+.help-site { color: var(--text); min-height: 56px; font-size: calc(18px * var(--fs)); }
+.help-small { font-size: calc(14px * var(--fs)); }
+.help-note { margin-top: 10px; font-size: calc(14px * var(--fs)); }
+.help-link { display: block; margin: 6px auto 0; padding: 10px 14px; min-height: var(--tap); background: none; border: 0; color: var(--muted); font-size: calc(15px * var(--fs)); text-decoration: underline; text-underline-offset: 3px; }
+.help-link[hidden] { display: none; }
 .soft-hint { margin: 0; max-width: 30ch; text-align: center; text-wrap: balance; line-height: 1.35; }
 .instruction--soft { font-weight: 500; color: var(--soft-2); font-size: calc(clamp(23px, 6.4vw, 30px) * var(--fs)); line-height: 1.35; }
 .final-text { display: flex; flex-direction: column; align-items: center; gap: 16px; }
