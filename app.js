@@ -39,7 +39,7 @@
     feedback: Store.get('feedback', 'sound'),   // sound | vibro | visual
     // що звучить уві сні: count або words (лише одне) і/або radio, через «+»; шум — у bg
     sleepMode: Store.get('sleepMode', 'count'),
-    radioLang: Store.get('radioLang', ''),       // es | it | pt | ro — мова «Радіо»; '' — перша наявна
+    radioLang: Store.get('radioLang', ''),       // pt | es | it | ro — мова «Радіо»; '' — ще не обирали (тоді португальська)
     // фон для сну: off | brown | rain (стара настройка noise='1' → brown)
     bg: Store.get('sleepBg', Store.get('noise', '0') === '1' ? 'brown' : 'off'),
     bgKind: Store.get('sleepBgKind', Store.get('sleepBg', 'brown') === 'rain' ? 'rain' : 'brown'), // який фон вмикає блок «Шум»
@@ -2550,7 +2550,8 @@
       'Clopotele bisericii bat ora nouă. Strada este liniștită.',
     ],
   };
-  const RADIO_LANGS = [['es', 'es-ES', 'Español'], ['it', 'it-IT', 'Italiano'], ['pt', 'pt-PT', 'Português'], ['ro', 'ro-RO', 'Română']];
+  // португальська — перша: на сайті її записи є завжди, навіть без інтернету
+  const RADIO_LANGS = [['pt', 'pt-PT', 'Português'], ['es', 'es-ES', 'Español'], ['it', 'it-IT', 'Italiano'], ['ro', 'ro-RO', 'Română']];
   /* Записана передача (audio/radio-<мова>/r-01…): звучить замість синтезатора.
      Число — скільки шматків; перший — вступ «Boa noite…». */
   /* Пункти передачі: скільки шматків у кожному, по порядку номерів файлів.
@@ -2581,10 +2582,26 @@
     }
     return out;
   }
-  /* Обрана мова «Радіо» (або перша наявна); null — жодного голосу немає */
+  /* Обрана мова «Радіо»; якщо ще не обирали — португальська (на сайті її
+     записи зберігаються одразу, тож вона звучить і без інтернету), інакше
+     перша наявна; null — жодного голосу немає */
   function radioLang() {
     const list = radioLangs();
-    return list.find((l) => l.key === settings.radioLang) || list[0] || null;
+    return list.find((l) => l.key === settings.radioLang) || list.find((l) => l.key === 'pt') || list[0] || null;
+  }
+  /* Сайт без інтернету: які станції справді заговорять (записи збережені
+     або голос телефону). Обрана, якщо вона серед них, інакше португальська
+     чи перша така — щоб радіо не мовчало, поки стрілка шукає. null — усе
+     як завжди (є інтернет, застосунок із магазину або нічого не збережено). */
+  async function radioOffline() {
+    if (NATIVE || navigator.onLine !== false || !('caches' in window)) return null;
+    const list = radioLangs();
+    const ok = await Promise.all(list.map((l) => !l.rec || radioSaved(l.key)));
+    const keep = list.filter((l, i) => ok[i]);
+    if (!keep.length || keep.length === list.length) return null;
+    const cur = radioLang();
+    const pick = keep.find((l) => cur && l.key === cur.key) || keep.find((l) => l.key === 'pt') || keep[0];
+    return { keep, key: pick.key };
   }
   /* ---- Мелодії між пунктами «Радіо» ----
      Коротка тиха заставка (8–11 с), як між блоками новин на старому радіо:
@@ -2737,16 +2754,20 @@
      найближчої станції (щоб не заснути під шипіння). Станцію спіймано —
      легенька вібрація. Обрана станція = мова радіо в налаштуваннях. */
   const Tuner = {
-    SLOT: { es: 16, it: 39, pt: 62, ro: 84 },
-    on: false, pos: 62, key: null, sig: 1, list: [], mid: false, buzzed: null,
+    // із заходу на схід: Лісабон, Мадрид, Рим, Бухарест
+    SLOT: { pt: 16, es: 39, it: 62, ro: 84 },
+    on: false, pos: 16, key: null, sig: 1, list: [], mid: false, buzzed: null,
     auto: false, // стрілка йде сама (станція без інтернету недоступна) — вибір людини не змінюємо
     drag: null, anim: 0, idleTimer: 0, gapI: Math.floor(Math.random() * 5), inGap: false,
     switched: Promise.resolve(), _fire: () => {},
     _signal() { this._fire(); this.switched = new Promise((r) => { this._fire = r; }); },
-    start() {
-      this.list = radioLangs();
-      const cur = radioLang();
-      this.on = true; this.auto = false; this.key = cur ? cur.key : null; this.buzzed = this.key;
+    /* off — з radioOffline(): лише станції, що звучать без інтернету */
+    start(off = null) {
+      this.list = off ? off.keep : radioLangs();
+      const cur = off ? this.list.find((l) => l.key === off.key) : radioLang();
+      // інша станція, ніж обрана людиною, — її вибір у налаштуваннях не міняємо
+      this.on = true; this.auto = !!off && (!radioLang() || radioLang().key !== off.key);
+      this.key = cur ? cur.key : null; this.buzzed = this.key;
       this.pos = cur ? this.SLOT[cur.key] : 50; this.sig = 1; this.mid = false;
       this._signal();
       document.querySelectorAll('#sr-dial .sr-city').forEach((el) => {
@@ -2977,7 +2998,9 @@
     const level = mix ? RADIO_MIX : 1;
     sleepText.classList.remove('is-word');
     sleepText.textContent = '';
-    Tuner.start();
+    const off = await radioOffline();
+    if (t.cancelled) return;
+    Tuner.start(off);
     if (again) Tuner.mid = true; // нове коло: передача ніби й не переривалася — з довільного місця пункту
     const started = performance.now();
     // час вийшов — не чекаємо кінця шматка: endSleep плавно приглушить те, що звучить
@@ -4499,7 +4522,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 103;
+  const APP_VERSION = 105;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
