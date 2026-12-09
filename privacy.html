@@ -160,20 +160,23 @@
   (function () {
     var titles = { uk: 'Якір — приватність', en: 'Yakir — privacy', ru: 'Якорь — конфиденциальность' };
     var backs = { uk: '← Якір', en: '← Yakir', ru: '← Якорь' };
-    var lang = 'uk';
+    var lang = '';
     try {
       var raw = localStorage.getItem('anchor.lang');
       var saved = raw && raw.replace(/"/g, '');
       if (titles[saved]) lang = saved;
-      else {
-        // мову ще не обрано: перша з наших у мовах телефона чи браузера
+    } catch (e) { /* сховище недоступне — мова телефона */ }
+    if (!lang) {
+      // мову ще не обрано: перша з наших у мовах телефона чи браузера, інакше англійська
+      lang = 'en';
+      try {
         var list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
         for (var i = 0; i < list.length; i++) {
           var p = String(list[i] || '').toLowerCase().split(/[-_]/)[0];
           if (titles[p]) { lang = p; break; }
         }
-      }
-    } catch (e) { /* сховище недоступне — лишається українська */ }
+      } catch (e) { /* немає даних про мову */ }
+    }
     function show(l) {
       document.documentElement.lang = l;
       document.title = titles[l];
