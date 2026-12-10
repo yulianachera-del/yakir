@@ -997,6 +997,11 @@ a.btn { display: flex; align-items: center; justify-content: center; gap: 10px; 
 .help-note { margin: 26px 0 0; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; font-size: calc(13px * var(--fs)); line-height: 1.45; text-wrap: balance; }
 .help-link { display: block; margin: 6px auto 0; padding: 10px 14px; min-height: var(--tap); background: none; border: 0; color: var(--muted); font-size: calc(15px * var(--fs)); text-decoration: underline; text-underline-offset: 3px; }
 .help-link[hidden] { display: none; }
+/* Застереження «самодопомога, а не лікування»: вступ (крок 3) і «Про застосунок» */
+.intro-care { margin: 4px 0 0; max-width: 34ch; font-size: calc(14px * var(--fs)); line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+.intro-care__link { display: block; margin: 4px auto 0; padding: 8px 10px; min-height: 40px; background: none; border: 0; color: var(--soft); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+#s-help .flow-head .close { margin-left: auto; } /* заголовок прихований — ✕ лишається праворуч */
+.about-care { padding: 12px 0 2px; line-height: 1.45; }
 .soft-hint { margin: 0; max-width: 30ch; text-align: center; text-wrap: balance; line-height: 1.35; }
 .instruction--soft { font-weight: 500; color: var(--soft-2); font-size: calc(clamp(23px, 6.4vw, 30px) * var(--fs)); line-height: 1.35; }
 .final-text { display: flex; flex-direction: column; align-items: center; gap: 16px; }

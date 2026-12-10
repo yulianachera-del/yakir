@@ -61,6 +61,9 @@
         </div>
         <h1 class="intro-title" data-i18n="introT3">Усе лишається тут</h1>
         <p class="intro-text" data-i18n="introP3">Без реєстрації й реклами. Твої записи бачиш лише ти — вони не виходять за межі телефона</p>
+        <!-- Чесно з першого запуску: це самодопомога, не лікування; поруч — шлях до екрана «Допомога» -->
+        <p class="intro-care"><span data-i18n="careNote">«Якір» — самодопомога, а не лікування. Якщо стан не минає — звернися до лікаря чи психолога</span>
+          <button class="intro-care__link" id="intro-help" type="button" data-i18n="helpWhere">Де шукати допомогу</button></p>
       </div>
     </div>
     <div class="intro-foot">
@@ -279,6 +282,7 @@
             </span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
           </a>
+          <p class="muted set-hint about-care" data-i18n="careNote">«Якір» — самодопомога, а не лікування. Якщо стан не минає — звернися до лікаря чи психолога</p>
           <button class="row set-link" id="help-set" type="button"><span data-i18n="helpSet">Екстрена допомога</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
           <a class="row set-link" id="privacy-link" href="./privacy.html"><span data-i18n="privacy">Приватність</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
         </div>
@@ -325,7 +329,7 @@
   <!-- «Допомога»: екстрений номер, гарячі лінії і чесне застереження -->
   <section class="screen screen--flow" id="s-help" hidden>
     <header class="flow-head">
-      <h1 class="flow-title" data-i18n="helpTitle">Допомога</h1>
+      <h1 class="flow-title sr-only" data-i18n="helpTitle">Допомога</h1>
       <button class="close" id="help-exit" type="button" data-i18n-aria="back">✕</button>
     </header>
     <div class="d-pane d-pane--pad help-pane">

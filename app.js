@@ -118,6 +118,7 @@
       helpTitle: 'Допомога', helpLink: 'Потрібна допомога зараз', helpSet: 'Екстрена допомога',
       helpLead: 'Якщо тобі чи комусь поруч загрожує небезпека — подзвони 112', helpCall: 'Подзвонити 112',
       help112: '112 — єдиний номер екстреної допомоги в Україні та в країнах Європи',
+      careNote: '«Якір» — самодопомога, а не лікування. Якщо стан не минає — звернися до лікаря чи психолога', helpWhere: 'Де шукати допомогу',
       helpTalk: 'Хочеш поговорити з кимось?', helpLines: 'Тут зібрано гарячі лінії підтримки в Україні та інших країнах',
       helpNet: 'Сайт відкриється в браузері, потрібен інтернет',
       helpNote: '«Якір» — інструмент самодопомоги. Він не ставить діагнозів, не лікує і не замінює лікаря чи психолога',
@@ -227,6 +228,7 @@
       helpTitle: 'Help', helpLink: 'I need help now', helpSet: 'Emergency help',
       helpLead: 'If you or someone near you is in danger, call 112', helpCall: 'Call 112',
       help112: '112 is the single emergency number in Ukraine and across Europe',
+      careNote: 'Yakir is self-help, not treatment. If things don’t get better, talk to a doctor or a psychologist', helpWhere: 'Where to find help',
       helpTalk: 'Want to talk to someone?', helpLines: 'This site lists support helplines in Ukraine and other countries',
       helpNet: 'The site opens in your browser and needs internet',
       helpNote: 'Yakir is a self-help tool. It does not diagnose or treat, and it does not replace a doctor or a psychologist',
@@ -337,6 +339,7 @@
       helpTitle: 'Помощь', helpLink: 'Нужна помощь сейчас', helpSet: 'Экстренная помощь',
       helpLead: 'Если тебе или кому-то рядом угрожает опасность — позвони 112', helpCall: 'Позвонить 112',
       help112: '112 — единый номер экстренной помощи в Украине и в странах Европы',
+      careNote: '«Якорь» — самопомощь, а не лечение. Если состояние не проходит — обратись к врачу или психологу', helpWhere: 'Где искать помощь',
       helpTalk: 'Хочешь поговорить с кем-то?', helpLines: 'Здесь собраны горячие линии поддержки в Украине и других странах',
       helpNet: 'Сайт откроется в браузере, нужен интернет',
       helpNote: '«Якорь» — инструмент самопомощи. Он не ставит диагнозов, не лечит и не заменяет врача или психолога',
@@ -4555,7 +4558,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 107;
+  const APP_VERSION = 108;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
@@ -4988,6 +4991,7 @@
     // «Допомога»: з фіналу вправи (фінал лишається як був) і з Налаштувань
     document.querySelectorAll('.js-help').forEach((b) => b.addEventListener('click', () => { stopEverything(); openHelp(() => showScreen('s-a-final')); }));
     $('help-set').addEventListener('click', () => openHelp(() => showScreen('s-settings')));
+    $('intro-help').addEventListener('click', () => openHelp(() => showScreen('s-intro'))); // крок 3 вступу лишається відкритим
     $('help-exit').addEventListener('click', closeHelp);
     $('anchor-input').addEventListener('input', paintAnchorCount);
     $('anchor-save').addEventListener('click', () => {
