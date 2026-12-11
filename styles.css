@@ -138,6 +138,8 @@ button {
   touch-action: manipulation;
 }
 button:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+/* Заголовки й тексти, на які переходить фокус після зміни екрана, — без рамки */
+[tabindex="-1"]:focus { outline: none; }
 
 #app { height: 100%; }
 

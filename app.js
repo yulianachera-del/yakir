@@ -4338,6 +4338,28 @@
   const screens = Array.from(document.querySelectorAll('.screen'));
   let currentScreen = '';
   let leaving = null, leaveTimer = 0;
+  /* Доступність: після зміни екрана фокус переходить на новий екран, інакше
+     TalkBack лишається на кнопці прихованого. Ціль — елемент із data-focus,
+     видимий заголовок h1 або перша кнопка. Трохи згодом: виклики showScreen
+     часто ще дописують текст (назву вправи тощо). */
+  let focusTimer = 0;
+  const isShown = (el) => !el.closest('[hidden]') && getComputedStyle(el).visibility !== 'hidden';
+  function focusOn(el) {
+    if (!el) return;
+    if (!el.matches('button, input, textarea, select, a[href], [tabindex]')) el.setAttribute('tabindex', '-1');
+    try { el.focus({ preventScroll: true }); } catch (e) { /* noop */ }
+  }
+  function focusScreen(id) {
+    clearTimeout(focusTimer);
+    focusTimer = setTimeout(() => {
+      if (currentScreen !== id) return;
+      const scr = $(id);
+      if (!scr || scr.contains(document.activeElement) && document.activeElement !== scr) return; // фокус уже тут (поле вводу тощо)
+      const pick = [...scr.querySelectorAll('[data-focus]'), ...scr.querySelectorAll('h1'), ...scr.querySelectorAll('button')].find(isShown);
+      focusOn(pick || scr);
+    }, 80);
+  }
+
   function showScreen(id) {
     // м'яке розчинення: попередній екран ще 0,45 с тане під новим
     if (leaving) { clearTimeout(leaveTimer); leaving.classList.remove('leaving'); leaving.inert = false; leaving = null; }
@@ -4353,6 +4375,7 @@
     }
     screens.forEach((el) => { el.hidden = el.id !== id; });
     document.body.dataset.screen = id;
+    focusScreen(id);
     if (prev) {
       leaving = prev;
       prev.inert = true;
@@ -4558,7 +4581,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 111;
+  const APP_VERSION = 112;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
@@ -4910,6 +4933,8 @@
       $('intro-next').hidden = last;
       $('btn-intro').hidden = !last;
       $('intro-skip').style.visibility = last ? 'hidden' : '';
+      // TalkBack: оголосити новий крок (на першому кроці фокус ставить showScreen)
+      if (n > 1) focusOn(document.querySelector(`#s-intro .intro-step[data-step="${n}"] .intro-title`));
     };
     showIntroStep(1);
     const finishIntro = () => { Sound.unlock(); Store.set('seen', '1'); showScreen('s-home'); };
