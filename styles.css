@@ -346,6 +346,8 @@ html[data-theme="dawn"] { --fog-a: .2; --fog-b: .17; }
 .set-card > .segmented--line { flex: none; margin-left: 0; }
 .segmented--line button { padding: 4px 3px; font-size: calc(14px * var(--fs)); line-height: 1.15; border-radius: 13px; }
 .set-card > .set-label { flex: none; padding-top: 2px; }
+/* «Версія N» не стискається і не ділиться; місце поступається кнопка поруч */
+#set-version { flex: none; white-space: nowrap; }
 .btn--line { flex: 1 1 170px; width: auto; min-height: var(--tap); padding: 6px 12px; font-size: calc(15px * var(--fs)); }
 .set-block { display: flex; flex-direction: column; gap: 10px; }
 .set-title { margin: 0 4px; font-size: calc(15px * var(--fs)); font-weight: 600; color: var(--muted); letter-spacing: .02em; }

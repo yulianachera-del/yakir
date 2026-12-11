@@ -84,7 +84,7 @@
       updChecking: 'Перевіряю…', updLatest: 'У тебе найновіша версія', updFound: 'Є нова версія. Вона вже завантажена',
       updOffline: 'Немає з’єднання з інтернетом. Спробуй пізніше — застосунок працює й так',
       updNoSupport: 'Оновлення приходять самі, коли телефон в інтернеті',
-      updPlay: 'Google Play', updAppStore: 'App Store',
+      updPlay: 'Оновити в Google\u00a0Play', updAppStore: 'App Store',
       textLargeLbl: 'Великий текст', cuesHint: 'Голос веде вправу', grpLook: 'Вигляд', grpVoice: 'Звук', grpPractice: 'Вправи', grpAbout: 'Про застосунок', introT1: 'Працює без інтернету', introP1: 'Навіть в укритті чи без зв’язку. Допомагає скинути напругу після тривоги або заснути', introT2: 'Звук веде тебе', introP2: 'Не треба нічого читати: вдих і видих можна почути й відчути. Коли поруч люди — вистачить вібрації або тихого світла на екрані', introT3: 'Усе лишається тут', introP3: 'Без реєстрації й реклами. Твої записи бачиш лише ти — вони не виходять за межі телефона', introNext: 'Далі', introSkip: 'Пропустити', introStep: 'Крок {n} з 3', icVoice: 'Звук', icVibro: 'Вібрація', icScreen: 'Тільки екран',
       setStart: 'Що відкривати при запуску', startHome: 'Головну',
       startHint: 'Одразу потрапиш у вправу, без вибору. На головну — хрестиком', startSub: 'Одразу у вправу, без вибору',
@@ -194,7 +194,7 @@
       updChecking: 'Checking…', updLatest: 'You have the latest version', updFound: 'A new version is ready. It has already downloaded',
       updOffline: 'No internet connection. Try later — the app works anyway',
       updNoSupport: 'Updates arrive on their own when the phone is online',
-      updPlay: 'Google Play', updAppStore: 'App Store',
+      updPlay: 'Update on Google\u00a0Play', updAppStore: 'App Store',
       textLargeLbl: 'Large text', cuesHint: 'A voice guides the practice', grpLook: 'Appearance', grpVoice: 'Sound', grpPractice: 'Practices', grpAbout: 'About', introT1: 'Works offline', introP1: 'Even in a shelter or with no signal. Helps you release tension after an alert or fall asleep', introT2: 'Sound guides you', introP2: 'No need to read anything: you hear and feel each breath. With people around, vibration or a soft light on the screen is enough', introT3: 'Everything stays here', introP3: 'No sign-up, no ads. Only you can see what you write — it never leaves your phone', introNext: 'Next', introSkip: 'Skip', introStep: 'Step {n} of 3', icVoice: 'Sound', icVibro: 'Vibration', icScreen: 'Screen only',
       setStart: 'Open on launch', startHome: 'Home',
       startHint: 'Go straight into the practice, no choosing. ✕ takes you home', startSub: 'Straight into the practice',
@@ -305,7 +305,7 @@
       updChecking: 'Проверяю…', updLatest: 'У тебя самая новая версия', updFound: 'Есть новая версия. Она уже загружена',
       updOffline: 'Нет подключения к интернету. Попробуй позже — приложение работает и так',
       updNoSupport: 'Обновления приходят сами, когда телефон в интернете',
-      updPlay: 'Google Play', updAppStore: 'App Store',
+      updPlay: 'Обновить в Google\u00a0Play', updAppStore: 'App Store',
       textLargeLbl: 'Крупный текст', cuesHint: 'Голос ведёт упражнение', grpLook: 'Внешний вид', grpVoice: 'Звук', grpPractice: 'Упражнения', grpAbout: 'О приложении', introT1: 'Работает без интернета', introP1: 'Даже в укрытии или без связи. Помогает снять напряжение после тревоги или уснуть', introT2: 'Звук ведёт тебя', introP2: 'Ничего не нужно читать: вдох и выдох можно услышать и почувствовать. Если рядом люди — хватит вибрации или тихого света на экране', introT3: 'Всё остаётся здесь', introP3: 'Без регистрации и рекламы. Твои записи видишь только ты — они не покидают телефон', introNext: 'Дальше', introSkip: 'Пропустить', introStep: 'Шаг {n} из 3', icVoice: 'Звук', icVibro: 'Вибрация', icScreen: 'Только экран',
       setStart: 'Что открывать при запуске', startHome: 'Главную',
       startHint: 'Сразу попадёшь в упражнение, без выбора. На главную — крестиком', startSub: 'Сразу в упражнение, без выбора',
@@ -4558,7 +4558,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 108;
+  const APP_VERSION = 110;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
@@ -4574,7 +4574,7 @@
   let updateReady = false, updKey = '', nativeVersion = '';
   /* Рядок версії, кнопка й стан оновлення — поточною мовою */
   function paintAbout() {
-    $('set-version').textContent = `${tr('version')} ${nativeVersion || APP_VERSION}`;
+    $('set-version').textContent = `${tr('version')}\u00a0${nativeVersion || APP_VERSION}`;
     if (NATIVE) $('update-check').textContent = tr(PLATFORM === 'ios' ? 'updAppStore' : 'updPlay');
     if (updKey) $('update-status').textContent = tr(updKey);
   }
@@ -4692,7 +4692,6 @@
         done();
       });
       if (worker.state === 'redundant') { updStatus('updOffline'); return; }
-      if (reg.waiting) reg.waiting.postMessage('skipWaiting');
       updateReady = true;
       updStatus('updFound');
     } catch (e) {
