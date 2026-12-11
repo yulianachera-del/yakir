@@ -430,6 +430,9 @@
       b.setAttribute('aria-checked', String(b.dataset.value === settings.lang));
     });
     if (typeof paintFolds === 'function') paintFolds();
+    // крапки вступу: TalkBack має прочитати «Крок n з 3» новою мовою
+    const introNow = document.querySelector('#s-intro .intro-step:not([hidden])');
+    if (introNow) $('intro-dots').setAttribute('aria-label', tr('introStep').replace('{n}', introNow.dataset.step));
     paintAbout();
     updateVoiceHint();
   }
@@ -516,6 +519,16 @@
       if (this.ctx && this.ctx.state === 'running') this.ctx.suspend().catch(() => {});
     },
     get ready() { return !!this.ctx; },
+    /* Зупиняє заплановані зміни гучності й лишає її там, де вона зараз.
+       Просте cancelScheduledValues повертає параметр до останньої
+       завершеної точки — наприклад, до піку дзвіночка посеред згасання:
+       тоді на виході з вправи звук на мить ставав гучнішим (стрибок). */
+    hold(param, now) {
+      if (param.cancelAndHoldAtTime) { try { param.cancelAndHoldAtTime(now); return; } catch (e) { /* нижче — запасний шлях */ } }
+      const cur = param.value;
+      param.cancelScheduledValues(now);
+      param.setValueAtTime(cur, now);
+    },
 
     /* Шини гучності з Налаштувань: noise — шум сну, rain — дощ (сон, «Побути
        поруч», «Бульбашки»), fx — усе інше. Голос іде повз них. Обмежувач на
@@ -617,8 +630,7 @@
         if (!first && performance.now() < w.holdUntil) return; // поки виринає — не заважаємо
         const g = this._waveGain.gain, now = this.ctx.currentTime, v = this.waveLevel();
         // підхоплюємо з поточного рівня: просте скасування повертало б наростання до тиші (провал)
-        if (g.cancelAndHoldAtTime) g.cancelAndHoldAtTime(now);
-        else { const cur = g.value; g.cancelScheduledValues(now); g.setValueAtTime(cur, now); }
+        this.hold(g, now);
         if (first && emerge) {
           g.setValueAtTime(0.0001, now);
           g.exponentialRampToValueAtTime(Math.max(0.001, v), now + emerge);
@@ -644,9 +656,8 @@
       clearInterval(w.timer); clearTimeout(w.reset);
       w.on = false; w.fading = true;
       if (!this.ctx) return;
-      const g = this._waveOut().gain, now = this.ctx.currentTime, v = Math.max(0.0001, g.value);
-      g.cancelScheduledValues(now);
-      g.setValueAtTime(v, now);
+      const g = this._waveOut().gain, now = this.ctx.currentTime;
+      this.hold(g, now);
       g.exponentialRampToValueAtTime(0.0001, now + sec); // за слухом — рівне стихання, без обриву наприкінці
     },
     waveStop(instant) {
@@ -670,8 +681,9 @@
       Object.values(this.buses).forEach((g) => g.gain.setTargetAtTime(VOL_GAIN[level] || 1, this.ctx.currentTime, 0.15));
     },
 
-    _track(node, gain) {
-      const entry = { node, gain };
+    /* at — коли звук почне звучати (за замовчуванням — одразу) */
+    _track(node, gain, at) {
+      const entry = { node, gain, at: at === undefined ? this.ctx.currentTime : at };
       this.live.add(entry);
       node.onended = () => this.live.delete(entry);
     },
@@ -689,7 +701,7 @@
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.14);
       osc.connect(g).connect(this._out('fx'));
       osc.start(t0); osc.stop(t0 + 0.16);
-      this._track(osc, g);
+      this._track(osc, g, t0);
     },
 
     /* Мягкий тон со скольжением частоты — звуковой «проводник» дыхания. */
@@ -880,8 +892,7 @@
       clearTimeout(timer);
       if (!src) return; // дзвіночки: лише таймер, згасають самі
       const now = this.ctx.currentTime;
-      master.gain.cancelScheduledValues(now);
-      master.gain.setValueAtTime(master.gain.value, now);
+      this.hold(master.gain, now);
       master.gain.linearRampToValueAtTime(0.0001, now + fadeOut);
       try { src.stop(now + fadeOut + 0.1); if (lfo) lfo.stop(now + fadeOut + 0.1); } catch (e) { /* noop */ }
     },
@@ -911,7 +922,7 @@
       g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
       s.connect(f).connect(g).connect(this._out('fx'));
       s.start(t0, Math.random() * 2, dur + 0.05);
-      this._track(s, g);
+      this._track(s, g, t0);
     },
 
     /* Тибетська чаша: м'який удар і тон, що стихає, але звучить до кінця
@@ -975,7 +986,7 @@
           g.gain.exponentialRampToValueAtTime(0.0001, stop);
           o.connect(g).connect(this._out('fx'));
           o.start(at); o.stop(stop + 0.05);
-          this._track(o, g);
+          this._track(o, g, at);
         });
       }
     },
@@ -1020,7 +1031,7 @@
           g.gain.exponentialRampToValueAtTime(0.0001, e);
           o.connect(g).connect(dst);
           o.start(t); o.stop(e + 0.05);
-          this._track(o, g);
+          this._track(o, g, t);
         });
         // тягучий тон: ледь розстроєна пара — повільне мерехтіння
         const g = c.createGain();
@@ -1033,7 +1044,7 @@
           const o = c.createOscillator();
           o.type = 'sine'; o.frequency.value = f + d;
           o.connect(g); o.start(t); o.stop(end + 0.9); // хвіст згасає за ~0,8 с
-          this._track(o, g);
+          this._track(o, g, t);
         });
       });
     },
@@ -1135,7 +1146,7 @@
         g.gain.exponentialRampToValueAtTime(0.0001, t0 + len);
         osc.connect(g).connect(this._out('fx'));
         osc.start(t0); osc.stop(t0 + len + 0.02);
-        this._track(osc, g);
+        this._track(osc, g, t0);
       });
     },
 
@@ -1170,7 +1181,7 @@
         pg.gain.value = part;
         osc.connect(pg).connect(lp);
         osc.start(t0); osc.stop(t0 + 2.7);
-        this._track(osc, g);
+        this._track(osc, g, t0);
       });
     },
 
@@ -1221,9 +1232,12 @@
     stopCues() {
       if (!this.ready) return;
       const now = this.ctx.currentTime;
-      this.live.forEach(({ node, gain }) => {
+      this.live.forEach(({ node, gain, at }) => {
         try {
-          gain.gain.cancelScheduledValues(now);
+          // нота ще не почалася — просто не вмикаємо її. Інакше скасування
+          // забрало б її тихий початок, і вона ледь встигла б прозвучати на повну
+          if (at > now) { node.stop(now); return; }
+          this.hold(gain.gain, now); // з поточного рівня, а не з піку звуку
           gain.gain.setTargetAtTime(0.0001, now, 0.03);
           node.stop(now + 0.15);
         } catch (e) { /* уже остановлен */ }
@@ -1329,8 +1343,7 @@
         });
       }
       const now = c.currentTime, g = this.noiseGain.gain;
-      g.cancelScheduledValues(now);
-      g.setValueAtTime(Math.max(g.value, 0.0001), now);
+      this.hold(g, now);
       g.linearRampToValueAtTime(level, now + fadeIn); // плавное нарастание
     },
 
@@ -1338,16 +1351,14 @@
     setNoiseLevel(level, ramp = 2) {
       if (!this.noiseGain) return;
       const now = this.ctx.currentTime, g = this.noiseGain.gain;
-      g.cancelScheduledValues(now);
-      g.setValueAtTime(Math.max(g.value, 0.0001), now);
+      this.hold(g, now);
       g.linearRampToValueAtTime(Math.max(level, 0.0001), now + ramp);
     },
 
     stopNoise(fadeOut = 1) {
       if (!this.noiseSrc) return;
       const c = this.ctx, entry = this.noiseSrc, gain = this.noiseGain, g = gain.gain, now = c.currentTime;
-      g.cancelScheduledValues(now);
-      g.setValueAtTime(g.value, now);
+      this.hold(g, now);
       g.linearRampToValueAtTime(0.0001, now + fadeOut);
       this.noiseSrc = null; this.noiseGain = null;
       entry.stopped = true;
@@ -1380,13 +1391,19 @@
     has(path) { return Sound.ready && this.available.has(path); },
     _load(path) {
       // кешуємо саме обіцянку: два одночасні запити не тягнуть файл двічі
-      if (this.buffers.has(path)) return this.buffers.get(path);
+      if (this.buffers.has(path)) {
+        // уживаний запис переносимо в кінець черги, щоб його витіснили останнім
+        const hit = this.buffers.get(path);
+        this.buffers.delete(path);
+        this.buffers.set(path, hit);
+        return hit;
+      }
       const p = fetch('audio/' + path)
         .then((res) => { if (!res.ok) throw new Error('clip ' + res.status); return res.arrayBuffer(); })
         .then((raw) => new Promise((ok, fail) => Sound.ctx.decodeAudioData(raw, ok, fail)));
       this.buffers.set(path, p);
       p.catch(() => this.buffers.delete(path));
-      // розпакований звук важкий — тримаємо в пам'яті лише останні 40 кліпів
+      // розпакований звук важкий — тримаємо в пам'яті 40 кліпів, уживаних найнедавніше
       if (this.buffers.size > 40) this.buffers.delete(this.buffers.keys().next().value);
       // запис радіо (~25 с) займає 4–5 МБ: досить трьох — попереднього, того, що звучить, і наступного
       if (path.startsWith('radio-')) this._trimRadio(3);
@@ -1440,7 +1457,7 @@
       if (!this.current) return;
       const { src, g } = this.current, now = Sound.ctx.currentTime;
       this.current = null;
-      try { g.gain.setTargetAtTime(0.0001, now, 0.04); src.stop(now + 0.2); } catch (e) { /* noop */ }
+      try { Sound.hold(g.gain, now); g.gain.setTargetAtTime(0.0001, now, 0.04); src.stop(now + 0.2); } catch (e) { /* noop */ }
     },
   };
 
@@ -4581,7 +4598,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 112;
+  const APP_VERSION = 114;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
