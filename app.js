@@ -3250,6 +3250,9 @@
   };
   /* Теплі відтінки без синього: від бурштинового (25°) до шавлієвого (150°). */
   const warmHue = (now) => 87 + 62 * Math.sin(now / 4000);
+  /* «Менше руху» в системі: сцени Детоксу живуть утричі повільніше, кола —
+     ледь розходяться. CSS це вже враховує, а полотно — лише так. */
+  const calmMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* ---- Малювання світлом ----
      Кожен рух пальця — короткий відрізок із часом народження. Кадр
@@ -3325,6 +3328,7 @@
     garden.ripples = [];
     garden.lastNote.clear();
     garden.view = fitCanvas($('garden-canvas'));
+    garden.calm = calmMotion();
     const hint = $('garden-hint');
     hint.textContent = tr(soundOn() ? 'gardenHint' : 'gardenMuted');
     hint.classList.remove('gone');
@@ -3349,7 +3353,7 @@
     for (const r of garden.ripples) {
       const p = (now - r.t) / RIPPLE_LIFE, fade = 1 - p;
       ctx.beginPath();
-      ctx.arc(r.x, r.y, 12 + p * 110, 0, Math.PI * 2);
+      ctx.arc(r.x, r.y, 12 + p * (garden.calm ? 28 : 110), 0, Math.PI * 2);
       ctx.lineWidth = 2;
       ctx.strokeStyle = `hsla(${r.hue}, 45%, ${L(64)}%,${fade * 0.55})`;
       ctx.stroke();
@@ -3854,12 +3858,15 @@
   }
   function bubblesFrame(now) {
     const { ctx, w, h } = bubbles.view;
-    const dt = bubbles.lastT ? Math.min(0.05, (now - bubbles.lastT) / 1000) : 0;
+    // «менше руху»: власний повільніший годинник для бульбашок, дощу, скла й моря
+    const m = calmMotion() ? 0.35 : 1;
+    const dt = (bubbles.lastT ? Math.min(0.05, (now - bubbles.lastT) / 1000) : 0) * m;
     bubbles.lastT = now;
+    bubbles.vt = (bubbles.vt || now) + dt * 1000;
     ctx.clearRect(0, 0, w, h);
     const k = Math.min(1, (now - scene.since) / SCENE_FADE);
-    if (scene.prev >= 0 && k < 1) drawScene(SCENES[scene.prev], 1 - k, dt, now);
-    drawScene(SCENES[scene.i], scene.prev >= 0 ? k : 1, dt, now);
+    if (scene.prev >= 0 && k < 1) drawScene(SCENES[scene.prev], 1 - k, dt, bubbles.vt);
+    drawScene(SCENES[scene.i], scene.prev >= 0 ? k : 1, dt, bubbles.vt);
     // бульбашки лише в дощі: на склі — краплі, у хвилях — вода
     const bubbleAlpha = Math.max(0, 1 - glassWeight(now) - sceneWeight('waves', now));
     ctx.save();
@@ -4598,7 +4605,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 114;
+  const APP_VERSION = 115;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
@@ -4750,7 +4757,7 @@
   }
 
   async function shareApp() {
-    const url = NATIVE ? WEB_URL : new URL('./', location.href).href;
+    const url = NATIVE ? STORE_URL : new URL('./', location.href).href; // із застосунку — на сторінку в магазині
     const data = { title: tr('appName'), text: tr('shareText'), url };
     const S = plugin('Share');
     if (S) {
