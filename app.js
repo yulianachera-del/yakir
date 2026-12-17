@@ -163,7 +163,7 @@
       dDraw: 'Малювання світлом', dDrawSub: 'Лінії світяться й тануть',
       dGarden: 'Звуковий сад', dGardenSub: 'Кожен дотик звучить м’яко',
       dBubbles: 'Тиха вода', dBubblesSub: 'Дощ із бульбашками, краплі на склі, хвилі',
-      scRain: 'Дощ', scGlass: 'Краплі на склі', scWaves: 'Хвилі',
+      scRain: 'Дощ', scGlass: 'Краплі на склі', scWaves: 'Хвилі', sceneBtn: 'Сцена: {s}. Натисни, щоб змінити',
       dSmile: 'Про те, про се', dSmileSub: 'Знайоме ні про що', smileNext: 'Ще одну',
       dThought: 'Відпустити думку', dThoughtSub: 'Напиши — і дивись, як воно тане',
       dStep: 'Маленький крок', dStepSub: 'Одна крихітна дія для себе',
@@ -274,7 +274,7 @@
       dDraw: 'Light drawing', dDrawSub: 'Lines glow and melt away',
       dGarden: 'Sound garden', dGardenSub: 'Every touch sounds soft',
       dBubbles: 'Quiet water', dBubblesSub: 'Rain with bubbles, drops on glass, waves',
-      scRain: 'Rain', scGlass: 'Drops on glass', scWaves: 'Waves',
+      scRain: 'Rain', scGlass: 'Drops on glass', scWaves: 'Waves', sceneBtn: 'Scene: {s}. Tap to change',
       dSmile: 'This and that', dSmileSub: 'Familiar things about nothing much', smileNext: 'One more',
       dThought: 'Let a thought go', dThoughtSub: 'Write it down and watch it fade',
       dStep: 'A small step', dStepSub: 'One tiny thing for yourself',
@@ -384,7 +384,7 @@
       dDraw: 'Рисование светом', dDrawSub: 'Линии светятся и тают',
       dGarden: 'Звуковой сад', dGardenSub: 'Каждое касание звучит мягко',
       dBubbles: 'Тихая вода', dBubblesSub: 'Пузыри, капли на стекле, волны',
-      scRain: 'Дождь', scGlass: 'Капли на стекле', scWaves: 'Волны',
+      scRain: 'Дождь', scGlass: 'Капли на стекле', scWaves: 'Волны', sceneBtn: 'Сцена: {s}. Нажми, чтобы сменить',
       dSmile: 'Про то, про сё', dSmileSub: 'Ни о чём и обо всём', smileNext: 'Ещё одну',
       dThought: 'Отпустить мысль', dThoughtSub: 'Напиши — и смотри, как она тает',
       dStep: 'Маленький шаг', dStepSub: 'Одно крошечное действие для себя',
@@ -1970,24 +1970,33 @@
   }
 
   /* ---- Теплі слова ----
-     Після практики — одна коротка фраза підтримки, щоразу інша. Без оцінок
-     і без роду («ти подбав/подбала»), щоб звучало однаково для всіх. */
+     Після вправи Детоксу (лише якщо людина справді побула в ній) — одна
+     коротка фраза з листочком, щоразу інша. Фрази нічого не стверджують
+     про тіло чи почуття людини й не оцінюють: ми не знаємо, як їй було.
+     Без роду, щоб звучало однаково для всіх. У кожної фрази — свій листочок. */
   const WARM = {
-    uk: ['Це було непросто. Ти молодець', 'Ти дбаєш про себе — це важливо',
-      'Ти робиш усе, що можеш. Цього досить', 'Дякую, що не лишаєш себе наодинці з цим',
-      'Маленький крок — теж крок', 'Твоє тіло тебе почуло',
-      'Ти маєш право на перепочинок',
-      'Ти тут. Ти дихаєш. Це головне', 'Відчувати так — нормально. З тобою все гаразд'],
-    en: ['That was not easy. Well done', 'You are taking care of yourself — that matters',
-      'You are doing all you can. That is enough', 'Thank you for not leaving yourself alone with this',
-      'A small step is still a step', 'Your body heard you',
-      'You have the right to rest',
-      'You are here. You are breathing. That is what matters', 'Feeling this way is normal. You are okay'],
-    ru: ['Это было непросто. Ты молодец', 'Ты заботишься о себе — это важно',
-      'Ты делаешь всё, что можешь. Этого достаточно', 'Спасибо, что не оставляешь себя наедине с этим',
-      'Маленький шаг — тоже шаг', 'Твоё тело тебя услышало',
-      'У тебя есть право на передышку',
-      'Ты здесь. Ты дышишь. Это главное', 'Чувствовать так — нормально. С тобой всё в порядке'],
+    uk: [['Трохи часу лише для себе', 'leaf'], ['Дякую, що знаходиш час для себе', 'sprig'],
+      ['Пауза — теж турбота про себе', 'ginkgo'], ['Сюди можна повертатися будь-коли', 'sprout'],
+      ['Відпочинок — теж важлива справа', 'leaf'], ['Якщо хочеться — потягнися чи зміни позу', 'sprout'],
+      ['Не поспішай. Усе почекає', 'ginkgo'], ['Маленький крок — теж крок', 'sprout'],
+      ['Ти маєш право на перепочинок', 'sprig']],
+    en: [['A little time just for yourself', 'leaf'], ['Thank you for making time for yourself', 'sprig'],
+      ['A pause is self-care too', 'ginkgo'], ['You can come back here anytime', 'sprout'],
+      ['Rest matters too', 'leaf'], ['If you like — stretch or change your position', 'sprout'],
+      ['No rush. Everything can wait', 'ginkgo'], ['A small step is still a step', 'sprout'],
+      ['You have the right to rest', 'sprig']],
+    ru: [['Немного времени только для себя', 'leaf'], ['Спасибо, что находишь время для себя', 'sprig'],
+      ['Пауза — тоже забота о себе', 'ginkgo'], ['Сюда можно возвращаться когда угодно', 'sprout'],
+      ['Отдых — тоже важное дело', 'leaf'], ['Если хочется — потянись или смени позу', 'sprout'],
+      ['Не спеши. Всё подождёт', 'ginkgo'], ['Маленький шаг — тоже шаг', 'sprout'],
+      ['У тебя есть право на передышку', 'sprig']],
+  };
+  /* Листочки в кольорах застосунку: шавлієві й один бурштиновий (гінкго) */
+  const LEAVES = {
+    leaf: '<path d="M5 19C5 10 10 5 19 5c0 9-5 14-14 14z"/><path d="M6 18 15 9" fill="none" stroke="var(--cloud)" stroke-width="1.2" stroke-linecap="round"/>',
+    sprig: '<path d="M12 21V6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M12 16c-4 0-6.5-2.2-6.5-5.4 3.4 0 6.5 2.2 6.5 5.4z"/><path d="M12 12.5c4 0 6.5-2.2 6.5-5.4-3.4 0-6.5 2.2-6.5 5.4z"/><path d="M12 7.5c-2-1.8-2-4 0-5.8 2 1.8 2 4 0 5.8z"/>',
+    sprout: '<path d="M12 21v-8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M12 13.5C12 9.5 9 7 4.5 7c0 4.2 3 6.5 7.5 6.5z"/><path d="M12 11.5c0-4 3-6.5 7.5-6.5 0 4.2-3 6.5-7.5 6.5z"/>',
+    ginkgo: '<path d="M12 21v-6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M12 15.5c-4.8 0-8-3.6-8-8.5 2.6.9 5 .3 7.3-1.9l.7 3.4.7-3.4c2.3 2.2 4.7 2.8 7.3 1.9 0 4.9-3.2 8.5-8 8.5z"/>',
   };
   let warmLast = -1;
   function warmWord() {
@@ -1995,18 +2004,27 @@
     let i;
     do { i = Math.floor(Math.random() * list.length); } while (i === warmLast);
     warmLast = i;
-    return keepDash(list[i]);
+    return { text: keepDash(list[i][0]), leaf: list[i][1] };
   }
 
   /* Хмаринка з теплою фразою посеред екрана: спливає, через 6 с повільно
      розчиняється сама; дотик будь-де — і вона починає розчинятися одразу. */
   let toastTimer = null;
   const TOAST_MS = 6000, TOAST_FADE_MS = 2400;
-  function toast(text) {
+  function toast(text, leaf) {
     const layer = $('toast-layer'), el = $('toast');
     clearTimeout(toastTimer);
     el.className = 'toast';
     el.textContent = text;
+    if (leaf && LEAVES[leaf]) { // листочок прямо перед першою літерою; читач екрана його не озвучує
+      const sp = text.indexOf(' '), first = sp < 0 ? text : text.slice(0, sp);
+      el.textContent = sp < 0 ? '' : text.slice(sp);
+      const head = document.createElement('span'); // листочок і перше слово не розриваються
+      head.className = 'toast__head';
+      head.innerHTML = `<svg class="toast__leaf toast__leaf--${leaf}" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">${LEAVES[leaf]}</svg>`;
+      head.append(first);
+      el.prepend(head);
+    }
     layer.classList.remove('leaving');
     layer.hidden = false;
     void el.getBoundingClientRect();
@@ -2021,11 +2039,11 @@
     el.classList.add('fade');
     toastTimer = setTimeout(() => { layer.hidden = true; el.className = 'toast'; }, TOAST_FADE_MS);
   }
-  /* Тепле слово після заняття — лише якщо людина справді побула в ньому. */
+  /* Тепле слово — лише після вправи Детоксу і лише якщо людина справді побула в ній. */
   let practiceStart = 0;
   const markPractice = () => { practiceStart = performance.now(); };
   function praiseIfStayed() {
-    if (practiceStart && performance.now() - practiceStart > 20000) toast(warmWord());
+    if (practiceStart && performance.now() - practiceStart > 20000) { const w = warmWord(); toast(w.text, w.leaf); }
     practiceStart = 0;
   }
 
@@ -2175,7 +2193,6 @@
     nearHideTimer = setTimeout(nearHideControls, NEAR_HIDE_MS);
     Wake.on();
     applyNearSound();
-    markPractice();
     // Перезапускаємо «дихання» світла, щоб поштовхи збігалися з ним
     const glow = document.querySelector('.near-glow');
     glow.style.animation = 'none';
@@ -3218,6 +3235,7 @@
     const t = newToken();
     Detox.act = name;
     $('d-title').textContent = tr(DETOX_TITLES[name]);
+    $('scene-btn').hidden = name !== 'bubbles';
     const pane = name === 'smile' ? 'step' : name; // «Усмішка» і «Маленький крок» ділять панель карток
     DETOX_PANES.forEach((n) => { $('d-' + n).hidden = n !== pane; });
     showScreen('s-d-act');
@@ -3427,146 +3445,388 @@
   const scene = { i: 0, prev: -1, since: 0, rain: [], glass: [] };
 
   /* ---- Краплі на склі ----
-     Скло перед нічним вікном: за ним розмиті вогні (боке), на склі — дрібний
-     туман і краплі-лінзи (темніший верх, світлий низ, відблиск, тінь).
-     Краплі поволі набрякають; важка крапля скочується до самого низу,
-     лишаючи мокрий слід, і зливається з кожною краплею на шляху в одну
-     більшу (площі складаються). Дотик до краплі — вона теж починає стікати. */
-  const GLASS_N = 36;
-  const glass = { bg: null, key: '', drops: [], trails: [] };
-  const GLASS_TINTS = { dark: ['255,190,120', '255,214,160', '160,200,230', '255,160,110', '150,210,190'],
-    light: ['255,200,140', '170,195,215', '255,225,185'] };
-
-  function newGlassDrop(w, h, anywhere) {
-    const tints = GLASS_TINTS[isLight() ? 'light' : 'dark'];
-    return { x: 6 + Math.random() * (w - 12), y: Math.random() * h * (anywhere ? 0.92 : 0.55),
-      r: 1.4 + Math.random() * (anywhere ? 5 : 2.5), grow: 0.05 + Math.random() * 0.22, limit: 6.5 + Math.random() * 4,
-      moving: false, vy: 0, ph: Math.random() * 6, trail: [], dead: false,
-      tint: tints[Math.floor(Math.random() * tints.length)] };
+     Скло перед вікном. Уночі за ним сіро-зелене місто з теплими вогнями,
+     у «Світанку» — морозний сонячний день: низьке бурштинове сонце, сніг,
+     голі дерева в інеї, іній по краях скла.
+     • Кожна крапля — лінза: у ній перевернуте, зменшене й чітке зображення
+       того, що за склом (самий фон — розмитий, не в фокусі).
+     • Скло запітніле: густий дрібний конденсат. Крапля, що стікає, протирає
+       чисту доріжку, і за пів хвилини скло поволі запотіває знову. Пальцем
+       теж можна протерти скло.
+     • Стікає нерівно: зачіпається й стоїть, рушає ривком, трохи змінює
+       напрям; скло пам'ятає мокрі місця, і наступна крапля тягнеться до
+       старої доріжки й іде нею швидше.
+     • Крапля в русі витягується в сльозинку; дорогою вбирає всі краплі,
+       яких торкнулася (площі складаються).
+     Дотик до краплі — вона починає стікати; у порожнє місце — протирає скло. */
+  const GLASS_N = 46;
+  const GLASS_WC = 4; // клітинка карти вологи, px
+  const glass = { key: '', drops: [], trails: [], wet: null, ww: 0, wh: 0, wipe: null, A: 1, t: 0 };
+  const G_AMBER = '200,138,85', G_CREAM = '255,238,212';
+  const GLASS_PAL = {
+    dark: { sky: ['#0B100E', '#111814', '#181C18'], bld: ['#0A0E0C', '#0D120F', '#101511'], win: '255,204,140',
+      lights: ['255,196,128', '255,222,170', '196,216,170', '255,176,120', '232,232,200'],
+      mistHi: 'rgba(222,234,222,.26)', mistLo: 'rgba(0,0,0,.24)', veil: 'rgba(190,205,190,.05)',
+      shadow: 'rgba(0,0,0,.38)', rim: 'rgba(3,6,4,.62)', fog: 'rgba(170,186,172,.13)' },
+    light: { sky: ['#C9CBB8', '#E6DAC2', '#EFD2A8'],
+      mistHi: 'rgba(255,253,248,.62)', mistLo: 'rgba(70,50,32,.2)', veil: 'rgba(255,248,236,.06)',
+      shadow: 'rgba(70,50,32,.28)', rim: 'rgba(74,54,36,.55)', fog: 'rgba(252,246,236,.16)' },
+  };
+  function glassRng(seed) { return () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; }; }
+  function glassHash(i, j) { let k = Math.imul(i, 374761393) ^ Math.imul(j, 668265263); k = Math.imul(k ^ (k >>> 13), 1274126177); return ((k ^ (k >>> 16)) >>> 0) / 4294967296; }
+  function glassNoise(x, y) {
+    const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j;
+    const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+    const a = glassHash(i, j), b = glassHash(i + 1, j), c = glassHash(i, j + 1), e = glassHash(i + 1, j + 1);
+    return a + (b - a) * sx + (c - a) * sy + (a - b - c + e) * sx * sy;
   }
-  /* Фон скла малюється один раз (і при зміні розміру чи теми) в окреме полотно */
-  function glassBackdrop(w, h) {
-    const light = isLight(), key = `${w}x${h}:${light}`;
-    if (glass.key === key) return glass.bg;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const c = document.createElement('canvas');
+  const glassDpr = () => Math.min(window.devicePixelRatio || 1, 2);
+  function glassCanvas(w, h) {
+    const c = document.createElement('canvas'), dpr = glassDpr();
     c.width = Math.max(1, Math.round(w * dpr)); c.height = Math.max(1, Math.round(h * dpr));
-    const g = c.getContext('2d');
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const sky = g.createLinearGradient(0, 0, 0, h);
-    if (light) { sky.addColorStop(0, '#C5CDD3'); sky.addColorStop(1, '#D6CCBF'); }
-    else { sky.addColorStop(0, '#0E1726'); sky.addColorStop(0.5, '#142033'); sky.addColorStop(1, '#1B1E26'); }
-    g.fillStyle = sky;
-    g.fillRect(0, 0, w, h);
-    const tints = GLASS_TINTS[light ? 'light' : 'dark'];
-    for (let i = 0; i < 14; i++) { // вогні за склом, розмиті
-      const x = Math.random() * w, y = Math.random() * h, r = 30 + Math.random() * 80;
-      const a = (light ? 0.22 : 0.32) + Math.random() * 0.18, col = tints[i % tints.length];
-      const rg = g.createRadialGradient(x, y, 0, x, y, r);
-      rg.addColorStop(0, `rgba(${col},${a})`);
-      rg.addColorStop(0.6, `rgba(${col},${a * 0.45})`);
-      rg.addColorStop(1, `rgba(${col},0)`);
-      g.fillStyle = rg;
-      g.fillRect(x - r, y - r, 2 * r, 2 * r);
+    const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return [c, g];
+  }
+  function glassGlow(g, x, y, r, col, a) {
+    const rg = g.createRadialGradient(x, y, 0, x, y, r);
+    rg.addColorStop(0, `rgba(${col},${a})`); rg.addColorStop(0.35, `rgba(${col},${a * 0.35})`); rg.addColorStop(1, `rgba(${col},0)`);
+    g.fillStyle = rg; g.fillRect(x - r, y - r, 2 * r, 2 * r);
+  }
+  /* Розмиття: canvas-фільтр, а де його немає (старі WebView, Safari) — через зменшення й збільшення */
+  let glassFilterOk = null;
+  function glassBlurDraw(g, src, w, h, px) {
+    if (glassFilterOk === null) { const t = document.createElement('canvas').getContext('2d'); t.filter = 'blur(2px)'; glassFilterOk = t.filter === 'blur(2px)'; }
+    if (glassFilterOk) { g.filter = `blur(${px}px)`; g.drawImage(src, 0, 0, w, h); g.filter = 'none'; return; }
+    let c = src, cw = src.width, ch = src.height;
+    const steps = Math.max(1, Math.round(Math.log2(px)));
+    for (let i = 0; i < steps; i++) {
+      const n = document.createElement('canvas');
+      n.width = Math.max(1, cw >> 1); n.height = Math.max(1, ch >> 1);
+      n.getContext('2d').drawImage(c, 0, 0, n.width, n.height);
+      c = n; cw = n.width; ch = n.height;
     }
-    g.fillStyle = light ? 'rgba(255,255,255,.14)' : 'rgba(200,215,235,.05)'; // запітніле скло
-    g.fillRect(0, 0, w, h);
-    const mist = Math.round((w * h) / 2400);
-    for (let i = 0; i < mist; i++) { // дрібні краплинки туману
-      const x = Math.random() * w, y = Math.random() * h, r = 0.6 + Math.random() * 1.4;
-      g.beginPath(); g.arc(x, y + 0.7, r, 0, Math.PI * 2); g.fillStyle = 'rgba(0,0,0,.22)'; g.fill();
-      g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = light ? 'rgba(255,255,255,.5)' : 'rgba(225,235,248,.26)'; g.fill();
+    g.drawImage(c, 0, 0, w, h);
+  }
+  function glassBranch(g, x, y, len, ang, w, depth, rnd) {
+    const x2 = x + Math.cos(ang) * len, y2 = y + Math.sin(ang) * len;
+    g.lineWidth = w; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo((x + x2) / 2 + (rnd() - 0.5) * len * 0.25, (y + y2) / 2, x2, y2); g.stroke();
+    if (depth <= 0) return;
+    const n = depth > 3 ? 2 : 2 + (rnd() < 0.5 ? 1 : 0);
+    for (let i = 0; i < n; i++) glassBranch(g, x2, y2, len * (0.62 + rnd() * 0.2), ang + (rnd() - 0.5) * 1.1 + (i - (n - 1) / 2) * 0.5, w * 0.66, depth - 1, rnd);
+  }
+  /* Ніч: дальні будинки з вікнами, ліхтарі */
+  function glassNight(g, w, h, rnd, lamps) {
+    const p = GLASS_PAL.dark;
+    for (let i = 0; i < 9; i++) {
+      const bw = 46 + rnd() * 90, bx = -30 + rnd() * (w + 30), top = h * (0.34 + rnd() * 0.24);
+      g.fillStyle = p.bld[i % 3]; g.fillRect(bx, top, bw, h - top);
+      for (let wy = top + 8; wy < h * 0.86; wy += 13) for (let wx = bx + 5; wx < bx + bw - 6; wx += 11) {
+        if (rnd() > 0.2) continue;
+        const a = 0.55 + rnd() * 0.4;
+        g.fillStyle = `rgba(${p.win},${a})`; g.fillRect(wx, wy, 5, 7);
+        if (rnd() < 0.05) lamps.push({ x: wx + 2.5, y: wy + 3.5, r: 12 + rnd() * 16, col: p.win, a: a * 0.4 });
+      }
     }
-    glass.bg = c; glass.key = key;
+    g.fillStyle = '#080B09'; g.fillRect(0, h * 0.8, w, h);
+    for (let i = 0; i < 5; i++) {
+      const x = w * (0.08 + (i / 5) * 0.9 + rnd() * 0.08), y = h * (0.5 + rnd() * 0.28), col = p.lights[i % p.lights.length];
+      glassGlow(g, x, y, 46, col, 0.55);
+      g.fillStyle = `rgba(${col},1)`; g.beginPath(); g.arc(x, y, 2.6, 0, Math.PI * 2); g.fill();
+      lamps.push({ x, y, r: 30 + rnd() * 26, col, a: 0.42 });
+    }
+    const mx = w * 0.2, my = h * 0.2, mc = '255,200,136';
+    glassGlow(g, mx, my, 70, mc, 0.55); g.fillStyle = 'rgba(255,236,200,1)'; g.beginPath(); g.arc(mx, my, 3.4, 0, Math.PI * 2); g.fill();
+    lamps.push({ x: mx, y: my, r: 60, col: mc, a: 0.5 });
+  }
+  /* «Світанок»: морозний сонячний день; бурштин — кольори застосунку */
+  function glassFrostyDay(g, w, h, rnd, lamps) {
+    const sun = { x: w * 0.7, y: h * 0.34 }, hz = h * 0.6;
+    const top = g.createLinearGradient(0, 0, 0, h * 0.5);
+    top.addColorStop(0, 'rgba(120,124,104,.55)'); top.addColorStop(1, 'rgba(120,124,104,0)');
+    g.fillStyle = top; g.fillRect(0, 0, w, h * 0.5);
+    glassGlow(g, sun.x, sun.y, h * 0.75, G_AMBER, 0.7);
+    glassGlow(g, sun.x, sun.y, h * 0.28, G_CREAM, 0.8);
+    g.strokeStyle = 'rgba(64,52,40,.85)'; g.lineCap = 'round'; // далекий голий ліс
+    for (let x = -4; x < w + 4; x += 2.2) {
+      const t = 24 + glassNoise(x * 0.04, 3) * 60 + rnd() * 12;
+      g.lineWidth = 1.2 + rnd() * 1.4; g.beginPath(); g.moveTo(x, hz + 2); g.lineTo(x + (rnd() - 0.5) * 3, hz - t); g.stroke();
+    }
+    g.fillStyle = 'rgba(76,62,48,.7)'; g.fillRect(0, hz - 18, w, 20);
+    for (let i = 0; i < 3; i++) { // хатинки під снігом, у вікнах відбивається сонце
+      const bw = 40 + rnd() * 34, bx = w * (0.06 + i * 0.33) + rnd() * 20, bh = 22 + rnd() * 10, by = hz - bh + 6;
+      g.fillStyle = ['#6B5442', '#5E4A3B', '#735A45'][i]; g.fillRect(bx, by, bw, bh);
+      g.fillStyle = '#FBF6EC'; g.beginPath(); g.moveTo(bx - 5, by + 1); g.lineTo(bx + bw / 2, by - 16); g.lineTo(bx + bw + 5, by + 1); g.closePath(); g.fill();
+      for (let k = 0; k < 2; k++) {
+        const wx = bx + 8 + k * (bw - 22);
+        g.fillStyle = `rgba(${G_AMBER},.95)`; g.fillRect(wx, by + 8, 6, 7);
+        g.fillStyle = `rgba(${G_CREAM},.9)`; g.fillRect(wx + 1, by + 9, 2, 2);
+        lamps.push({ x: wx + 3, y: by + 11, r: 14 + rnd() * 10, col: G_AMBER, a: 0.35 });
+      }
+    }
+    const snow = g.createLinearGradient(0, hz, 0, h);
+    snow.addColorStop(0, '#F3E7D2'); snow.addColorStop(0.4, '#F7F0E4'); snow.addColorStop(1, '#E9DDCB');
+    g.fillStyle = snow; g.fillRect(0, hz, w, h - hz);
+    glassGlow(g, sun.x, hz + 30, w * 0.6, G_AMBER, 0.35);
+    g.strokeStyle = 'rgba(96,100,80,.4)'; // довгі тіні — сонце низько
+    for (let i = 0; i < 9; i++) {
+      const x = rnd() * w; g.lineWidth = 2 + rnd() * 5;
+      g.beginPath(); g.moveTo(x, hz + 8 + rnd() * 30); g.lineTo(x - w * (0.4 + rnd() * 0.3), h); g.stroke();
+    }
+    for (const [tx, len, bw] of [[w * 0.12, h * 0.26, 9], [w * 0.9, h * 0.22, 7], [w * 0.42, h * 0.15, 5]]) {
+      const ty = h * 0.86 + rnd() * 20, ang = -Math.PI / 2 + (rnd() - 0.5) * 0.2, seed = Math.floor(tx);
+      g.strokeStyle = '#2C241D'; glassBranch(g, tx, ty, len, ang, bw * 1.4, 6, glassRng(seed));
+      g.strokeStyle = 'rgba(255,250,240,.55)'; g.save(); g.translate(0.8, -0.8); glassBranch(g, tx, ty, len, ang, bw * 0.35, 6, glassRng(seed)); g.restore();
+    }
+    for (let i = 0; i < 26; i++) { // іскри на снігу
+      const x = rnd() * w, y = hz + 10 + rnd() * (h - hz - 10), a = 0.6 + rnd() * 0.4;
+      g.fillStyle = `rgba(255,246,226,${a})`; g.beginPath(); g.arc(x, y, 0.8 + rnd() * 0.8, 0, Math.PI * 2); g.fill();
+      if (rnd() < 0.35) lamps.push({ x, y, r: 8 + rnd() * 14, col: rnd() < 0.5 ? G_AMBER : G_CREAM, a: 0.3 });
+    }
+    g.fillStyle = 'rgba(255,248,232,1)'; g.beginPath(); g.arc(sun.x, sun.y, 13, 0, Math.PI * 2); g.fill();
+    lamps.push({ x: sun.x, y: sun.y, r: 70, col: G_AMBER, a: 0.45 }, { x: sun.x, y: sun.y, r: 34, col: G_CREAM, a: 0.55 });
+  }
+  /* Іній по краях скла — пір'ясті кристалики, густіші в нижніх кутах */
+  function glassFrostEdge(w, h, rnd) {
+    const [c, g] = glassCanvas(w, h);
+    g.lineCap = 'round'; g.lineWidth = 0.7;
+    for (let i = 0; i < 520; i++) {
+      const side = rnd(), u = Math.pow(rnd(), 2.2) * 90;
+      let x, y;
+      if (side < 0.55) { x = rnd() * w; y = h - u; } else if (side < 0.78) { x = u; y = h * (0.35 + rnd() * 0.65); } else { x = w - u; y = h * (0.35 + rnd() * 0.65); }
+      const ang = rnd() * Math.PI * 2, len = 3 + rnd() * 9;
+      g.strokeStyle = `rgba(255,252,245,${0.5 * (1 - u / 95)})`;
+      g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+      for (let k = 1; k < 4; k++) {
+        const px = x + Math.cos(ang) * len * k / 4, py = y + Math.sin(ang) * len * k / 4;
+        g.moveTo(px, py); g.lineTo(px + Math.cos(ang + 0.8) * len * 0.3, py + Math.sin(ang + 0.8) * len * 0.3);
+        g.moveTo(px, py); g.lineTo(px + Math.cos(ang - 0.8) * len * 0.3, py + Math.sin(ang - 0.8) * len * 0.3);
+      }
+      g.stroke();
+    }
+    const v = g.createLinearGradient(0, h, 0, h - 110);
+    v.addColorStop(0, 'rgba(255,252,246,.4)'); v.addColorStop(1, 'rgba(255,252,246,0)');
+    g.fillStyle = v; g.fillRect(0, h - 110, w, 110);
     return c;
   }
-  function glassSlide(d) { if (!d.moving) { d.moving = true; d.vy = 8; d.trail = [{ x: d.x, y: d.y }]; } }
+  function glassMist(g, w, h, n, r0, r1, p) { // дрібні краплинки конденсату: темний низ, світлий верх
+    for (let i = 0; i < n; i++) {
+      const x = Math.random() * w, y = Math.random() * h, r = r0 + Math.pow(Math.random(), 2) * (r1 - r0);
+      g.beginPath(); g.arc(x, y + r * 0.45, r, 0, Math.PI * 2); g.fillStyle = p.mistLo; g.fill();
+      g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fillStyle = p.mistHi; g.fill();
+    }
+  }
+  /* Світ за склом малюється раз (і при зміні розміру чи теми): чіткий — для лінз,
+     розмитий з боке — фон, чисте скло під туманом, сам туман і (вдень) іній */
+  function glassWorld(w, h) {
+    const light = isLight(), key = `${w}x${h}:${light}`;
+    if (glass.key === key) return;
+    const p = GLASS_PAL[light ? 'light' : 'dark'], rnd = glassRng(light ? 11 : 7);
+    const [s, g] = glassCanvas(w, h);
+    const sky = g.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, p.sky[0]); sky.addColorStop(0.55, p.sky[1]); sky.addColorStop(1, p.sky[2]);
+    g.fillStyle = sky; g.fillRect(0, 0, w, h);
+    const lamps = [];
+    if (light) glassFrostyDay(g, w, h, rnd, lamps); else glassNight(g, w, h, rnd, lamps);
+    const [b, bg] = glassCanvas(w, h);
+    bg.fillStyle = sky; bg.fillRect(0, 0, w, h);
+    glassBlurDraw(bg, s, w, h, light ? 11 : 16);
+    bg.globalCompositeOperation = 'lighter'; // кружальця боке
+    for (const L of lamps) {
+      const rg = bg.createRadialGradient(L.x, L.y, 0, L.x, L.y, L.r);
+      rg.addColorStop(0, `rgba(${L.col},${L.a * 0.55})`); rg.addColorStop(0.8, `rgba(${L.col},${L.a * 0.45})`); rg.addColorStop(1, `rgba(${L.col},0)`);
+      bg.fillStyle = rg; bg.beginPath(); bg.arc(L.x, L.y, L.r, 0, Math.PI * 2); bg.fill();
+    }
+    bg.globalCompositeOperation = 'source-over';
+    const [ba, bag] = glassCanvas(w, h); // протерте скло: світ трохи чіткіший
+    bag.fillStyle = sky; bag.fillRect(0, 0, w, h);
+    glassBlurDraw(bag, s, w, h, 5);
+    bag.globalAlpha = light ? 0.45 : 0.7; bag.drawImage(b, 0, 0, w, h); bag.globalAlpha = 1;
+    bag.fillStyle = p.veil; bag.fillRect(0, 0, w, h);
+    const [ft, fg] = glassCanvas(w, h); // туман: розмитий світ, пелена, густий конденсат
+    fg.drawImage(b, 0, 0, w, h);
+    fg.fillStyle = p.fog; fg.fillRect(0, 0, w, h);
+    glassMist(fg, w, h, (w * h) / 260, 0.35, 1.1, p);
+    glassMist(fg, w, h, (w * h) / 2600, 1.1, 2.2, p);
+    const [f, ffg] = glassCanvas(w, h);
+    ffg.setTransform(1, 0, 0, 1, 0, 0); ffg.drawImage(ft, 0, 0);
+    Object.assign(glass, { key, light, p, sharp: s, blur: b, base: ba, fogTex: ft, fog: f,
+      frost: light ? glassFrostEdge(w, h, glassRng(5)) : null });
+    glass.ww = Math.ceil(w / GLASS_WC); glass.wh = Math.ceil(h / GLASS_WC);
+    glass.wet = new Float32Array(glass.ww * glass.wh);
+    glass.trails = [];
+    glass.drops = Array.from({ length: GLASS_N }, () => newGlassDrop(w, h, true));
+  }
+  function newGlassDrop(w, h, anywhere) { // багато дрібних, мало великих
+    const big = anywhere && Math.random() < 0.18; // частина крапель уже майже важка — скло оживає одразу
+    return { x: 6 + Math.random() * (w - 12), y: Math.random() * h * (anywhere ? 0.94 : 0.62),
+      r: big ? 5 + Math.random() * 3 : 1 + Math.pow(Math.random(), 2.6) * 7.5,
+      grow: 0.05 + Math.random() * 0.2, limit: 7.5 + Math.random() * 4,
+      moving: false, vy: 0, hold: 0, dir: 0, trail: [], dead: false, born: anywhere ? 1 : 0 };
+  }
+  function glassSlide(d) {
+    if (d.moving) return;
+    d.moving = true; d.vy = 2; d.hold = 0; d.dir = (Math.random() - 0.5) * 0.2; d.trail = [{ x: d.x, y: d.y }];
+  }
+  function glassWetAt(x, y) {
+    const i = (x / GLASS_WC) | 0, j = (y / GLASS_WC) | 0;
+    return i < 0 || j < 0 || i >= glass.ww || j >= glass.wh ? 0 : glass.wet[j * glass.ww + i];
+  }
+  function glassWetMark(d) {
+    const j = (d.y / GLASS_WC) | 0; if (j < 0 || j >= glass.wh) return;
+    const a = Math.max(0, ((d.x - d.r * 0.6) / GLASS_WC) | 0), b = Math.min(glass.ww - 1, ((d.x + d.r * 0.6) / GLASS_WC) | 0);
+    for (let i = a; i <= b; i++) glass.wet[j * glass.ww + i] = 1;
+  }
+  /* куди тягне вже мокра доріжка під краплею */
+  function glassWetAhead(d) {
+    const y = d.y + d.r + 4; let sw = 0, sx = 0, mx = 0;
+    for (let ox = -2 * d.r; ox <= 2 * d.r; ox += GLASS_WC) { const v = glassWetAt(d.x + ox, y); sw += v; sx += v * ox; mx = Math.max(mx, v); }
+    return { pull: sw > 0.05 ? Math.max(-0.7, Math.min(0.7, sx / sw / (2 * d.r))) : 0, w: mx };
+  }
+  /* зачепилася — стоїть; рушає — знову набирає хід */
+  function glassMove(d, dt) {
+    if (d.hold > 0) {
+      d.hold -= dt;
+      if (d.hold > 0) return 0;
+      d.vy = 0; d.dir = (Math.random() - 0.5) * 0.7;
+    }
+    const wa = glassWetAhead(d), fr = 0.3 + 1.4 * glassNoise(d.x * 0.06, d.y * 0.045);
+    d.vy = Math.min(24 + d.r * 11, Math.max(0, d.vy + ((10 + d.r * 6) * (1 + wa.w) - fr * 7) * dt));
+    if (d.vy === 0) { d.hold = 0.2 + Math.random() * 0.6; d.r += 0.04; return 0; } // бракує ваги — набрякає
+    const dy = d.vy * dt;
+    d.y += dy;
+    d.x += (d.dir + wa.pull) * dy;
+    glassWetMark(d);
+    const size = Math.max(0.6, d.r / 6);
+    if (Math.random() < (0.014 * fr * fr / (size * size * size)) * (1 - 0.85 * wa.w) * dy) { d.hold = (0.25 + Math.random() * 1.6) / size; d.vy = 0; }
+    return dy;
+  }
+  function glassErase(x0, y0, x1, y1, w) { // протерти туман уздовж відрізка, з м'яким краєм
+    const g = glass.fog.getContext('2d'), dpr = glassDpr();
+    g.save(); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.globalCompositeOperation = 'destination-out'; g.lineCap = 'round';
+    g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1);
+    g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = w * 1.6; g.stroke();
+    g.strokeStyle = 'rgba(0,0,0,.35)'; g.lineWidth = w * 1.2; g.stroke();
+    g.strokeStyle = 'rgba(0,0,0,.6)'; g.lineWidth = w * 0.8; g.stroke();
+    g.restore();
+  }
   function glassStep(dt, w, h) {
     const D = glass.drops;
     for (const d of D) {
-      if (!d.moving) {
-        d.r += d.grow * dt;
-        if (d.r > d.limit) glassSlide(d);
-        continue;
-      }
-      // більша крапля важча — котиться швидше; легке «петляння» по склу
-      d.vy = Math.min(30 + d.r * 10, d.vy + (14 + d.r * 4) * dt);
-      d.y += d.vy * dt;
-      d.x += Math.sin(d.y / 26 + d.ph) * 6 * dt;
+      if (d.born < 1) d.born = Math.min(1, d.born + dt * 2.2);
+      if (!d.moving) { d.r += d.grow * dt * (0.4 + d.r / 8); if (d.r > d.limit) glassSlide(d); continue; } // більша набрякає швидше
+      const px = d.x, py = d.y, dy = glassMove(d, dt);
+      if (!dy) continue;
+      glassErase(px, py, d.x, d.y, d.r * 1.1);
       const last = d.trail[d.trail.length - 1];
-      if (Math.hypot(d.x - last.x, d.y - last.y) > 4) d.trail.push({ x: d.x, y: d.y });
+      if (Math.hypot(d.x - last.x, d.y - last.y) > 3) d.trail.push({ x: d.x, y: d.y });
     }
-    // крапля, що котиться, вбирає всі краплі, яких торкнулася
+    // крапля, що котиться, вбирає всі краплі, яких торкнулася; нерухомі, що доросли одна до одної, теж зливаються
     for (const a of D) {
-      if (!a.moving || a.dead) continue;
+      if (a.dead) continue;
       for (const b of D) {
-        if (b === a || b.dead) continue;
-        if (Math.hypot(a.x - b.x, a.y - b.y) > (a.r + b.r) * 0.9) continue;
+        if (b === a || b.dead || (!a.moving && b.moving) || (!a.moving && b.r > a.r)) continue;
+        const lim = (a.r + b.r) * (a.moving ? 0.9 : 0.82);
+        if (Math.abs(a.x - b.x) > lim || Math.abs(a.y - b.y) > lim || Math.hypot(a.x - b.x, a.y - b.y) > lim) continue;
         const ma = a.r * a.r, mb = b.r * b.r;
         a.x = (a.x * ma + b.x * mb) / (ma + mb);
+        if (!a.moving) a.y = (a.y * ma + b.y * mb) / (ma + mb);
         a.r = Math.sqrt(ma + mb);
-        a.vy = Math.max(a.vy, b.vy) * 0.8; // мить затримки на злитті
+        if (a.moving) a.vy *= 0.35; // мить затримки на злитті
         b.dead = true;
-        if (b.trail.length > 1) glass.trails.push({ pts: b.trail, w: Math.max(1.4, b.r * 0.55), age: 0 });
       }
     }
     for (let i = 0; i < D.length; i++) {
       const d = D[i];
-      if (d.dead || d.y - d.r * 2 > h) {
-        if (!d.dead && d.trail.length > 1) glass.trails.push({ pts: d.trail, w: Math.max(1.4, d.r * 0.55), age: 0 });
-        D[i] = newGlassDrop(w, h, false);
-      }
+      if (d.dead || d.y - d.r * 3 > h) D[i] = newGlassDrop(w, h, false);
     }
-    for (const t of glass.trails) t.age += dt;
-    while (glass.trails.length && glass.trails[0].age > 9) glass.trails.shift();
+    const k = Math.pow(0.5, dt / 9), wet = glass.wet; // мокрі місця поволі висихають
+    for (let i = 0; i < wet.length; i++) wet[i] *= k;
+    const g = glass.fog.getContext('2d'); // скло поволі запотіває знову
+    g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = Math.min(1, dt * 0.07);
+    g.drawImage(glass.fogTex, 0, 0); g.restore();
   }
-  function drawGlassTrail(ctx, pts, width, fade, light) {
-    if (pts.length < 2) return;
+  /* Крапля-сльозинка: нерухома кругла, у русі витягується вгору хвостиком */
+  function glassTearPath(ctx, x, y, rx, ry, t) {
+    const k = 0.5523, top = y - ry * (1 + t * 1.6), n = rx * k * (1 - 0.75 * Math.min(1, t * 2));
     ctx.beginPath();
-    ctx.moveTo(pts[0].x, pts[0].y);
-    for (const p of pts) ctx.lineTo(p.x, p.y);
-    ctx.lineWidth = width;
-    ctx.strokeStyle = light ? `rgba(255,255,255,${0.3 * fade})` : `rgba(205,220,238,${0.1 * fade})`;
-    ctx.stroke();
-    ctx.lineWidth = Math.max(0.6, width * 0.25);
-    ctx.strokeStyle = `rgba(0,0,0,${(light ? 0.08 : 0.18) * fade})`;
-    ctx.stroke();
+    ctx.moveTo(x, top);
+    ctx.bezierCurveTo(x + n, top, x + rx, y - ry * k * (1 + t), x + rx, y + ry * 0.05);
+    ctx.bezierCurveTo(x + rx, y + ry * (0.05 + k), x + rx * k, y + ry, x, y + ry);
+    ctx.bezierCurveTo(x - rx * k, y + ry, x - rx, y + ry * (0.05 + k), x - rx, y + ry * 0.05);
+    ctx.bezierCurveTo(x - rx, y - ry * k * (1 + t), x - n, top, x, top);
+    ctx.closePath();
   }
-  function drawGlassDrop(ctx, d, light) {
-    const rx = d.r, ry = d.r * (d.moving ? Math.min(1.35, 1.05 + d.vy / 300) : 1.06), x = d.x, y = d.y;
-    ctx.beginPath(); // тінь на склі
-    ctx.ellipse(x + rx * 0.1, y + ry * 0.3, rx, ry, 0, 0, Math.PI * 2);
-    ctx.fillStyle = light ? 'rgba(40,45,55,.16)' : 'rgba(0,0,0,.36)';
-    ctx.fill();
-    const g = ctx.createRadialGradient(x, y + ry * 0.45, ry * 0.1, x, y, ry * 1.05); // лінза: світлий низ
-    g.addColorStop(0, `rgba(${d.tint},${light ? 0.55 : 0.62})`);
-    g.addColorStop(0.55, `rgba(${d.tint},0.12)`);
-    g.addColorStop(1, light ? 'rgba(70,80,92,.32)' : 'rgba(5,8,14,.62)');
-    ctx.beginPath();
-    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
-    ctx.fillStyle = g;
-    ctx.fill();
-    ctx.beginPath(); // світла кромка знизу
-    ctx.ellipse(x, y, rx * 0.84, ry * 0.84, 0, Math.PI * 0.18, Math.PI * 0.82);
-    ctx.lineWidth = Math.max(0.7, rx * 0.15);
-    ctx.strokeStyle = 'rgba(240,245,255,.35)';
-    ctx.stroke();
-    ctx.beginPath(); // відблиск
-    ctx.ellipse(x - rx * 0.3, y - ry * 0.38, Math.max(0.7, rx * 0.22), Math.max(0.5, rx * 0.14), -0.5, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(255,255,255,.85)';
-    ctx.fill();
+  function drawGlassDrop(ctx, d, w, h) {
+    const p = glass.p, light = glass.light, A = glass.A, x = d.x, y = d.y;
+    const s = d.born < 1 ? 1 - Math.pow(1 - d.born, 3) : 1;
+    const st = d.moving && d.vy > 0 ? Math.min(0.32, d.vy / 260) : 0;
+    const rx = d.r * s * (1 - st * 0.25), ry = d.r * s * (1.05 + st);
+    if (rx < 1.4) { // зовсім дрібна — просто краплинка
+      ctx.beginPath(); ctx.arc(x, y + rx * 0.4, rx, 0, Math.PI * 2); ctx.fillStyle = p.mistLo; ctx.fill();
+      ctx.beginPath(); ctx.arc(x, y, rx, 0, Math.PI * 2); ctx.fillStyle = p.mistHi; ctx.fill();
+      return;
+    }
+    const tail = d.moving ? st * 1.3 : 0.04, up = ry * (1 + tail * 1.6);
+    ctx.save(); ctx.translate(rx * 0.06, ry * 0.26); // тінь на склі
+    glassTearPath(ctx, x, y, rx * 1.02, ry * 1.02, tail); ctx.fillStyle = p.shadow; ctx.fill(); ctx.restore();
+    // лінза: перевернуте, зменшене зображення широкої ділянки за склом
+    ctx.save();
+    glassTearPath(ctx, x, y, rx, ry, tail); ctx.clip();
+    const dpr = glassDpr(), k = 6.5, sw = Math.min(w, rx * 2 * k), sh = Math.min(h, (ry + up) * k);
+    const sx = Math.max(0, Math.min(w - sw, x - sw / 2)), sy = Math.max(0, Math.min(h - sh, y - sh / 2));
+    ctx.translate(x, y); ctx.scale(-1, -1);
+    ctx.drawImage(glass.blur, sx * dpr, sy * dpr, sw * dpr, sh * dpr, -rx, -ry, 2 * rx, ry + up);
+    if (!light) ctx.globalCompositeOperation = 'lighter';
+    ctx.globalAlpha = A * (light ? 0.85 : 0.9);
+    ctx.drawImage(glass.sharp, sx * dpr, sy * dpr, sw * dpr, sh * dpr, -rx, -ry, 2 * rx, ry + up);
+    ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = A;
+    ctx.fillStyle = light ? 'rgba(255,250,240,.04)' : 'rgba(230,240,228,.06)'; ctx.fillRect(-rx, -ry, 2 * rx, ry + up);
+    ctx.restore();
+    // темна кромка, світла дужка внизу, відблиск угорі
+    const cy = y - (up - ry) * 0.5, R0 = Math.max(rx, (ry + up) / 2);
+    const g = ctx.createRadialGradient(x, cy - ry * 0.12, Math.min(rx, ry) * 0.45, x, cy, R0 * 1.02);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.75, light ? 'rgba(60,72,62,.12)' : 'rgba(0,0,0,.18)'); g.addColorStop(1, p.rim);
+    glassTearPath(ctx, x, y, rx, ry, tail); ctx.fillStyle = g; ctx.fill();
+    ctx.lineWidth = Math.max(0.4, rx * 0.06); ctx.strokeStyle = light ? 'rgba(60,72,62,.18)' : 'rgba(0,0,0,.28)'; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(x, y, rx * 0.86, ry * 0.86, 0, Math.PI * 0.22, Math.PI * 0.78);
+    ctx.lineWidth = Math.max(0.5, rx * 0.1); ctx.strokeStyle = 'rgba(245,250,240,.28)'; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(x - rx * 0.32, y - ry * (0.42 + tail * 0.5), Math.max(0.6, rx * 0.22), Math.max(0.45, rx * 0.13), -0.5 - tail * 0.6, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fill();
   }
+  function drawGlass(ctx, w, h, dt, alpha) {
+    glassWorld(w, h);
+    glassStep(dt, w, h);
+    glass.A = alpha;
+    ctx.drawImage(glass.base, 0, 0, w, h);
+    ctx.drawImage(glass.fog, 0, 0, w, h);
+    if (glass.frost) ctx.drawImage(glass.frost, 0, 0, w, h);
+    for (const d of glass.drops) if (!d.moving) drawGlassDrop(ctx, d, w, h);
+    for (const d of glass.drops) if (d.moving) drawGlassDrop(ctx, d, w, h);
+  }
+  /* Дотик: до краплі — вона стікає; у порожнє місце — палець протирає запітніле скло */
   function glassTap(p) {
+    if (!glass.fog) return false;
     let best = null, bestD = 28;
     for (const d of glass.drops) {
       const dist = Math.hypot(p.x - d.x, p.y - d.y) - d.r;
       if (dist < bestD) { best = d; bestD = dist; }
     }
-    if (!best) return false;
-    if (best.r < 4) best.r = 4 + Math.random() * 2; // дрібна крапля сама не скотиться
+    if (!best) {
+      glass.wipe = { x: p.x, y: p.y };
+      glassErase(p.x, p.y, p.x + 0.1, p.y, 30);
+      return true;
+    }
+    if (best.r < 4.2) best.r = 4.2 + Math.random() * 2; // дрібна крапля сама не скотиться
+    best.hold = 0;
     glassSlide(best);
     Haptic.play(12);
     return true;
+  }
+  function glassWipe(p) {
+    if (!glass.wipe || !glass.fog) return;
+    glassErase(glass.wipe.x, glass.wipe.y, p.x, p.y, 30);
+    glass.wipe = { x: p.x, y: p.y };
   }
   const glassWeight = (now) => {
     const k = Math.min(1, (now - scene.since) / SCENE_FADE);
@@ -3578,9 +3838,7 @@
     scene.rain = Array.from({ length: 70 }, () => ({
       x: Math.random() * 1.15, y: Math.random() * h, len: 14 + Math.random() * 16, v: 260 + Math.random() * 160,
     }));
-    const { w } = bubbles.view;
-    glass.drops = Array.from({ length: GLASS_N }, () => newGlassDrop(w, h, true));
-    glass.trails = [];
+    glass.key = ''; // скло збереться заново при першому кадрі
     scene.prev = -1;
     setScene(0, performance.now());
   }
@@ -3588,7 +3846,11 @@
     if (scene.since) scene.prev = scene.i;
     scene.i = index % SCENES.length;
     scene.since = now;
-    $('scene-btn').textContent = tr(SCENE_KEYS[SCENES[scene.i]]);
+    // на кнопці — значок сцени; назву чує лише читач екрана (і бачить у підказці)
+    const btn = $('scene-btn'), label = tr('sceneBtn').replace('{s}', tr(SCENE_KEYS[SCENES[scene.i]]));
+    btn.querySelectorAll('svg').forEach((s) => s.classList.toggle('on', s.dataset.scene === SCENES[scene.i]));
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
     if (soundOn()) Sound.startAmbient(SCENES[scene.i]);
   }
   function drawScene(name, alpha, dt, now) {
@@ -3610,12 +3872,7 @@
       }
       ctx.stroke();
     } else if (name === 'glass') {
-      const light = isLight();
-      glassStep(dt, w, h);
-      ctx.drawImage(glassBackdrop(w, h), 0, 0, w, h);
-      for (const t of glass.trails) drawGlassTrail(ctx, t.pts, t.w, 1 - t.age / 9, light);
-      for (const d of glass.drops) if (d.moving) drawGlassTrail(ctx, d.trail, Math.max(1.4, d.r * 0.55), 1, light);
-      for (const d of glass.drops) drawGlassDrop(ctx, d, light);
+      drawGlass(ctx, w, h, dt, alpha);
     } else {
       drawSea(ctx, w, h, dt, now);
     }
@@ -3925,6 +4182,8 @@
     $('thought-input').hidden = false;
     $('thought-go').hidden = false;
     $('thought-ghost').hidden = true;
+    // без класу done: інакше «Відпущено» лишався видимим під новим полем
+    $('thought-ghost').className = 'thought-ghost';
   }
   async function releaseThought() {
     const input = $('thought-input'), ghost = $('thought-ghost'), go = $('thought-go');
@@ -4341,10 +4600,11 @@
       bubbleTap(e);
     });
     $('bubbles-canvas').addEventListener('pointermove', (e) => {
+      if (glass.wipe) { glassWipe(pointIn($('bubbles-canvas'), e)); return; }
       if (!sea.drag) return;
       seaDrag(pointIn($('bubbles-canvas'), e));
     });
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => $('bubbles-canvas').addEventListener(ev, () => { sea.drag = null; }));
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((ev) => $('bubbles-canvas').addEventListener(ev, () => { sea.drag = null; glass.wipe = null; }));
     $('scene-btn').addEventListener('click', () => setScene(scene.i + 1, performance.now()));
 
     $('thought-go').addEventListener('click', releaseThought);
@@ -4400,7 +4660,11 @@
     screens.forEach((el) => { el.hidden = el.id !== id; });
     document.body.dataset.screen = id;
     focusScreen(id);
-    if (prev) {
+    // Вправа Детоксу повна тексту й малюнків посеред екрана: під час розчинення
+    // вони накладалися на картки списку й спалахували, ніби повідомлення.
+    // Тут старий екран зникає одразу, а новий так само м'яко проступає.
+    const blend = prev && prev.id !== 's-d-act' && id !== 's-d-act';
+    if (blend) {
       leaving = prev;
       prev.inert = true;
       prev.classList.add('leaving');
@@ -4605,7 +4869,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 115;
+  const APP_VERSION = 119;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
@@ -4941,6 +5205,7 @@
       const lift = () => {
         const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
         document.documentElement.style.setProperty('--kb', (kb > 80 ? kb : 0) + 'px');
+        document.documentElement.classList.toggle('kb-open', kb > 80);
       };
       vv.addEventListener('resize', lift);
       vv.addEventListener('scroll', lift);
@@ -5015,7 +5280,7 @@
     // «Побути поруч»
     $('btn-near').addEventListener('click', () => { Sound.unlock(); startNear(); });
     $('toast-layer').addEventListener('pointerdown', (e) => { e.preventDefault(); dissolveToast(); });
-    $('near-exit').addEventListener('click', () => { goHome(); praiseIfStayed(); });
+    $('near-exit').addEventListener('click', goHome);
     $('s-near').addEventListener('pointerdown', (e) => {
       if (!e.target.closest('#near-sound')) nearShowControls();
     });

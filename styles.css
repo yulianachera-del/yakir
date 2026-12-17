@@ -634,6 +634,10 @@ html[data-theme="dawn"] { --fog-a: .2; --fog-b: .17; }
 .toast::before { width: 42%; aspect-ratio: 1; top: -26%; left: 14%; }
 .toast::after { width: 30%; aspect-ratio: 1; top: -16%; right: 16%; }
 .toast.show { opacity: 1; transform: none; filter: var(--glow) blur(0); }
+/* листочок над теплою фразою після Детоксу: шавлієвий, гінкго — бурштиновий */
+.toast__head { white-space: nowrap; }
+.toast__leaf { display: inline-block; width: 1.25em; height: 1.25em; margin-right: .3em; vertical-align: -.28em; color: var(--sage); }
+.toast__leaf--ginkgo { color: var(--amber); }
 .toast.fade {
   opacity: 0; transform: scale(1.08) translateY(-14px); filter: var(--glow) blur(12px);
   transition-duration: 2.4s;
@@ -935,6 +939,10 @@ html[data-theme="dawn"] .near-sound[data-on="1"] { color: #754A2B; border-color:
 /* «Моя опора»: коли відкрита клавіатура й місця менше, вміст не
    виштовхується вгору під заголовок, а прокручується */
 #s-anchor .d-pane { justify-content: flex-start; overflow-y: auto; padding-top: 12px; }
+/* «Відпустити думку»: так само, але лише поки відкрита клавіатура
+   (без неї поле лишається посередині) */
+html.kb-open #d-thought { justify-content: flex-start; overflow-y: auto; gap: 14px; }
+html.kb-open #thought-input { min-height: 96px; } /* щоб і кнопка «Відпустити» вміщалася над клавіатурою */
 .d-pane canvas {
   position: absolute; inset: 0; width: 100%; height: 100%;
   border-radius: var(--radius);
@@ -944,6 +952,16 @@ html[data-theme="dawn"] .near-sound[data-on="1"] { color: #754A2B; border-color:
 }
 /* Малювання, Сад, Бульбашки у «Світанку»: світле «полотно» */
 html[data-theme="dawn"] { --canvas-bg: #EEE5D8; }
+/* Перемикач сцени «Тихої води» в шапці, між назвою і ✕: кругла кнопка
+   розміру ✕ зі значком сцени (дощ, краплі на склі, хвилі). Назва сцени —
+   у підписі для читача екрана. Значок росте з розміром шрифту, але
+   лишається всередині кнопки. */
+.scene-btn { display: grid; place-items: center; padding: 0; color: var(--soft); }
+.scene-btn[hidden] { display: none; }
+/* поруч із перемикачем назва на вузькому екрані трохи менша, щоб лишалася в один рядок */
+#s-d-act .flow-head:has(.scene-btn:not([hidden])) .flow-title { font-size: min(calc(22px * var(--fs)), 8vw); }
+.scene-btn .ico { grid-area: 1 / 1; width: min(calc(26px * var(--fs)), 70%); height: auto; aspect-ratio: 1; }
+.scene-btn .ico:not(.on) { display: none; }
 .d-toggle { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); background: var(--veil); }
 .d-float { position: relative; pointer-events: none; transition: opacity 1.2s ease; }
 .d-float.gone { opacity: 0; }
