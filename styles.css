@@ -1275,6 +1275,7 @@ a.btn { display: flex; align-items: center; justify-content: center; gap: 10px; 
 }
 /* крайня праворуч довга назва: трохи всередину, щоб не обрізалась із великим шрифтом */
 .sr-city[data-key="ro"] { transform: translateX(-64%); }
+.sr-city[data-key="ja"] { transform: translateX(-78%); }
 .sr-city::after { /* позначка станції на шкалі */
   content: ""; position: absolute; left: 50%; top: calc(92px - var(--y)); width: 1.5px; height: 14px;
   background: rgba(140,95,55,.8);

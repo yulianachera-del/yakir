@@ -1,4 +1,4 @@
-/* Якорь — офлайн-самопомощь: сброс напряжения и засыпание.
+﻿/* Якорь — офлайн-самопомощь: сброс напряжения и засыпание.
    Vanilla JS, без зависимостей. Структура файла:
    1. Хранилище настроек        5. Синтез речи
    2. Таймеры с отменой         6. Поток А (дыхание → мышцы → заземление)
@@ -39,7 +39,7 @@
     feedback: Store.get('feedback', 'sound'),   // sound | vibro | visual
     // що звучить уві сні: count або words (лише одне) і/або radio, через «+»; шум — у bg
     sleepMode: Store.get('sleepMode', 'count'),
-    radioLang: Store.get('radioLang', ''),       // pt | es | it | ro — мова «Радіо»; '' — ще не обирали (тоді португальська)
+    radioLang: Store.get('radioLang', ''),       // pt | es | it | ro | fr | ja — мова «Радіо»; '' — ще не обирали (тоді португальська)
     // фон для сну: off | brown | rain (стара настройка noise='1' → brown)
     bg: Store.get('sleepBg', Store.get('noise', '0') === '1' ? 'brown' : 'off'),
     bgKind: Store.get('sleepBgKind', Store.get('sleepBg', 'brown') === 'rain' ? 'rain' : 'brown'), // який фон вмикає блок «Шум»
@@ -92,7 +92,7 @@
       voiceSpeed: 'Темп голосу', speedSlow: 'Повільніше', speedNormal: 'Звичайно',
       setVolume: 'Гучність фону',
       sleepLeave: 'Вийти зі сну', canvasDraw: 'Полотно: малюй пальцем світлом', canvasGarden: 'Звуковий сад: торкнися, щоб зазвучало', canvasWater: 'Тиха вода: торкнися, щоб пішла брижа',
-      radioSaveLbl: 'Радіо без інтернету', radioSaveSub: 'Щоб усі станції звучали без мережі. Близько 30 МБ', radioSaveBtn: 'Зберегти', radioSaving: 'Зберігаю… {n}%', radioSaveDone: 'Збережено: радіо звучить без інтернету', radioSaveFail: 'Не вдалося зберегти все. Перевір інтернет і вільне місце',
+      radioSaveLbl: 'Радіо без інтернету', radioSaveSub: 'Щоб усі станції звучали без мережі. Близько 45 МБ', radioSaveBtn: 'Зберегти', radioSaving: 'Зберігаю… {n}%', radioSaveDone: 'Збережено: радіо звучить без інтернету', radioSaveFail: 'Не вдалося зберегти все. Перевір інтернет і вільне місце',
       volLow: 'Тихіше', volMid: 'Звичайно', volHigh: 'Гучніше',
       setSleep: 'Тривалість сну', min8: '8 хв', min15: '15 хв', min25: '25 хв',
       donate: 'Підтримати проєкт', donateSub: 'Добровільно. Якір завжди безкоштовний',
@@ -151,7 +151,7 @@
       radioLangLbl: 'Мова радіо',
       radioTune: 'Шкала налаштування: потягни, щоб знайти іншу станцію',
       radioGap: 'ніде|між світами|десь між містами|між хвилями|нічний ефір|в морі',
-      radioNoVoice: 'Для радіо потрібен голос іспанської, італійської, португальської або румунської мови. Додай його в налаштуваннях телефона: Синтезатор мовлення Google → Встановити голосові дані',
+      radioNoVoice: 'Для радіо потрібен голос іспанської, італійської, португальської, румунської, французької або японської мови. Додай його в налаштуваннях телефона: Синтезатор мовлення Google → Встановити голосові дані',
       bgBrown: 'Шум', bgRain: 'Дощ', noiseTitle: 'Шум', noiseSub: 'Рівний шум або дощ. Можна й без голосу', noiseKindLbl: 'Звук фону',
       pickSeveral: 'Можна обрати кілька: відлік або образи, радіо й шум', pickNone: 'Обери хоча б щось одне', pickRadioMix: 'Звучать разом. На екрані — радіо',
       noteTap: 'Торкнись екрана, щоб почати одразу',
@@ -202,7 +202,7 @@
       voiceSpeed: 'Voice pace', speedSlow: 'Slower', speedNormal: 'Normal',
       setVolume: 'Background volume',
       sleepLeave: 'Leave sleep mode', canvasDraw: 'Canvas: draw with light using your finger', canvasGarden: 'Sound garden: touch to play a sound', canvasWater: 'Quiet water: touch to make a ripple',
-      radioSaveLbl: 'Radio offline', radioSaveSub: 'So every station plays with no connection. About 30 MB', radioSaveBtn: 'Save', radioSaving: 'Saving… {n}%', radioSaveDone: 'Saved: the radio plays offline', radioSaveFail: 'Could not save everything. Check your connection and free space',
+      radioSaveLbl: 'Radio offline', radioSaveSub: 'So every station plays with no connection. About 45 MB', radioSaveBtn: 'Save', radioSaving: 'Saving… {n}%', radioSaveDone: 'Saved: the radio plays offline', radioSaveFail: 'Could not save everything. Check your connection and free space',
       volLow: 'Quieter', volMid: 'Normal', volHigh: 'Louder',
       setSleep: 'Sleep length', min8: '8 min', min15: '15 min', min25: '25 min',
       donate: 'Support the project', donateSub: 'Optional. Anchor is always free',
@@ -262,7 +262,7 @@
       radioLangLbl: 'Radio language',
       radioTune: 'Tuning dial: drag to find another station',
       radioGap: 'nowhere|between worlds|somewhere between cities|between the waves|night air|at sea',
-      radioNoVoice: 'The radio needs a Spanish, Italian, Portuguese or Romanian voice. Add one in your phone settings: Speech Recognition & Synthesis by Google → Install voice data',
+      radioNoVoice: 'The radio needs a Spanish, Italian, Portuguese, Romanian, French or Japanese voice. Add one in your phone settings: Speech Recognition & Synthesis by Google → Install voice data',
       bgBrown: 'Noise', bgRain: 'Rain', noiseTitle: 'Noise', noiseSub: 'Steady noise or rain. Works without a voice too', noiseKindLbl: 'Background sound',
       pickSeveral: 'You can pick several: countdown or images, radio and noise', pickNone: 'Pick at least one', pickRadioMix: 'They play together. The radio is on screen',
       noteTap: 'Tap the screen to start right away',
@@ -313,7 +313,7 @@
       voiceSpeed: 'Темп голоса', speedSlow: 'Медленнее', speedNormal: 'Обычно',
       setVolume: 'Громкость фона',
       sleepLeave: 'Выйти из сна', canvasDraw: 'Холст: рисуй пальцем светом', canvasGarden: 'Звуковой сад: коснись, чтобы зазвучало', canvasWater: 'Тихая вода: коснись, чтобы пошла рябь',
-      radioSaveLbl: 'Радио без интернета', radioSaveSub: 'Чтобы все станции звучали без сети. Около 30 МБ', radioSaveBtn: 'Сохранить', radioSaving: 'Сохраняю… {n}%', radioSaveDone: 'Сохранено: радио звучит без интернета', radioSaveFail: 'Не получилось сохранить всё. Проверь интернет и свободное место',
+      radioSaveLbl: 'Радио без интернета', radioSaveSub: 'Чтобы все станции звучали без сети. Около 45 МБ', radioSaveBtn: 'Сохранить', radioSaving: 'Сохраняю… {n}%', radioSaveDone: 'Сохранено: радио звучит без интернета', radioSaveFail: 'Не получилось сохранить всё. Проверь интернет и свободное место',
       volLow: 'Тише', volMid: 'Обычно', volHigh: 'Громче',
       setSleep: 'Длительность сна', min8: '8 мин', min15: '15 мин', min25: '25 мин',
       donate: 'Поддержать проект', donateSub: 'Добровольно. Якорь всегда бесплатный',
@@ -372,7 +372,7 @@
       radioLangLbl: 'Язык радио',
       radioTune: 'Шкала настройки: потяни, чтобы найти другую станцию',
       radioGap: 'нигде|между мирами|где-то между городами|между волнами|ночной эфир|в море',
-      radioNoVoice: 'Для радио нужен голос испанского, итальянского, португальского или румынского языка. Добавь его в настройках телефона: Синтезатор речи Google → Установить голосовые данные',
+      radioNoVoice: 'Для радио нужен голос испанского, итальянского, португальского, румынского, французского или японского языка. Добавь его в настройках телефона: Синтезатор речи Google → Установить голосовые данные',
       bgBrown: 'Шум', bgRain: 'Дождь', noiseTitle: 'Шум', noiseSub: 'Ровный шум или дождь. Можно и без голоса', noiseKindLbl: 'Звук фона',
       pickSeveral: 'Можно выбрать несколько: отсчёт или образы, радио и шум', pickNone: 'Выбери хотя бы что-то одно', pickRadioMix: 'Звучат вместе. На экране — радио',
       noteTap: 'Коснись экрана, чтобы начать сразу',
@@ -2619,9 +2619,29 @@
       'Cuptorul se încălzește încet. Nu ne grăbim.',
       'Clopotele bisericii bat ora nouă. Strada este liniștită.',
     ],
+    fr: [
+      'Bonsoir. Voici l’émission de la nuit. Ce soir, nous parlons doucement du ciel.',
+      'Au centre de notre système solaire, il y a une étoile. Nous l’appelons le Soleil.',
+      'Autour du Soleil tournent huit planètes, chacune sur sa propre route, lente et régulière.',
+      'Jupiter, la plus grande, porte de larges bandes de nuages qui glissent lentement.',
+      'La Lune nous montre toujours le même visage. Deux fois par jour, elle fait monter puis descendre la mer.',
+      'Là-haut, il n’y a ni haut ni bas. On dort dans un petit sac de couchage fixé au mur.',
+      'Les étoiles, sans l’air pour les faire trembler, brillent d’une lumière calme et fixe.',
+      'Ce soir, les étoiles veillent. Il n’y a rien à faire. Vous pouvez fermer les yeux.',
+    ],
+    ja: [
+      'こんばんは。夜のラジオの時間です。今夜は、静かに、空のお話をしましょう。',
+      '私たちの太陽系の中心には、一つの星があります。太陽です。',
+      '太陽のまわりを、八つの惑星がまわっています。それぞれが自分の道を、ゆっくり、規則正しく進みます。',
+      '木星は、いちばん大きく、雲のしま模様がゆっくり流れています。',
+      '私たちの月は、いつも同じ面を、こちらに向けています。一日に二回、海の水を満ちさせ、引かせます。',
+      'そこには、上も下もありません。宇宙飛行士は、壁に留めた小さな寝袋に入り、目を閉じます。',
+      '星は、またたかせる空気がないので、静かに、動かず、光っています。',
+      '今夜、星たちが見守っています。何もしなくていいのです。目を閉じても大丈夫です。',
+    ],
   };
   // португальська — перша: на сайті її записи є завжди, навіть без інтернету
-  const RADIO_LANGS = [['pt', 'pt-PT', 'Português'], ['es', 'es-ES', 'Español'], ['it', 'it-IT', 'Italiano'], ['ro', 'ro-RO', 'Română']];
+  const RADIO_LANGS = [['pt', 'pt-PT', 'Português'], ['es', 'es-ES', 'Español'], ['it', 'it-IT', 'Italiano'], ['ro', 'ro-RO', 'Română'], ['fr', 'fr-FR', 'Français'], ['ja', 'ja-JP', '日本語']];
   /* Записана передача (audio/radio-<мова>/r-01…): звучить замість синтезатора.
      Число — скільки шматків; перший — вступ «Boa noite…». */
   /* Пункти передачі: скільки шматків у кожному, по порядку номерів файлів.
@@ -2630,7 +2650,7 @@
      пункти (es 1,2,3,5,8,10; it 1,2,4,5,7,9,10; ro 1–10). Перший пункт кожної
      мови починається з вітання. Пункт звучить від початку до кінця, лише
      потім випадково обирається наступний — голос міняється тільки між пунктами. */
-  const RADIO_SECTIONS = { pt: [5, 6, 5, 5], es: [5, 6, 5, 5, 5, 5], it: [5, 5, 6, 6, 5, 5, 4], ro: [5, 5, 6, 5, 5, 4, 4, 5, 5, 4] };
+  const RADIO_SECTIONS = { pt: [5, 6, 5, 5], es: [5, 6, 5, 5, 5, 5], it: [5, 5, 6, 6, 5, 5, 4], ro: [5, 5, 6, 5, 5, 4, 4, 5, 5, 4], fr: [9, 9, 9], ja: [9, 9, 9] };
   const RADIO_REC = Object.fromEntries(Object.entries(RADIO_SECTIONS).map(([k, s]) => [k, s.reduce((a, b) => a + b, 0)]));
   /* Номер першого шматка кожного пункту: [1, 6, 12, …] */
   const radioStarts = (key) => { let n = 1; return RADIO_SECTIONS[key].map((c) => { const s = n; n += c; return s; }); };
@@ -2790,10 +2810,20 @@
         { bpm: 76, len: 10, gain: 2.7, notes: [...[62, 65, 69, 72, 74, 72, 69, 65, 67, 70, 74, 77, 74, 70, 67, 65].map((n, i) => [i * 0.5, n, 1, 'cimb', 0.8 - (i % 4) * 0.05]),
           [8, 65, 3, 'cimb', 0.75], [8.15, 69, 3, 'cimb', 0.6], [8.3, 72, 3, 'cimb', 0.6],
           ch(0, [50, 57, 62], 2), ch(2, [53, 57, 60], 2), ch(4, [46, 53, 58], 2), ch(6, [48, 55, 60], 2), ch(8, [53, 57, 60], 3)] }, // 8 Цимбали здалеку
+        // ---- японські (власні, у строї in-sen: D Eb G A Bb) ----
+        { bpm: 66, len: 11.5, gain: 5, notes: [[0, 62, 2, 'pluck', 0.9], [2, 63, 1, 'pluck', 0.8], [3, 67, 2, 'pluck', 0.9], [5, 69, 1, 'pluck', 0.8], [6, 70, 1.5, 'pluck', 0.8], [7.5, 67, 1, 'pluck', 0.75], [8.5, 63, 1, 'pluck', 0.75], [9.5, 62, 3, 'pluck', 0.7],
+          ch(0, [50, 57], 6, 'pad', 0.7), ch(6, [46, 53], 6, 'pad', 0.7)] }, // 9 Кото на вітрі
+        { bpm: 58, len: 12.5, gain: 2.2, notes: [[0, 57, 2, 'flute', 0.9], [2, 62, 3, 'flute', 0.9], [5, 63, 1, 'flute', 0.8], [6, 67, 2, 'flute', 0.85], [8, 65, 1, 'flute', 0.75], [9, 63, 2.5, 'flute', 0.7],
+          ch(0, [50, 57], 6, 'pad', 0.8), ch(6, [45, 57], 6, 'pad', 0.7)] }, // 10 Сякухачі над полем
+        // ---- французькі (власні: вальс 3/4 і арфа) ----
+        { bpm: 76, len: 10, gain: 2.8, notes: [[0, 69, 2, 'celesta', 0.9], [2, 72, 1, 'celesta', 0.8], [3, 71, 1.5, 'celesta', 0.8], [4.5, 69, 1.5, 'celesta', 0.75], [6, 67, 2, 'celesta', 0.8], [8, 65, 1, 'celesta', 0.75], [9, 64, 3, 'celesta', 0.7],
+          ch(0, [50, 54, 57], 3, 'pad', 0.6), ch(3, [55, 59, 62], 3, 'pad', 0.6), ch(6, [57, 61, 64], 3, 'pad', 0.6), ch(9, [50, 54, 57], 3, 'pad', 0.6)] }, // 11 Берсез у кав'ярні
+        { bpm: 72, len: 13, gain: 4, notes: [...arp([[50, 54, 57, 62], [53, 57, 60, 65], [55, 59, 62, 67], [50, 54, 57, 62]], 0.5, 1.5, 'pluck', (k, i) => 0.8 - i * 0.05),
+          [8, 74, 1.5, 'celesta', 0.7], [9.5, 72, 1, 'celesta', 0.65], [10.5, 69, 1.5, 'celesta', 0.6]] }, // 12 Арфа й дзвіночки
       ];
     })(),
     // по дві мелодії на мову (румунська — три: її передача найдовша)
-    BY_LANG: { es: [5, 0], it: [6, 3], pt: [7, 1], ro: [8, 2, 4] },
+    BY_LANG: { es: [5, 0], it: [6, 3], pt: [7, 1], ro: [8, 2, 4], fr: [11, 12], ja: [9, 10] },
     turn: {},
     /* Наступна мелодія мови; повертає її тривалість у секундах (0 — нічого) */
     play(lang, level, dryOut) {
@@ -2825,7 +2855,7 @@
      легенька вібрація. Обрана станція = мова радіо в налаштуваннях. */
   const Tuner = {
     // із заходу на схід: Лісабон, Мадрид, Рим, Бухарест
-    SLOT: { pt: 16, es: 39, it: 62, ro: 84 },
+    SLOT: { pt: 8, es: 26, fr: 44, it: 62, ro: 80, ja: 94 },
     on: false, pos: 16, key: null, sig: 1, list: [], mid: false, buzzed: null,
     auto: false, // стрілка йде сама (станція без інтернету недоступна) — вибір людини не змінюємо
     drag: null, anim: 0, idleTimer: 0, gapI: Math.floor(Math.random() * 5), inGap: false,
@@ -2838,7 +2868,7 @@
       // інша станція, ніж обрана людиною, — її вибір у налаштуваннях не міняємо
       this.on = true; this.auto = !!off && (!radioLang() || radioLang().key !== off.key);
       this.key = cur ? cur.key : null; this.buzzed = this.key;
-      this.pos = cur ? this.SLOT[cur.key] : 50; this.sig = 1; this.mid = false;
+      this.pos = cur && this.SLOT[cur.key] != null ? this.SLOT[cur.key] : 50; this.sig = 1; this.mid = false;
       this._signal();
       document.querySelectorAll('#sr-dial .sr-city').forEach((el) => {
         el.hidden = !this.list.some((l) => l.key === el.dataset.key);
@@ -2932,7 +2962,7 @@
     },
     nearest() {
       let best = null, d = 1e9;
-      for (const l of this.list) { const dd = Math.abs(this.SLOT[l.key] - this.pos); if (dd < d) { d = dd; best = l; } }
+      for (const l of this.list) { if (this.SLOT[l.key] == null) continue; const dd = Math.abs(this.SLOT[l.key] - this.pos); if (dd < d) { d = dd; best = l; } }
       return { best, d };
     },
     /* Нове положення стрілки → сила сигналу, звук, перемикання станції */
@@ -4869,7 +4899,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 119;
+  const APP_VERSION = 123;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
@@ -4922,7 +4952,7 @@
     });
   }
   /* ---- «Радіо без інтернету» (лише сайт: у застосунку записи вже всередині) ----
-     Сайт зберігає es/it/ro тільки після першого прослуховування; кнопка
+     Сайт зберігає es/it/ro/fr/ja тільки після першого прослуховування; кнопка
      качає все одразу. Назва кешу — та сама, що RADIO_CACHE у sw.js. */
   const RADIO_STORE = 'anchor-radio-3';
   let radioSavePct = -1, radioSaveFailed = false;

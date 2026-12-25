@@ -7,13 +7,13 @@
    • VOICE_CACHE — записаний голос uk/en/ru. Живе між версіями: оновлення
      докачує лише те, чого бракує, а не ~17 МБ щоразу.
    • RADIO_CACHE — записи «Радіо». pt кешується при встановленні (4,7 МБ),
-     es/it/ro (~28 МБ) — коли вперше прозвучать або кнопкою «Радіо без інтернету».
+     es/it/ro/fr/ja (~42 МБ) — коли вперше прозвучать або кнопкою «Радіо без інтернету».
 
    Нова версія застосунку вмикається лише тоді, коли в кеші є ВСІ потрібні
    записи. Якщо зв'язок обірвався, встановлення не вдається, а стара версія
    працює далі з повним голосом; браузер спробує ще раз пізніше, і докачає
    лише те, чого бракує. */
-const CACHE = 'anchor-v119'; // разом із APP_VERSION в app.js
+const CACHE = 'anchor-v123'; // разом із APP_VERSION в app.js
 // Якщо самі записи голосу зміняться — збільшити номер (усі завантажаться знову)
 const VOICE_CACHE = 'anchor-voice-1';
 /* Якщо самі записи «Радіо» зміняться — збільшити номер тут, у RADIO_STORE
@@ -57,8 +57,8 @@ const fresh = (url) => new Request(url, { cache: 'reload' });
 const abs = (path) => new URL(path, self.registration.scope).href;
 
 /* Записи, які мають бути в телефоні ще до першого використання:
-   голос uk/en/ru і radio-pt. es/it/ro не тягнемо — ~28 МБ. */
-const preload = (files) => files.filter((f) => !/^radio-(es|it|ro)\//.test(f)).map((f) => abs('./audio/' + f));
+   голос uk/en/ru і radio-pt. es/it/ro/fr/ja не тягнемо — ~42 МБ. */
+const preload = (files) => files.filter((f) => !/^radio-(es|it|ro|fr|ja)\//.test(f)).map((f) => abs('./audio/' + f));
 
 async function fetchOk(url) {
   for (let i = 0; i < 2; i++) { // друга спроба — на випадок короткого обриву
