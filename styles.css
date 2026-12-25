@@ -1270,14 +1270,16 @@ a.btn { display: flex; align-items: center; justify-content: center; gap: 10px; 
 .sr-city {
   position: absolute; left: var(--x); top: var(--y); transform: translateX(-50%);
   font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: min(19px, 5vw);
-  white-space: nowrap; color: rgba(130,88,52,.8); transition: color .3s;
-  pointer-events: none;
+  letter-spacing: -.04em; white-space: nowrap; color: rgba(130,88,52,.8); transition: color .3s;
+  pointer-events: none; transform: translateX(calc(-1 * var(--mk, 50%)));
 }
-/* крайня праворуч довга назва: трохи всередину, щоб не обрізалась із великим шрифтом */
-.sr-city[data-key="ro"] { transform: translateX(-64%); }
-.sr-city[data-key="ja"] { transform: translateX(-78%); }
+/* крайні назви зсунуті всередину, щоб не обрізались; --mk — де під назвою її станція,
+   тож велика позначка на шкалі завжди точно там, де ловиться станція (--x) */
+.sr-city[data-key="pt"] { --mk: 30%; }
+.sr-city[data-key="ro"] { --mk: 64%; }
+.sr-city[data-key="ja"] { --mk: 78%; }
 .sr-city::after { /* позначка станції на шкалі */
-  content: ""; position: absolute; left: 50%; top: calc(92px - var(--y)); width: 1.5px; height: 14px;
+  content: ""; position: absolute; left: var(--mk, 50%); top: calc(92px - var(--y)); width: 1.5px; height: 14px;
   background: rgba(140,95,55,.8);
 }
 .sr-city[hidden] { display: none; }
