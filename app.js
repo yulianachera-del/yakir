@@ -1,4 +1,4 @@
-﻿/* Якорь — офлайн-самопомощь: сброс напряжения и засыпание.
+/* Якорь — офлайн-самопомощь: сброс напряжения и засыпание.
    Vanilla JS, без зависимостей. Структура файла:
    1. Хранилище настроек        5. Синтез речи
    2. Таймеры с отменой         6. Поток А (дыхание → мышцы → заземление)
@@ -92,7 +92,7 @@
       voiceSpeed: 'Темп голосу', speedSlow: 'Повільніше', speedNormal: 'Звичайно',
       setVolume: 'Гучність фону',
       sleepLeave: 'Вийти зі сну', canvasDraw: 'Полотно: малюй пальцем світлом', canvasGarden: 'Звуковий сад: торкнися, щоб зазвучало', canvasWater: 'Тиха вода: торкнися, щоб пішла брижа',
-      radioSaveLbl: 'Радіо без інтернету', radioSaveSub: 'Щоб усі станції звучали без мережі. Близько 45 МБ', radioSaveBtn: 'Зберегти', radioSaving: 'Зберігаю… {n}%', radioSaveDone: 'Збережено: радіо звучить без інтернету', radioSaveFail: 'Не вдалося зберегти все. Перевір інтернет і вільне місце',
+      radioSaveLbl: 'Радіо без інтернету', radioSaveSub: 'Щоб усі станції звучали без мережі. Близько 50 МБ', radioSaveBtn: 'Зберегти', radioSaving: 'Зберігаю… {n}%', radioSaveDone: 'Збережено: радіо звучить без інтернету', radioSaveFail: 'Не вдалося зберегти все. Перевір інтернет і вільне місце',
       volLow: 'Тихіше', volMid: 'Звичайно', volHigh: 'Гучніше',
       setSleep: 'Тривалість сну', min8: '8 хв', min15: '15 хв', min25: '25 хв',
       donate: 'Підтримати проєкт', donateSub: 'Добровільно. Якір завжди безкоштовний',
@@ -202,7 +202,7 @@
       voiceSpeed: 'Voice pace', speedSlow: 'Slower', speedNormal: 'Normal',
       setVolume: 'Background volume',
       sleepLeave: 'Leave sleep mode', canvasDraw: 'Canvas: draw with light using your finger', canvasGarden: 'Sound garden: touch to play a sound', canvasWater: 'Quiet water: touch to make a ripple',
-      radioSaveLbl: 'Radio offline', radioSaveSub: 'So every station plays with no connection. About 45 MB', radioSaveBtn: 'Save', radioSaving: 'Saving… {n}%', radioSaveDone: 'Saved: the radio plays offline', radioSaveFail: 'Could not save everything. Check your connection and free space',
+      radioSaveLbl: 'Radio offline', radioSaveSub: 'So every station plays with no connection. About 50 MB', radioSaveBtn: 'Save', radioSaving: 'Saving… {n}%', radioSaveDone: 'Saved: the radio plays offline', radioSaveFail: 'Could not save everything. Check your connection and free space',
       volLow: 'Quieter', volMid: 'Normal', volHigh: 'Louder',
       setSleep: 'Sleep length', min8: '8 min', min15: '15 min', min25: '25 min',
       donate: 'Support the project', donateSub: 'Optional. Anchor is always free',
@@ -313,7 +313,7 @@
       voiceSpeed: 'Темп голоса', speedSlow: 'Медленнее', speedNormal: 'Обычно',
       setVolume: 'Громкость фона',
       sleepLeave: 'Выйти из сна', canvasDraw: 'Холст: рисуй пальцем светом', canvasGarden: 'Звуковой сад: коснись, чтобы зазвучало', canvasWater: 'Тихая вода: коснись, чтобы пошла рябь',
-      radioSaveLbl: 'Радио без интернета', radioSaveSub: 'Чтобы все станции звучали без сети. Около 45 МБ', radioSaveBtn: 'Сохранить', radioSaving: 'Сохраняю… {n}%', radioSaveDone: 'Сохранено: радио звучит без интернета', radioSaveFail: 'Не получилось сохранить всё. Проверь интернет и свободное место',
+      radioSaveLbl: 'Радио без интернета', radioSaveSub: 'Чтобы все станции звучали без сети. Около 50 МБ', radioSaveBtn: 'Сохранить', radioSaving: 'Сохраняю… {n}%', radioSaveDone: 'Сохранено: радио звучит без интернета', radioSaveFail: 'Не получилось сохранить всё. Проверь интернет и свободное место',
       volLow: 'Тише', volMid: 'Обычно', volHigh: 'Громче',
       setSleep: 'Длительность сна', min8: '8 мин', min15: '15 мин', min25: '25 мин',
       donate: 'Поддержать проект', donateSub: 'Добровольно. Якорь всегда бесплатный',
@@ -2650,7 +2650,7 @@
      пункти (es 1,2,3,5,8,10; it 1,2,4,5,7,9,10; ro 1–10). Перший пункт кожної
      мови починається з вітання. Пункт звучить від початку до кінця, лише
      потім випадково обирається наступний — голос міняється тільки між пунктами. */
-  const RADIO_SECTIONS = { pt: [5, 6, 5, 5], es: [5, 6, 5, 5, 5, 5], it: [5, 5, 6, 6, 5, 5, 4], ro: [5, 5, 6, 5, 5, 4, 4, 5, 5, 4], fr: [9, 9, 9], ja: [9, 9, 9] };
+  const RADIO_SECTIONS = { pt: [5, 6, 5, 5, 7], es: [5, 6, 5, 5, 5, 5], it: [5, 5, 6, 6, 5, 5, 4], ro: [5, 5, 6, 5, 5, 4, 4, 5, 5, 4], fr: [9, 9, 9, 9], ja: [9, 9, 9, 9] };
   const RADIO_REC = Object.fromEntries(Object.entries(RADIO_SECTIONS).map(([k, s]) => [k, s.reduce((a, b) => a + b, 0)]));
   /* Номер першого шматка кожного пункту: [1, 6, 12, …] */
   const radioStarts = (key) => { let n = 1; return RADIO_SECTIONS[key].map((c) => { const s = n; n += c; return s; }); };
@@ -2709,6 +2709,23 @@
       this.live.push(o);
       o.onended = () => { const i = this.live.indexOf(o); if (i >= 0) this.live.splice(i, 1); };
       return o;
+    },
+    // білий шум для подиху сякухачі (один буфер на весь час)
+    _noise(c) {
+      if (!this._nz || this._nz.sampleRate !== c.sampleRate) {
+        const b = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = b.getChannelData(0);
+        for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+        this._nz = b;
+      }
+      return this._nz;
+    },
+    // кілька синусів-обертонів, кожен зі своїм згасанням: [множник, гучність, секунди]
+    _parts(c, out, f, t, v, list, type = 'sine') {
+      list.forEach(([m, a, dec]) => {
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(a * v, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + dec);
+        this._osc(type, f * m, t, t + dec + 0.2, g, out);
+      });
     },
     inst: {
       celesta(J, c, out, f, t, d, v) {
@@ -2784,11 +2801,71 @@
         J.inst.pluck(J, c, out, f, t, d, v * 0.75, 0.16);
         J.inst.pluck(J, c, out, f * 1.002, t + 0.12, d, v * 0.25, 0.16);
       },
+      /* ---- японські й французькі (грудень 2026, обрано за пробою) ---- */
+      // сякухачі: дихаючий тон, що підтягується до ноти (b — звідки, у півтонах), вібрато і шум подиху
+      shaku(J, c, out, f, t, d, v, b = 0) {
+        const st = f * Math.pow(2, b / 12), end = t + d + 0.9, g = c.createGain();
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22 * v, t + Math.min(0.25, d * 0.3));
+        g.gain.setValueAtTime(0.22 * v, t + d); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.6);
+        const o = J._osc('sine', st, t, end, g, out);
+        o.frequency.setValueAtTime(st, t); o.frequency.exponentialRampToValueAtTime(f, t + 0.35);
+        const lfo = c.createOscillator(), lg = c.createGain();
+        lfo.frequency.value = 5; lg.gain.value = f * 0.01;
+        lfo.connect(lg).connect(o.frequency); lfo.start(t + 0.3); lfo.stop(end); J.live.push(lfo);
+        const n = c.createBufferSource(), bp = c.createBiquadFilter(), ng = c.createGain();
+        n.buffer = J._noise(c); n.loop = true;
+        bp.type = 'bandpass'; bp.frequency.value = f * 3; bp.Q.value = 3;
+        ng.gain.setValueAtTime(0.0001, t); ng.gain.exponentialRampToValueAtTime(0.05 * v, t + 0.08); ng.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.6);
+        n.connect(bp).connect(ng).connect(out); n.start(t); n.stop(t + d + 0.7); J.live.push(n);
+      },
+      // м'який акордеон: синус і трикутник за низьким фільтром, повільна атака, ледь помітне тремтіння
+      sacc(J, c, out, f, t, d, v) {
+        const end = t + d + 0.45, lp = c.createBiquadFilter(), g = c.createGain();
+        lp.type = 'lowpass'; lp.frequency.value = 800; lp.Q.value = 0.5;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.09 * v, t + 0.25);
+        g.gain.setValueAtTime(0.09 * v, t + Math.max(0.26, d)); g.gain.exponentialRampToValueAtTime(0.0001, end);
+        const lfo = c.createOscillator(), lg = c.createGain();
+        lfo.frequency.value = 3.5; lg.gain.value = 0.008 * v;
+        lfo.connect(lg).connect(g.gain); lfo.start(t); lfo.stop(end); J.live.push(lfo);
+        J._osc('sine', f, t, end, lp, g);
+        J._osc('triangle', f, t, end, lp, g).detune.value = 5;
+        g.connect(out);
+      },
+      // м'яка арфа: трикутник за фільтром, довгий відгук
+      sharp(J, c, out, f, t, d, v) {
+        const lp = c.createBiquadFilter(), g = c.createGain();
+        lp.type = 'lowpass'; lp.frequency.value = 1400;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12 * v, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 2.8);
+        J._osc('triangle', f, t, t + 3.2, lp, g);
+        g.connect(out);
+      },
+      // дзвіночки музичної скриньки
+      bell(J, c, out, f, t, d, v) { J._parts(c, out, f, t, v, [[1, 0.22, 2.4], [2.76, 0.07, 1.2], [5.4, 0.03, 0.6]]); },
+      // м'яка челеста
+      scel(J, c, out, f, t, d, v) { J._parts(c, out, f, t, v * 0.7, [[1, 0.2, 2.6], [2, 0.02, 1.0]]); },
+      // м'який бас
+      sbass(J, c, out, f, t, d, v) {
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.14 * v, t + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.9);
+        J._osc('sine', f, t, t + d + 1, g, out);
+      },
+      // фон-дрон (трохи гучніший за pad — як у зразках)
+      drone(J, c, out, f, t, d, v) {
+        const g = c.createGain(), e = t + d + 0.7, att = Math.min(0.5, d * 0.5);
+        g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.035 * v, t + att);
+        g.gain.setValueAtTime(0.035 * v, t + Math.max(att, d)); g.gain.linearRampToValueAtTime(0.0001, e);
+        [-0.6, 0.6].forEach((dt) => J._osc('sine', f + dt, t, e, g, out));
+      },
     },
     /* Мелодії: [доля, MIDI-нота або акорд, тривалість у долях, інструмент, гучність] */
     LIST: (() => {
       const ch = (b, n, d, i = 'pad', v = 1) => [b, n, d, i, v];
       const arp = (chords, step, dur, inst, vol) => chords.flatMap((c, k) => c.map((n, i) => [k * c.length * step + i * step, n, dur, inst, vol(k, i)]));
+      // повторити фразу n разів зі зсувом у долях
+      const rep = (arr, n, shift) => Array.from({ length: n }, (_, k) => arr.map((x) => [x[0] + k * shift, ...x.slice(1)])).flat();
+      // м'який вальс 3/4: бас на першій долі, акорд на другій і третій, мелодія акордеоном
+      const waltz = (bars) => bars.flatMap((b, i) => [[i * 3, b.bass, 1, 'sbass', 0.8], [i * 3 + 1, b.chord, 1, 'sacc', 0.45], [i * 3 + 2, b.chord, 1, 'sacc', 0.45],
+        ...b.mel.map(([bb, m, du, v = 0.9]) => [i * 3 + bb, m, du, 'sacc', v])]);
       return [
         { bpm: 84, len: 9, gain: 2.8, notes: [[0, 69, 1, 'celesta'], [1, 72, 1, 'celesta'], [2, 77, 1, 'celesta'], [3, 76, 2, 'celesta'], [5, 72, 1, 'celesta'], [6, 74, 1, 'celesta'], [7, 72, 1, 'celesta', 0.9], [8, 69, 1, 'celesta', 0.85], [9, 72, 3, 'celesta', 0.8],
           ch(0, [53, 57, 60], 3), ch(3, [48, 55, 60], 3), ch(6, [46, 53, 58], 3), ch(9, [53, 57, 60], 3)] }, // 0 Вечірній вальс
@@ -2810,20 +2887,37 @@
         { bpm: 76, len: 10, gain: 2.7, notes: [...[62, 65, 69, 72, 74, 72, 69, 65, 67, 70, 74, 77, 74, 70, 67, 65].map((n, i) => [i * 0.5, n, 1, 'cimb', 0.8 - (i % 4) * 0.05]),
           [8, 65, 3, 'cimb', 0.75], [8.15, 69, 3, 'cimb', 0.6], [8.3, 72, 3, 'cimb', 0.6],
           ch(0, [50, 57, 62], 2), ch(2, [53, 57, 60], 2), ch(4, [46, 53, 58], 2), ch(6, [48, 55, 60], 2), ch(8, [53, 57, 60], 3)] }, // 8 Цимбали здалеку
-        // ---- японські (власні, у строї in-sen: D Eb G A Bb) ----
-        { bpm: 66, len: 11.5, gain: 5, notes: [[0, 62, 2, 'pluck', 0.9], [2, 63, 1, 'pluck', 0.8], [3, 67, 2, 'pluck', 0.9], [5, 69, 1, 'pluck', 0.8], [6, 70, 1.5, 'pluck', 0.8], [7.5, 67, 1, 'pluck', 0.75], [8.5, 63, 1, 'pluck', 0.75], [9.5, 62, 3, 'pluck', 0.7],
-          ch(0, [50, 57], 6, 'pad', 0.7), ch(6, [46, 53], 6, 'pad', 0.7)] }, // 9 Кото на вітрі
-        { bpm: 58, len: 12.5, gain: 2.2, notes: [[0, 57, 2, 'flute', 0.9], [2, 62, 3, 'flute', 0.9], [5, 63, 1, 'flute', 0.8], [6, 67, 2, 'flute', 0.85], [8, 65, 1, 'flute', 0.75], [9, 63, 2.5, 'flute', 0.7],
-          ch(0, [50, 57], 6, 'pad', 0.8), ch(6, [45, 57], 6, 'pad', 0.7)] }, // 10 Сякухачі над полем
-        // ---- французькі (власні: вальс 3/4 і арфа) ----
-        { bpm: 76, len: 10, gain: 2.8, notes: [[0, 69, 2, 'celesta', 0.9], [2, 72, 1, 'celesta', 0.8], [3, 71, 1.5, 'celesta', 0.8], [4.5, 69, 1.5, 'celesta', 0.75], [6, 67, 2, 'celesta', 0.8], [8, 65, 1, 'celesta', 0.75], [9, 64, 3, 'celesta', 0.7],
-          ch(0, [50, 54, 57], 3, 'pad', 0.6), ch(3, [55, 59, 62], 3, 'pad', 0.6), ch(6, [57, 61, 64], 3, 'pad', 0.6), ch(9, [50, 54, 57], 3, 'pad', 0.6)] }, // 11 Берсез у кав'ярні
-        { bpm: 72, len: 13, gain: 4, notes: [...arp([[50, 54, 57, 62], [53, 57, 60, 65], [55, 59, 62, 67], [50, 54, 57, 62]], 0.5, 1.5, 'pluck', (k, i) => 0.8 - i * 0.05),
-          [8, 74, 1.5, 'celesta', 0.7], [9.5, 72, 1, 'celesta', 0.65], [10.5, 69, 1.5, 'celesta', 0.6]] }, // 12 Арфа й дзвіночки
+        /* ---- японські: сякухачі в строї in-sen (D Eb G A Bb); 6-те число ноти — підтяжка, у півтонах ---- */
+        { bpm: 50, len: 16.5, gain: 0.95, notes: [[0, 57, 3, 'shaku', 1, 5], [3.5, 62, 2.5, 'shaku', 0.9, -1], [6, 63, 1.5, 'shaku', 0.85, 2],
+          [7.5, 62, 3, 'shaku', 0.9, 0], [10.5, 57, 3, 'shaku', 0.85, -2], ch(0, [50, 57], 13, 'drone', 0.45)] }, // 9 Сякухачі в тумані
+        { bpm: 46, len: 19, gain: 0.95, notes: [[0, 62, 4, 'shaku', 1, 2], [4.5, 63, 2, 'shaku', 0.9, -1], [7, 67, 3, 'shaku', 0.9, 2],
+          [10.5, 62, 4, 'shaku', 0.9, -2], ch(0, [50, 57], 15, 'drone', 0.4)] }, // 10 Сякухачі на світанку
+        { bpm: 42, len: 23, gain: 0.95, notes: [[0, 57, 6, 'shaku', 0.95, 4], [6.5, 62, 4, 'shaku', 0.85, -2], [11, 63, 5, 'shaku', 0.8, 1],
+          ch(0, [50, 57], 16, 'drone', 0.4)] }, // 11 Довге дихання
+        /* ---- французькі ---- */
+        { bpm: 72, len: 20, gain: 1.55, notes: rep([[0, 62, 1.5, 'bell', 0.9], [1.5, 66, 0.5, 'bell', 0.8], [2, 69, 1, 'bell', 0.9],
+          [3, 71, 1.5, 'bell', 0.9], [4.5, 69, 0.5, 'bell', 0.8], [5, 66, 1, 'bell', 0.8],
+          [6, 64, 1.5, 'bell', 0.85], [7.5, 66, 0.5, 'bell', 0.75], [8, 67, 1, 'bell', 0.8], [9, 69, 3, 'bell', 0.9],
+          ch(0, [50, 57], 3, 'drone', 0.5), ch(3, [55, 62], 3, 'drone', 0.5), ch(6, [52, 59], 3, 'drone', 0.5), ch(9, [50, 57], 3, 'drone', 0.5)], 2, 12) }, // 12 Колискова для шкатулки
+        { bpm: 88, len: 16.5, gain: 1.2, notes: rep(waltz([
+          { bass: 38, chord: [62, 66, 69], mel: [[0, 74, 2], [2, 76, 1]] },
+          { bass: 43, chord: [67, 71, 74], mel: [[0, 79, 1.5], [1.5, 77, 1.5, 0.85]] },
+          { bass: 45, chord: [69, 73, 76], mel: [[0, 76, 2], [2, 73, 1, 0.85]] },
+          { bass: 38, chord: [62, 66, 69], mel: [[0, 74, 3]] }]), 2, 12) }, // 13 Мюзет у сутінках
+        { bpm: 100, len: 14.5, gain: 1.15, notes: [...rep(waltz([
+          { bass: 43, chord: [67, 71, 74], mel: [[0, 71, 1], [1, 74, 1], [2, 76, 1]] },
+          { bass: 48, chord: [72, 76, 79], mel: [[0, 79, 1.5], [1.5, 76, 0.5, 0.8], [2, 72, 1, 0.85]] },
+          { bass: 38, chord: [62, 66, 69], mel: [[0, 74, 1], [1, 76, 1], [2, 78, 1]] },
+          { bass: 43, chord: [67, 71, 74], mel: [[0, 79, 2], [2, 74, 1, 0.85]] }]), 2, 12),
+          ...[0, 3, 6, 9, 12, 15, 18, 21].map((b, i) => [b, [79, 84, 81, 79][i % 4], 1, 'sharp', 0.45])] }, // 14 Кафе на набережній
+        { bpm: 56, len: 14.5, gain: 2.25, notes: [[0, 72, 2, 'scel', 0.8], [2, 74, 1, 'scel', 0.7], [3, 76, 2, 'scel', 0.8],
+          [5, 83, 1, 'scel', 0.75], [6, 76, 2, 'scel', 0.8], [8, 74, 1, 'scel', 0.7], [9, 71, 1, 'scel', 0.7], [10, 69, 2, 'scel', 0.6],
+          ch(0, [53, 57, 60, 64, 71], 4, 'drone', 0.45), ch(4, [52, 55, 59, 62], 4, 'drone', 0.4), ch(8, [53, 57, 60, 64, 71], 4, 'drone', 0.45),
+          ...rep(arp([[65, 69, 72, 76], [67, 71, 74, 79]], 0.5, 1.8, 'sharp', (k, i) => 0.7 - i * 0.05), 3, 4)] }, // 15 Ранок над Сеною
       ];
     })(),
-    // по дві мелодії на мову (румунська — три: її передача найдовша)
-    BY_LANG: { es: [5, 0], it: [6, 3], pt: [7, 1], ro: [8, 2, 4], fr: [11, 12], ja: [9, 10] },
+    // по дві мелодії на мову (румунська й японська — три, французька — чотири)
+    BY_LANG: { es: [5, 0], it: [6, 3], pt: [7, 1], ro: [8, 2, 4], ja: [9, 10, 11], fr: [12, 13, 14, 15] },
     turn: {},
     /* Наступна мелодія мови; повертає її тривалість у секундах (0 — нічого) */
     play(lang, level, dryOut) {
@@ -2841,8 +2935,9 @@
       out.gain.linearRampToValueAtTime(0.0001, t + len + 1.8);
       out.connect(dryOut || Sound._voice()); out.connect(Sound._echoIn());
       const t0 = t + 0.3; // запас: буфери струн готуються наперед
-      J.notes.forEach(([beat, m, dur, inst, v = 1]) => [].concat(m).forEach((n) =>
-        this.inst[inst](this, c, out, 440 * Math.pow(2, (n - 69) / 12), t0 + beat * b, dur * b, v)));
+      // 6-те число ноти (якщо є) — підтяжка тону для сякухачі; старим нотам нічого не додаємо
+      J.notes.forEach(([beat, m, dur, inst, v = 1, ...more]) => [].concat(m).forEach((n) =>
+        this.inst[inst](this, c, out, 440 * Math.pow(2, (n - 69) / 12), t0 + beat * b, dur * b, v, ...more)));
       return len + 1.8;
     },
   };
@@ -4899,7 +4994,7 @@
 
   /* ================= 8a. Налаштування ================= */
   // Збільшувати разом із CACHE у sw.js
-  const APP_VERSION = 123;
+  const APP_VERSION = 126;
   const ICONS = ['default', 'bright', 'calm'];
 
   /* Іконку на головному екрані телефона веб-застосунок змінити не може —
@@ -4954,7 +5049,7 @@
   /* ---- «Радіо без інтернету» (лише сайт: у застосунку записи вже всередині) ----
      Сайт зберігає es/it/ro/fr/ja тільки після першого прослуховування; кнопка
      качає все одразу. Назва кешу — та сама, що RADIO_CACHE у sw.js. */
-  const RADIO_STORE = 'anchor-radio-3';
+  const RADIO_STORE = 'anchor-radio-4';
   let radioSavePct = -1, radioSaveFailed = false;
   const radioFiles = () => Object.keys(RADIO_REC).filter(radioRec)
     .flatMap((key) => Array.from({ length: RADIO_REC[key] }, (_, i) => 'audio/' + radioClip(key, i + 1)));
